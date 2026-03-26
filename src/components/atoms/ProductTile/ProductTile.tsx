@@ -1,5 +1,6 @@
 import { cn } from "@/utils";
 import Image from "next/image";
+import Link from "next/link";
 import LabelsModal from "../LabelsModal";
 import ProductTileDecor from "../ProductTileDecor";
 
@@ -8,6 +9,7 @@ interface IProductTileProps {
   image: string;
   modalImageUrl: string;
   className?: string;
+  href?: string;
 }
 
 const ProductTile = ({
@@ -15,15 +17,23 @@ const ProductTile = ({
   image,
   modalImageUrl,
   className,
+  href,
 }: IProductTileProps) => {
   return (
     <div
       className={cn(
-        "bg-gradient-to-t rounded-3xl aspect-square relative flex items-center justify-center shadow-xl",
+        "product-tile bg-gradient-to-t rounded-3xl aspect-square relative flex items-center justify-center shadow-xl overflow-hidden",
         className
       )}
     >
       <ProductTileDecor />
+      {href && (
+        <Link
+          href={href}
+          className="absolute inset-0 z-20 rounded-3xl"
+          aria-label={`Ver producto ${name}`}
+        />
+      )}
       <Image
         src={image}
         alt={name}
@@ -33,7 +43,9 @@ const ProductTile = ({
       />
       <div className="absolute bottom-3 text-white text-center">
         <div className=" uppercase font-bold text-lg">{name}</div>
-        <LabelsModal imageUrl={modalImageUrl} />
+        <div className="relative z-30">
+          <LabelsModal imageUrl={modalImageUrl} />
+        </div>
       </div>
     </div>
   );

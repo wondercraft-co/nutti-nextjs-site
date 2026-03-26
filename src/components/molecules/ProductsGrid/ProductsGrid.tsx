@@ -10,6 +10,7 @@ type TProductTile = {
   image?: string;
   className?: string;
   label?: string;
+  href?: string;
   description?: string;
   img?: string;
 };
@@ -44,6 +45,7 @@ const flexPistacho: TProductTile = {
   className: "from-b-purple to-b-yellow-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-14.jpg",
+  href: "/productos/pistacho",
 };
 const flexAlmendra: TProductTile = {
   type: "product",
@@ -52,6 +54,7 @@ const flexAlmendra: TProductTile = {
   className: "from-b-pink to-b-green-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-13.jpg",
+  href: "/productos/almendra",
 };
 const flexMacadamia: TProductTile = {
   type: "product",
@@ -60,6 +63,7 @@ const flexMacadamia: TProductTile = {
   className: "from-b-blue to-b-pink-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-10.jpg",
+  href: "/productos/macadamia",
 };
 const flexCocoa: TProductTile = {
   type: "product",
@@ -68,6 +72,7 @@ const flexCocoa: TProductTile = {
   className: "from-b-green to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-8.jpg",
+  href: "/productos/maranon-cocoa-especias",
 };
 const flexCanela: TProductTile = {
   type: "product",
@@ -76,6 +81,7 @@ const flexCanela: TProductTile = {
   className: "from-b-yellow to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-9.jpg",
+  href: "/productos/maranon-canela-especias",
 };
 const flexMani: TProductTile = {
   type: "product",
@@ -84,6 +90,7 @@ const flexMani: TProductTile = {
   className: "from-b-yellow to-b-yellow-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-12.jpg",
+  href: "/productos/mani",
 };
 const flexPink: TProductTile = {
   type: "product",
@@ -92,6 +99,7 @@ const flexPink: TProductTile = {
   className: "from-b-teal to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-2.jpg",
+  href: "/productos/macadamia-pink-fud",
 };
 const flexMaranon: TProductTile = {
   type: "product",
@@ -100,6 +108,7 @@ const flexMaranon: TProductTile = {
   className: "from-b-blue to-b-yellow-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-11.jpg",
+  href: "/productos/maranon",
 };
 const vidrioAlmendras: TProductTile = {
   type: "product",
@@ -108,6 +117,7 @@ const vidrioAlmendras: TProductTile = {
   className: "from-b-purple to-b-yellow-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-7.jpg",
+  href: "/productos/almendra",
 };
 const vidrioCanela: TProductTile = {
   type: "product",
@@ -116,6 +126,7 @@ const vidrioCanela: TProductTile = {
   className: "from-b-yellow to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-9.jpg",
+  href: "/productos/maranon-canela-especias",
 };
 const vidrioCocoa: TProductTile = {
   type: "product",
@@ -124,6 +135,7 @@ const vidrioCocoa: TProductTile = {
   className: "from-b-green to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-8.jpg",
+  href: "/productos/maranon-cocoa-especias",
 };
 const vidrioGolden: TProductTile = {
   type: "product",
@@ -132,6 +144,7 @@ const vidrioGolden: TProductTile = {
   className: "from-b-yellow to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-1.jpg",
+  href: "/productos/macadamia-golden-mix",
 };
 const vidrioMacadamia: TProductTile = {
   type: "product",
@@ -140,6 +153,7 @@ const vidrioMacadamia: TProductTile = {
   className: "from-b-blue to-b-purple-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-4.jpg",
+  href: "/productos/macadamia",
 };
 const vidrioMani: TProductTile = {
   type: "product",
@@ -148,6 +162,7 @@ const vidrioMani: TProductTile = {
   className: "from-b-teal to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-6.jpg",
+  href: "/productos/mani",
 };
 const vidrioMaranon: TProductTile = {
   type: "product",
@@ -156,6 +171,7 @@ const vidrioMaranon: TProductTile = {
   className: "from-b-pink to-b-blue-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-5.jpg",
+  href: "/productos/maranon",
 };
 const vidrioMatcha: TProductTile = {
   type: "product",
@@ -164,6 +180,7 @@ const vidrioMatcha: TProductTile = {
   className: "from-b-purple to-b-teal-light",
   // className: randomGradientFromTo(),
   label: "/labels/Etiquetas-para-web-3.jpg",
+  href: "/productos/macadamia-matchacha",
 };
 
 const comments: TProductTile[] = [
@@ -320,6 +337,7 @@ const tilesMapper = (tile: TProductTile, index: number, column: number) => {
           image={tile.image}
           className={tile.className}
           modalImageUrl={tile.label}
+          href={tile.href}
         />
       </FadeInMotion>
     );

@@ -60,3 +60,31 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Product tile SVG decorations — randomized hover */
+.decor-leaf,
+.decor-blob,
+.decor-dots {
+  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+}
+
+.decor-leaf {
+  transform-origin: var(--leaf-origin, bottom left);
+}
+
+.decor-blob {
+  transform-origin: center;
+}
+
+.product-tile:hover .decor-leaf {
+  transform: translateX(-12px) rotate(var(--leaf-rot)) scale(var(--leaf-scale));
+}
+
+.product-tile:hover .decor-blob {
+  transform: scale(var(--blob-scale)) rotate(var(--blob-rot));
+  opacity: var(--blob-opacity);
+}
+
+.product-tile:hover .decor-dots {
+  transform: translate(var(--dots-x), var(--dots-y)) rotate(var(--dots-rot));
+}
