@@ -80,7 +80,7 @@ const data: ProductPageData = {
     { title: "En recetas de cocina", description: "Ideal para salsas, aderezos, postres y reposteria. Le da un toque gourmet unico a cualquier preparacion.", emoji: "\uD83D\uDC69\u200D\uD83C\uDF73" },
     { title: "Directo de la cuchara", description: "La forma mas pura de disfrutarla. Simplemente abre el frasco, toma una cuchara y disfruta ese sabor inigualable.", emoji: "\uD83E\uDD44" },
   ],
-  recipeSlug: "macadamia",
+  recipeSlug: "crema-de-macadamia-nutti",
   presentations: [
     { type: "vidrio", image: "/products/vidrio-macadamia.png", alt: "Crema de Macadamia Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentacion clasica en frasco de vidrio. Ideal para tener en casa. Aproximadamente 12 porciones." },
     { type: "sachet", image: "/products/sachet-macadamia.png", alt: "Crema de Macadamia Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible y portatil. Perfecta para llevar a cualquier lugar. Presiona, mezcla bien y disfruta." },

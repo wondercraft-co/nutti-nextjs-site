@@ -65,7 +65,7 @@ const data: ProductPageData = {
     { title: "En avena o granola", description: "Agrega una cucharada a tu bowl de avena o granola para un desayuno indulgente y nutritivo con un color hermoso.", emoji: "\uD83E\uDD63" },
     { title: "En smoothies rosas", description: "Mezcla con leche y banana congelada para un smoothie rosa cremoso, delicioso y lleno de antioxidantes.", emoji: "\uD83E\uDD64" },
   ],
-  recipeSlug: "macadamia-pink-fud",
+  recipeSlug: "crema-de-macadamia-pitaya-rosada",
   presentations: [
     { type: "vidrio", image: "/products/vidrio-pink.png", alt: "Crema de Macadamia Pink Fud Nutti vidrio", weight: "230g", servings: "12", description: "Presentacion en frasco de vidrio. Ideal para tener en casa y disfrutar a diario." },
     { type: "sachet", image: "/products/sachet-pink.png", alt: "Crema de Macadamia Pink Fud Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible y portatil. Perfecta para llevar tu snack rosado a todas partes." },

@@ -65,7 +65,7 @@ const data: ProductPageData = {
     { title: "Reposteria saludable", description: "Base perfecta para brownies, galletas y postres saludables sin harinas refinadas.", emoji: "\uD83C\uDF70" },
     { title: "Directo de la cuchara", description: "Disfrutala sola para un snack nutritivo y satisfactorio en cualquier momento del dia.", emoji: "\uD83E\uDD44" },
   ],
-  recipeSlug: "almendras",
+  recipeSlug: "crema-de-almendra-nutti",
   presentations: [
     { type: "vidrio", image: "/products/vidrio-almendras.png", alt: "Crema de Almendra Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentacion clasica en frasco de vidrio. Ideal para tener en casa. Aproximadamente 12 porciones." },
     { type: "sachet", image: "/products/sachet-almendra.png", alt: "Crema de Almendra Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible y portatil. Perfecta para llevar a cualquier lugar. Presiona, mezcla bien y disfruta." },

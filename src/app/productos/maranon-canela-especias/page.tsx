@@ -65,7 +65,7 @@ const data: ProductPageData = {
     { title: "Untada en pan o waffles", description: "Transforma un simple pan tostado o waffle en un desayuno aromatico y reconfortante.", emoji: "\uD83E\uDDC7" },
     { title: "En reposteria", description: "Base ideal para roles de canela, galletas speculoos y postres especiados saludables.", emoji: "\uD83C\uDF70" },
   ],
-  recipeSlug: undefined,
+  recipeSlug: "crema-de-maranon-canela-and-especias-nutti",
   presentations: [
     { type: "vidrio", image: "/products/vidrio-canela.png", alt: "Crema de Maranon Canela y Especias Nutti vidrio 230g", weight: "230g", servings: "12", description: "Presentacion en frasco de vidrio. Ideal para disfrutar su aroma y sabor calido a diario. Aproximadamente 12 porciones." },
     { type: "sachet", image: "/products/sachet-canela.png", alt: "Crema de Maranon Canela y Especias Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible y portatil. Lleva el calor de la canela a cualquier lugar." },

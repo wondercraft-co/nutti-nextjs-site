@@ -65,7 +65,7 @@ const data: ProductPageData = {
     { title: "Reposteria con matcha", description: "Base perfecta para galletas, brownies y postres con el sabor unico del matcha y la cremosidad de la macadamia.", emoji: "\uD83C\uDF70" },
     { title: "Directo de la cuchara", description: "Una experiencia de sabor zen. El matcha combinado con macadamia es un viaje sensorial unico.", emoji: "\uD83E\uDD44" },
   ],
-  recipeSlug: "macadamia-matchacha",
+  recipeSlug: "crema-de-macadamia-te-matcha-nutti",
   presentations: [
     { type: "vidrio", image: "/products/vidrio-matcha.png", alt: "Crema de Macadamia Matchacha Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentacion en frasco de vidrio. Ideal para tu ritual diario de bienestar. Aproximadamente 12 porciones." },
   ],

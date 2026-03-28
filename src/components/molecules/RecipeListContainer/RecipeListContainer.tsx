@@ -39,24 +39,50 @@ const RecipeListContainer = async ({ tag = "" }: IRecipeListContainerProps) => {
   );
   return (
     <>
-      <div className="bg-b-orange text-b-red-dark pb-14 pt-32 md:pt-40">
-        <div className="container px-5">
-          <h1 className="pb-5 font-serif text-5xl font-semibold">
+      {/* Hero header */}
+      <div className="relative overflow-hidden bg-b-orange text-b-red-dark pb-10 pt-32 md:pt-40">
+        {/* Decorative circles */}
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-b-yellow/30 blur-3xl" />
+        <div className="pointer-events-none absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-b-pink/10 blur-2xl" />
+
+        <div className="container relative z-10 px-5">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-b-red-dark/60">
+            Inspírate en la cocina
+          </p>
+          <h1 className="font-serif text-5xl font-semibold md:text-7xl">
             Recetas Nutti
           </h1>
-          <div className="mb-4 flex gap-5 font-semibold hidden">
-            Cuál de las cremas Nutti tienes?
-          </div>
-          <div className="hidden">
+          <p className="mt-3 max-w-lg text-lg text-b-red-dark/70">
+            Descubre recetas deliciosas y saludables hechas con nuestras cremas de nueces.
+          </p>
+
+          {/* Product filters */}
+          <div className="mt-8">
+            <p className="mb-3 text-sm font-semibold text-b-red-dark/50">
+              Filtrar por producto
+            </p>
             <ul className="flex flex-wrap gap-2">
+              <li>
+                <Link
+                  className={cn(
+                    "recipe-filter-pill inline-block rounded-full border-2 px-4 py-2 text-sm font-semibold transition-all duration-200",
+                    !tag
+                      ? "border-b-red-dark bg-b-red-dark text-white"
+                      : "border-b-red-dark/20 bg-white/60 text-b-red-dark hover:border-b-red-dark/40 hover:bg-white"
+                  )}
+                  href="/recetas"
+                >
+                  Todas
+                </Link>
+              </li>
               {recipesIngredients.map((product) => (
                 <li key={product.slug}>
                   <Link
                     className={cn(
-                      "bg-b-back hover:bg-b-yellow relative z-10 whitespace-nowrap rounded-full px-3 py-1 font-semibold text-black",
-                      {
-                        "bg-b-yellow": tag === product.slug,
-                      }
+                      "recipe-filter-pill inline-block rounded-full border-2 px-4 py-2 text-sm font-semibold transition-all duration-200",
+                      tag === product.slug
+                        ? "border-b-red-dark bg-b-red-dark text-white"
+                        : "border-b-red-dark/20 bg-white/60 text-b-red-dark hover:border-b-red-dark/40 hover:bg-white"
                     )}
                     href={
                       tag === product.slug
@@ -72,8 +98,25 @@ const RecipeListContainer = async ({ tag = "" }: IRecipeListContainerProps) => {
           </div>
         </div>
       </div>
-      <div className="container pt-10">
-        <RecipesList recipes={recipes} />
+
+      {/* Recipes grid */}
+      <div className="container px-5 py-12 md:py-16">
+        {recipes.length > 0 ? (
+          <>
+            <p className="mb-8 text-sm font-medium text-gray-400">
+              {recipes.length} receta{recipes.length !== 1 ? "s" : ""}
+              {tag ? ` con ${recipesIngredients.find(p => p.slug === tag)?.name || tag}` : ""}
+            </p>
+            <RecipesList recipes={recipes} />
+          </>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-20 text-center">
+            <p className="text-lg text-gray-400">No hay recetas con este producto aún.</p>
+            <Link href="/recetas" className="mt-4 rounded-full bg-b-orange px-6 py-2 font-semibold text-b-red-dark transition-colors hover:bg-b-yellow">
+              Ver todas las recetas
+            </Link>
+          </div>
+        )}
       </div>
     </>
   );

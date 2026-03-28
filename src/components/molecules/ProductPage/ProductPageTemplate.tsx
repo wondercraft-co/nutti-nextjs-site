@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MainLayout from "@/components/molecules/MainLayout";
 import ProductFAQSection from "./ProductFAQSection";
+import ProductRecipesSection from "./ProductRecipesSection";
 import type { ProductPageData } from "./types";
 
 interface ProductPageTemplateProps {
@@ -138,9 +139,7 @@ export default function ProductPageTemplate({
       </section>
 
       {/* Ingredient Strip */}
-      <section
-        className={`bg-gradient-to-r from-${data.gradientFrom} to-${data.gradientTo} py-6`}
-      >
+      <section className="bg-b-red-dark py-6">
         <div className="container max-w-6xl px-5">
           <p className="text-white text-center text-lg md:text-xl font-semibold tracking-wide">
             {data.ingredients.includes(",") ? "Ingredientes: " : "Ingrediente unico: "}
@@ -324,18 +323,16 @@ export default function ProductPageTemplate({
               </div>
             ))}
           </div>
-          {data.recipeSlug && (
-            <div className="text-center mt-12">
-              <Link
-                href={`/recetas/${data.recipeSlug}`}
-                className={`bg-white text-b-red-dark font-semibold px-8 py-4 rounded-full hover:bg-gradient-to-r hover:from-${data.gradientFrom} hover:to-${data.gradientTo} hover:text-white transition-all shadow-lg border-2 border-${data.gradientFrom}`}
-              >
-                Ver recetas con {data.name.toLowerCase()}
-              </Link>
-            </div>
-          )}
         </div>
       </section>
+
+      {/* Recipes Section */}
+      {data.recipeSlug && (
+        <ProductRecipesSection
+          recipeSlug={data.recipeSlug}
+          productName={data.name}
+        />
+      )}
 
       {/* Presentations Section */}
       <section className="py-20 md:py-28">
@@ -408,14 +405,12 @@ export default function ProductPageTemplate({
       <ProductFAQSection faqs={data.faqs} />
 
       {/* CTA Section */}
-      <section
-        className={`bg-gradient-to-r from-${data.gradientFrom} to-${data.gradientTo} py-20 md:py-28`}
-      >
+      <section className="bg-b-red-dark py-20 md:py-28">
         <div className="container max-w-4xl px-5 text-center text-white space-y-8">
           <h2 className="text-4xl md:text-5xl font-serif tracking-wide">
             Prueba la {data.fullName.toLowerCase()} Nutti
           </h2>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto">
+          <p className="text-xl text-white/70 max-w-2xl mx-auto">
             Descubre por que miles de personas ya eligieron Nutti como su crema de
             nueces favorita. 100% natural, 100% deliciosa.
           </p>

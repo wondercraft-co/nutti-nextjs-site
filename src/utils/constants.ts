@@ -17,31 +17,39 @@ export const recipesIngredients = [
     slug: "crema-mani",
   },
   {
-    name: "Almendras",
-    slug: "almendras",
+    name: "Almendra",
+    slug: "crema-de-almendra-nutti",
   },
   {
     name: "Marañón",
-    slug: "maranon",
+    slug: "crema-de-maranon-nutti",
   },
   {
     name: "Macadamia",
-    slug: "macadamia",
+    slug: "crema-de-macadamia-nutti",
   },
   {
     name: "Marañón Cocoa & Especias",
     slug: "crema-maranon-cocoa-especias",
   },
   {
-    name: "Macadamia Pink Fud",
-    slug: "macadamia-pink-fud",
+    name: "Marañón Canela & Especias",
+    slug: "crema-de-maranon-canela-and-especias-nutti",
+  },
+  {
+    name: "Macadamia Pitaya Rosada",
+    slug: "crema-de-macadamia-pitaya-rosada",
   },
   {
     name: "Macadamia Golden Mix",
-    slug: "macadamia-golden-mix",
+    slug: "crema-de-macadamia-curcuma-y-especias-nutti",
   },
   {
     name: "Macadamia Matchacha",
-    slug: "macadamia-matchacha",
+    slug: "crema-de-macadamia-te-matcha-nutti",
+  },
+  {
+    name: "Pistacho",
+    slug: "crema-de-pistacho-nutti",
   },
 ];

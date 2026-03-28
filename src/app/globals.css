@@ -88,3 +88,35 @@
 .product-tile:hover .decor-dots {
   transform: translate(var(--dots-x), var(--dots-y)) rotate(var(--dots-rot));
 }
+
+/* Recipe card entrance animation */
+@keyframes recipeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recipe-card {
+  animation: recipeCardIn 0.5s ease-out both;
+}
+
+/* Recipe card hover lift */
+.recipe-card {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+  border-radius: 1rem;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px -8px rgba(71, 12, 22, 0.12);
+}
+
+/* Filter pill active press */
+.recipe-filter-pill:active {
+  transform: scale(0.96);
+}

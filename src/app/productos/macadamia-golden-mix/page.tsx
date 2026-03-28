@@ -65,7 +65,7 @@ const data: ProductPageData = {
     { title: "Untada en pan o tostadas", description: "Un desayuno funcional y delicioso. El sabor especiado transforma una simple tostada en un momento gourmet.", emoji: "\uD83C\uDF5E" },
     { title: "Directo de la cuchara", description: "Disfruta una cucharada como ritual de bienestar. Sabor calido y reconfortante en cualquier momento.", emoji: "\uD83E\uDD44" },
   ],
-  recipeSlug: "macadamia-golden-mix",
+  recipeSlug: "crema-de-macadamia-curcuma-y-especias-nutti",
   presentations: [
     { type: "vidrio", image: "/products/vidrio-golden.png", alt: "Crema de Macadamia Golden Mix Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentacion en frasco de vidrio. Ideal para incorporar a tu rutina diaria de bienestar. Aproximadamente 12 porciones." },
   ],

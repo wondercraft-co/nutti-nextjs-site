@@ -65,7 +65,7 @@ const data: ProductPageData = {
     { title: "En smoothie bowls", description: "Agrega una cucharada a tus bowls para un toque de color, sabor y nutrientes adicionales.", emoji: "\uD83E\uDD64" },
     { title: "Directo de la cuchara", description: "Una experiencia de sabor unica. El pistacho puro es un placer que hay que probar.", emoji: "\uD83E\uDD44" },
   ],
-  recipeSlug: undefined,
+  recipeSlug: "crema-de-pistacho-nutti",
   presentations: [
     { type: "sachet", image: "/products/sachet-pistacho.png", alt: "Crema de Pistacho Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible de 100g. Perfecta para probar y para llevar a cualquier lugar. Presiona, mezcla bien y disfruta." },
   ],

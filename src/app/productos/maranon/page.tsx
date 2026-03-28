@@ -65,7 +65,7 @@ const data: ProductPageData = {
     { title: "Postres y reposteria", description: "Perfecta para cheesecakes veganos, helados caseros y cualquier postre que necesite cremosidad natural.", emoji: "\uD83C\uDF70" },
     { title: "Directo de la cuchara", description: "La favorita de nuestros clientes. Su sabor adictivo te hara volver por mas.", emoji: "\uD83E\uDD44" },
   ],
-  recipeSlug: "maranon",
+  recipeSlug: "crema-de-maranon-nutti",
   presentations: [
     { type: "vidrio", image: "/products/vidrio-maranon.png", alt: "Crema de Maranon Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentacion clasica en frasco de vidrio. Ideal para tener en casa. Aproximadamente 12 porciones." },
     { type: "sachet", image: "/products/sachet-maranon.png", alt: "Crema de Maranon Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible y portatil. Perfecta para llevar a cualquier lugar." },
