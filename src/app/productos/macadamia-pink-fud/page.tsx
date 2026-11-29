@@ -45,15 +45,15 @@ const data: ProductPageData = {
     { title: "Minerales esenciales", description: "La macadamia aporta magnesio y manganeso, mientras la pitaya complementa con hierro y calcio. Una combinacion mineral completa.", color: "from-b-purple to-b-blue-light", emoji: "\u2728" },
   ],
   nutritionRows: [
-    { label: "Calorias", per100: "717", perServing: "143" },
-    { label: "Grasa total", per100: "71g", perServing: "14.2g" },
+    { label: "Calorias", per100: "697", perServing: "139" },
+    { label: "Grasa total", per100: "67g", perServing: "13.4g" },
     { label: "Grasa saturada", per100: "11g", perServing: "2.2g", indent: true },
     { label: "Grasa trans", per100: "0mg", perServing: "0mg", indent: true },
-    { label: "Carbohidratos", per100: "11g", perServing: "2.2g" },
-    { label: "Fibra dietetica", per100: "7g", perServing: "1.4g", indent: true },
-    { label: "Azucares", per100: "2.3g", perServing: "0.5g", indent: true },
-    { label: "Proteina", per100: "9g", perServing: "1.8g" },
-    { label: "Sodio", per100: "37mg", perServing: "7.4mg" },
+    { label: "Carbohidratos", per100: "16g", perServing: "3.2g" },
+    { label: "Fibra dietaria", per100: "8.1g", perServing: "1.6g", indent: true },
+    { label: "Azucares", per100: "7.4g", perServing: "1.5g", indent: true },
+    { label: "Proteina", per100: "7.7g", perServing: "1.5g" },
+    { label: "Sodio", per100: "3.7mg", perServing: "0.7mg" },
   ],
   servingSize: "2 cucharadas (20g)",
   servingsPerContainer: "5",
@@ -71,8 +71,8 @@ const data: ProductPageData = {
     { type: "sachet", image: "/products/sachet-pink.png", alt: "Crema de Macadamia Pink Fud Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible y portatil. Perfecta para llevar tu snack rosado a todas partes." },
   ],
   testimonials: [
-    { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos" },
-    { name: "rossicocina", text: "Las quiero todas" },
+    { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos", img: "/profiles/drcarlosjaramillo.jpg" },
+    { name: "rossicocina", text: "Las quiero todas", img: "/profiles/rossicocina.jpg" },
     { name: "ceciliagomez24037", text: "Son las mejores que he probado tanto en textura como en sabor." },
     { name: "cuidartebynatalia", text: "Nos hacen muy felices porque son DELICIOSAS." },
   ],
@@ -96,7 +96,7 @@ const jsonLd = {
   description: "Crema de macadamia con pitaya rosada en polvo. Sin azucar anadida, sin conservantes ni aceites anadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },
-  nutrition: { "@type": "NutritionInformation", calories: "143 cal", fatContent: "14.2g", proteinContent: "1.8g", fiberContent: "1.4g", sodiumContent: "7.4mg", sugarContent: "0.5g" },
+  nutrition: { "@type": "NutritionInformation", calories: "139 cal", fatContent: "13.4g", proteinContent: "1.5g", fiberContent: "1.6g", sodiumContent: "0.7mg", sugarContent: "1.5g" },
 };
 
 export default function PinkFudProductPage() {

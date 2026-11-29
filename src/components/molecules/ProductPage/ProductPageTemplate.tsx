@@ -139,15 +139,28 @@ export default function ProductPageTemplate({
       </section>
 
       {/* Ingredient Strip */}
-      <section className="bg-b-red-dark py-6">
-        <div className="container max-w-6xl px-5">
-          <p className="text-white text-center text-lg md:text-xl font-semibold tracking-wide">
-            {data.ingredients.includes(",") ? "Ingredientes: " : "Ingrediente unico: "}
-            <span className="font-serif text-2xl md:text-3xl">
-              {data.ingredients}
-            </span>
-            {!data.ingredients.includes(",") && " — Nada mas, nada menos"}
+      <section className={`relative bg-gradient-to-r from-${data.gradientFrom}/30 via-${data.gradientTo}/30 to-${data.gradientFrom}/30 py-14 md:py-16 overflow-hidden`}>
+        <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-${data.gradientFrom} via-${data.gradientTo} to-${data.gradientFrom}`} />
+        <div className={`absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-${data.gradientFrom} via-${data.gradientTo} to-${data.gradientFrom}`} />
+        <div className="container max-w-4xl px-5">
+          <p className="text-center text-b-red-dark/60 text-xs uppercase tracking-[0.25em] font-semibold mb-6">
+            {data.ingredients.includes(",") ? "Ingredientes" : "Ingrediente unico"}
           </p>
+          <p className="text-center">
+            {data.ingredients
+              .split(/,\s*|\s+y\s+/)
+              .map((ingredient, i) => (
+                <span key={i}>
+                  {i > 0 && <span className="text-b-red-dark/25 mx-2 font-bold">·</span>}
+                  <span className="font-serif text-xl md:text-2xl text-b-red-dark tracking-wide">
+                    {ingredient.trim()}
+                  </span>
+                </span>
+              ))}
+          </p>
+          {!data.ingredients.includes(",") && (
+            <p className="mt-4 text-center text-b-red-dark/50 text-sm italic">Nada mas, nada menos</p>
+          )}
         </div>
       </section>
 
@@ -195,10 +208,16 @@ export default function ProductPageTemplate({
                 key={benefit.title}
                 className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow"
               >
-                <div
-                  className={`bg-gradient-to-t ${benefit.color} w-14 h-14 rounded-2xl mb-5 flex items-center justify-center text-2xl`}
-                >
-                  {benefit.emoji}
+                <div className="relative w-14 h-14 mb-5">
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-t ${benefit.color} opacity-20 rounded-2xl`}
+                  />
+                  <div
+                    className="relative w-full h-full flex items-center justify-center text-2xl"
+                    style={{ textShadow: "-1px -1px 0 rgba(255,255,255,0.8), 1px -1px 0 rgba(255,255,255,0.8), -1px 1px 0 rgba(255,255,255,0.8), 1px 1px 0 rgba(255,255,255,0.8), 0 -2px 0 rgba(255,255,255,0.8), 0 2px 0 rgba(255,255,255,0.8), -2px 0 0 rgba(255,255,255,0.8), 2px 0 0 rgba(255,255,255,0.8)" }}
+                  >
+                    {benefit.emoji}
+                  </div>
                 </div>
                 <h3 className="text-xl font-bold text-b-red-dark mb-3">
                   {benefit.title}
@@ -313,7 +332,7 @@ export default function ProductPageTemplate({
                 key={use.title}
                 className="bg-white rounded-3xl p-7 shadow-lg text-center hover:shadow-xl transition-shadow"
               >
-                <div className="text-4xl mb-4">{use.emoji}</div>
+                <div className="text-4xl mb-4" style={{ textShadow: "-1px -1px 0 rgba(255,255,255,0.8), 1px -1px 0 rgba(255,255,255,0.8), -1px 1px 0 rgba(255,255,255,0.8), 1px 1px 0 rgba(255,255,255,0.8), 0 -2px 0 rgba(255,255,255,0.8), 0 2px 0 rgba(255,255,255,0.8), -2px 0 0 rgba(255,255,255,0.8), 2px 0 0 rgba(255,255,255,0.8)" }}>{use.emoji}</div>
                 <h3 className="text-lg font-bold text-b-red-dark mb-2">
                   {use.title}
                 </h3>
@@ -378,15 +397,34 @@ export default function ProductPageTemplate({
               Lo que dicen nuestros clientes
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {data.testimonials.map((testimonial) => (
+              {data.testimonials.map((testimonial, i) => {
+                const gradients = [
+                  `from-${data.gradientFrom} to-${data.gradientTo}`,
+                  `from-${data.gradientTo} to-${data.gradientFrom}`,
+                  `from-${data.gradientFrom} to-amber-300`,
+                  `from-${data.gradientTo} to-rose-300`,
+                  `from-teal-300 to-${data.gradientFrom}`,
+                  `from-purple-300 to-${data.gradientTo}`,
+                ];
+                return (
                 <div
                   key={testimonial.name}
                   className="bg-white p-6 rounded-2xl shadow-lg"
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <div
-                      className={`w-10 h-10 rounded-full bg-gradient-to-t from-${data.gradientFrom} to-${data.gradientTo} flex-shrink-0`}
-                    />
+                    {testimonial.img ? (
+                      <Image
+                        src={testimonial.img}
+                        alt={testimonial.name}
+                        width={40}
+                        height={40}
+                        className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                      />
+                    ) : (
+                      <div
+                        className={`w-10 h-10 rounded-full bg-gradient-to-br ${gradients[i % gradients.length]} flex-shrink-0`}
+                      />
+                    )}
                     <span className="font-bold text-b-red-dark text-sm">
                       @{testimonial.name}
                     </span>
@@ -395,7 +433,8 @@ export default function ProductPageTemplate({
                     &ldquo;{testimonial.text}&rdquo;
                   </p>
                 </div>
-              ))}
+              );
+              })}
             </div>
           </div>
         </section>

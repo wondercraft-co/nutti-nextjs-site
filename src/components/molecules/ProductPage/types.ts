@@ -30,6 +30,7 @@ export type ProductUse = {
 export type ProductTestimonial = {
   name: string;
   text: string;
+  img?: string;
 };
 
 export type ProductFAQ = {

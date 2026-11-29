@@ -50,7 +50,7 @@ const data: ProductPageData = {
     { label: "Grasa saturada", per100: "13g", perServing: "2.6g", indent: true },
     { label: "Grasa trans", per100: "0mg", perServing: "0mg", indent: true },
     { label: "Carbohidratos", per100: "16g", perServing: "3.2g" },
-    { label: "Fibra dietetica", per100: "3.1g", perServing: "0.62g", indent: true },
+    { label: "Fibra dietaria", per100: "3.1g", perServing: "0.62g", indent: true },
     { label: "Azucares", per100: "5.5g", perServing: "1.1g", indent: true },
     { label: "Proteina", per100: "15g", perServing: "3g" },
     { label: "Sodio", per100: "152mg", perServing: "30.4mg" },
@@ -71,10 +71,10 @@ const data: ProductPageData = {
     { type: "sachet", image: "/products/sachet-cocoa.png", alt: "Crema de Maranon Cocoa y Especias Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentacion flexible y portatil. Tu dosis de cacao saludable para llevar a todas partes." },
   ],
   testimonials: [
-    { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos" },
+    { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos", img: "/profiles/drcarlosjaramillo.jpg" },
     { name: "cristi.titi2312", text: "Todas son deliciosas, super recomendadas." },
     { name: "ceciliagomez24037", text: "Son las mejores que he probado tanto en textura como en sabor." },
-    { name: "rossicocina", text: "Las quiero todas" },
+    { name: "rossicocina", text: "Las quiero todas", img: "/profiles/rossicocina.jpg" },
     { name: "cuidartebynatalia", text: "Nos hacen muy felices porque son DELICIOSAS." },
   ],
   faqs: [

@@ -108,6 +108,26 @@ const config: Config = {
       },
     },
   },
+  safelist: [
+    // Dynamic gradient classes used in product pages
+    // /30 opacity variants for ingredient strip gradients
+    "from-b-yellow/30", "from-b-teal-light/30", "from-b-teal/30", "from-b-pink/30",
+    "from-b-green/30", "from-b-purple/30", "from-b-blue/30",
+    "from-b-yellow-light/30", "from-b-green-light/30", "from-b-purple-light/30", "from-b-blue-light/30", "from-b-pink-light/30",
+    "via-b-yellow/30", "via-b-teal-light/30", "via-b-teal/30", "via-b-pink/30",
+    "via-b-green/30", "via-b-purple/30", "via-b-blue/30",
+    "via-b-yellow-light/30", "via-b-green-light/30", "via-b-purple-light/30", "via-b-blue-light/30", "via-b-pink-light/30",
+    "to-b-yellow/30", "to-b-teal-light/30", "to-b-teal/30", "to-b-pink/30",
+    "to-b-green/30", "to-b-purple/30", "to-b-blue/30",
+    "to-b-yellow-light/30", "to-b-green-light/30", "to-b-purple-light/30", "to-b-blue-light/30", "to-b-pink-light/30",
+    // Solid gradient stops
+    "from-b-yellow", "from-b-teal-light", "from-b-teal", "from-b-pink", "from-b-green",
+    "from-b-purple", "from-b-blue", "from-b-yellow-light", "from-b-green-light", "from-b-purple-light", "from-b-blue-light", "from-b-pink-light",
+    "via-b-yellow", "via-b-teal-light", "via-b-teal", "via-b-pink", "via-b-green",
+    "via-b-purple", "via-b-blue", "via-b-yellow-light", "via-b-green-light", "via-b-purple-light", "via-b-blue-light", "via-b-pink-light",
+    "to-b-yellow", "to-b-teal-light", "to-b-teal", "to-b-pink", "to-b-green",
+    "to-b-purple", "to-b-blue", "to-b-yellow-light", "to-b-green-light", "to-b-purple-light", "to-b-blue-light", "to-b-pink-light",
+  ],
   plugins: [],
 };
 export default config;
