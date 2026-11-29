@@ -23,10 +23,10 @@ const RecipeCard = ({ recipe }: IRecipeCardProps) => {
           sizes="(max-width: 800px) 100vw, 800px"
           placeholder="blur"
           blurDataURL={recipe.image.asset.metadata.lqip}
-          className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
+          className="aspect-video w-full rounded-2xl bg-gray-100 object-cover sm:aspect-2/1 lg:aspect-3/2"
           alt=""
         />
-        <div className="absolute w-full h-full top-0 z-[1] bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl pointer-events-none" />
+        <div className="absolute w-full h-full top-0 z-1 bg-linear-to-t from-black/60 via-transparent to-transparent rounded-2xl pointer-events-none" />
 
         <div className="mt-3 flex items-center gap-x-4 text-xs flex-wrap absolute bottom-2 left-2 gap-1">
           {recipe.ingredients

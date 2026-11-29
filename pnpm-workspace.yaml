@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: false
+
+# next-sanity-image has no release declaring Next 16 support; works at runtime
+peerDependencyRules:
+  allowedVersions:
+    next-sanity-image>next: '16'

@@ -1,5 +1,5 @@
 // ./src/utils/sanity/client.ts
-import { createClient } from "next-sanity";
+import { createClient } from "@sanity/client";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID; // "pv8y60vp"
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET; // "production"

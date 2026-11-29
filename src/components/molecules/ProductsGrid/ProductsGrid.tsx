@@ -329,7 +329,7 @@ const tilesMapper = (tile: TProductTile, index: number, column: number) => {
         <div className="bg-white p-4 rounded-2xl flex justify-start gap-3 shadow-xl">
           <div
             className={cn(
-              "bg-gradient-to-t w-10 h-10 flex-shrink-0 rounded-full",
+              "bg-linear-to-t w-10 h-10 shrink-0 rounded-full",
               tile.className
             )}
           >

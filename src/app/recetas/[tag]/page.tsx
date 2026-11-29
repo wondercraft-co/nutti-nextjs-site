@@ -15,11 +15,9 @@ export const metadata: Metadata = {
 export default async function Recipes({
   params,
 }: {
-  params: {
-    tag: string;
-  };
+  params: Promise<{ tag: string }>;
 }) {
-  const { tag } = params;
+  const { tag } = await params;
   return (
     <MainLayout>
       <RecipeListContainer tag={tag} />

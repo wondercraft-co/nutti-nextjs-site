@@ -1,62 +1,208 @@
-@font-face {
-  font-family: "HK Grotesk";
-  src: url("/fonts/HKGrotesk-Medium.woff2") format("woff2"),
-    url("/fonts/HKGrotesk-Medium.woff") format("woff");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+@import 'tailwindcss';
+
+/* Gradient stops built from dynamic class names in product pages */
+@source inline("{from,via,to}-b-{yellow,yellow-light,teal,teal-light,pink,pink-light,green,green-light,purple,purple-light,blue,blue-light}{,/30}");
+
+@theme inline {
+  --font-sans: var(--font-hk-grotesk);
+  --font-serif: var(--font-orange);
 }
 
-@font-face {
-  font-family: "HK Grotesk";
-  src: url("/fonts/HKGrotesk-Light.woff2") format("woff2"),
-    url("/fonts/HKGrotesk-Light.woff") format("woff");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
+@theme {
+  --color-b-back: #fdf6ee;
+
+  --color-b-pink: #e35ca9;
+  --color-b-pink-light: #e991c3;
+
+  --color-b-teal: #31c5ba;
+  --color-b-teal-light: #b4e7e3;
+
+  --color-b-green: #01a17a;
+  --color-b-green-light: #6cf4dc;
+
+  --color-b-yellow: #f0b485;
+  --color-b-yellow-light: #f8e99e;
+
+  --color-b-orange: #ffddc6;
+
+  --color-b-red: #e35c5c;
+  --color-b-red-dark: #470c16;
+
+  --color-b-purple: #9376bb;
+  --color-b-purple-light: #dec6ff;
+
+  --color-b-blue: #62c2d7;
+  --color-b-blue-light: #b8dff0;
+
+  --animate-overlayShow: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-contentShow: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slideDownAndFade: slideDownAndFade 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slideLeftAndFade: slideLeftAndFade 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slideUpAndFade: slideUpAndFade 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slideRightAndFade: slideRightAndFade 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slideDown: slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1);
+  --animate-slideUp: slideUp 300ms cubic-bezier(0.87, 0, 0.13, 1);
+
+  @keyframes overlayShow {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes contentShow {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  @keyframes slideDownAndFade {
+    from {
+      opacity: 0;
+      transform: translateY(-2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slideLeftAndFade {
+    from {
+      opacity: 0;
+      transform: translateX(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes slideUpAndFade {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slideRightAndFade {
+    from {
+      opacity: 0;
+      transform: translateX(-2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes slideDown {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes slideUp {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
 }
 
-@font-face {
-  font-family: "HK Grotesk";
-  src: url("/fonts/HKGrotesk-Bold.woff2") format("woff2"),
-    url("/fonts/HKGrotesk-Bold.woff") format("woff");
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
+@utility container {
+  margin-inline: auto;
 }
 
-@font-face {
-  font-family: "HK Grotesk";
-  src: url("/fonts/HKGrotesk-SemiBold.woff2") format("woff2"),
-    url("/fonts/HKGrotesk-SemiBold.woff") format("woff");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
+/*
+  v4 defaults border color to currentcolor and buttons to cursor: default.
+  Keep the v3 look until every element sets these explicitly.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-@font-face {
-  font-family: "HK Grotesk";
-  src: url("/fonts/HKGrotesk-Regular.woff2") format("woff2"),
-    url("/fonts/HKGrotesk-Regular.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+@layer base {
+  @font-face {
+    font-family: 'HK Grotesk';
+    src:
+      url('/fonts/HKGrotesk-Medium.woff2') format('woff2'),
+      url('/fonts/HKGrotesk-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'HK Grotesk';
+    src:
+      url('/fonts/HKGrotesk-Light.woff2') format('woff2'),
+      url('/fonts/HKGrotesk-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'HK Grotesk';
+    src:
+      url('/fonts/HKGrotesk-Bold.woff2') format('woff2'),
+      url('/fonts/HKGrotesk-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'HK Grotesk';
+    src:
+      url('/fonts/HKGrotesk-SemiBold.woff2') format('woff2'),
+      url('/fonts/HKGrotesk-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'HK Grotesk';
+    src:
+      url('/fonts/HKGrotesk-Regular.woff2') format('woff2'),
+      url('/fonts/HKGrotesk-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Orange Squash Demo';
+    src: url('/fonts/OrangeSquashDemo-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --font-hk-grotesk: 'HK Grotesk', sans-serif;
+    --font-orange: 'Orange Squash Demo', serif;
+  }
 }
-
-@font-face {
-  font-family: 'Orange Squash Demo';
-  src: url('/fonts/OrangeSquashDemo-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-
-:root {
-  --font-hk-grotesk: "HK Grotesk", sans-serif;
-  --font-orange: "Orange Squash Demo", serif;
-}
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;

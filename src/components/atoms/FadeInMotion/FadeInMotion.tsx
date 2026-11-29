@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 interface IFadeInMotionProps {
   children: React.ReactNode;
@@ -17,10 +17,7 @@ const FadeInMotion = ({ children, delay = 0 }: IFadeInMotionProps) => {
       initial="hidden"
       animate="show"
       variants={item}
-      transition={{
-        delay: delay,
-        easings: "easeInOut",
-      }}
+      transition={{ delay }}
     >
       {children}
     </motion.div>
