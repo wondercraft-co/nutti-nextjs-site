@@ -27,7 +27,7 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
         className="relative block overflow-hidden rounded-2xl"
       >
         {/* Image */}
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-4/3 overflow-hidden">
           <Image
             src={imageProps.src}
             loader={imageProps.loader}
@@ -40,7 +40,7 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
           />
 
           {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
 
           {/* Title overlay on image */}
           <div className="absolute inset-x-0 bottom-0 p-5">

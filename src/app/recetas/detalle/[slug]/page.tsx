@@ -6,9 +6,9 @@ import Link from "next/link";
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import { Metadata } from "next/types";
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 const getRecipe = async (slug: string) => {
@@ -43,7 +43,7 @@ const getRecipe = async (slug: string) => {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { slug } = params;
+  const { slug } = await params;
   const recipe = await getRecipe(slug);
 
   return {
@@ -60,7 +60,7 @@ export async function generateMetadata({
 }
 
 export default async function RecipeDetail({ params }: PageProps) {
-  const { slug } = params;
+  const { slug } = await params;
   const recipe = await getRecipe(slug);
   return (
     <MainLayout>

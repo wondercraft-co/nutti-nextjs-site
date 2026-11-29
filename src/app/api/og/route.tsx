@@ -1,7 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const runtime = "edge";
+const publicDataUri = async (file: string) =>
+  `data:image/png;base64,${(await readFile(join(process.cwd(), "public", file))).toString("base64")}`;
+
+// Read from disk: ImageResponse refuses to fetch localhost URLs, and its SVG rasterizer fails on the logo SVG
+const background = publicDataUri("ogbg.png");
+const logo = publicDataUri("nutti-logo-og.png");
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -23,9 +30,9 @@ export async function GET(request: Request) {
         }}
       >
         <img
-          width="871"
-          height="630"
-          src={`https://www.nutti.co/ogbg.png`}
+          width={871}
+          height={630}
+          src={await background}
           alt=""
           style={{
             position: "absolute",
@@ -52,9 +59,9 @@ export async function GET(request: Request) {
         >
           <img
             //100 x36
-            width="150"
-            height="54"
-            src={`https://www.nutti.co/nutti-logo.svg`}
+            width={150}
+            height={55}
+            src={await logo}
             alt=""
             style={{
               marginBottom: 40,

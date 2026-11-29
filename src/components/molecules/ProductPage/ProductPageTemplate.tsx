@@ -24,7 +24,7 @@ export default function ProductPageTemplate({
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
         <div
-          className={`absolute inset-0 bg-gradient-to-b from-${data.gradientFrom}/10 via-${data.gradientTo}/20 to-b-back`}
+          className={`absolute inset-0 bg-linear-to-b from-${data.gradientFrom}/10 via-${data.gradientTo}/20 to-b-back`}
         />
         <div
           className={`absolute top-20 -left-32 w-96 h-96 rounded-full bg-${data.gradientFrom}/10 blur-3xl`}
@@ -37,7 +37,7 @@ export default function ProductPageTemplate({
           <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
             <div className="relative flex justify-center">
               <div
-                className={`absolute inset-0 m-auto w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-t from-${data.gradientFrom} to-${data.gradientTo} opacity-30 blur-2xl`}
+                className={`absolute inset-0 m-auto w-72 h-72 md:w-96 md:h-96 rounded-full bg-linear-to-t from-${data.gradientFrom} to-${data.gradientTo} opacity-30 blur-2xl`}
               />
               <Image
                 src={data.heroImage}
@@ -121,7 +121,7 @@ export default function ProductPageTemplate({
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/distribuidores"
-                  className={`bg-gradient-to-r from-${data.gradientFrom} to-${data.gradientTo} text-white font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-lg`}
+                  className={`bg-linear-to-r from-${data.gradientFrom} to-${data.gradientTo} text-white font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-lg`}
                 >
                   Donde comprar
                 </Link>
@@ -139,9 +139,9 @@ export default function ProductPageTemplate({
       </section>
 
       {/* Ingredient Strip */}
-      <section className={`relative bg-gradient-to-r from-${data.gradientFrom}/30 via-${data.gradientTo}/30 to-${data.gradientFrom}/30 py-14 md:py-16 overflow-hidden`}>
-        <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-${data.gradientFrom} via-${data.gradientTo} to-${data.gradientFrom}`} />
-        <div className={`absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-${data.gradientFrom} via-${data.gradientTo} to-${data.gradientFrom}`} />
+      <section className={`relative bg-linear-to-r from-${data.gradientFrom}/30 via-${data.gradientTo}/30 to-${data.gradientFrom}/30 py-14 md:py-16 overflow-hidden`}>
+        <div className={`absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-${data.gradientFrom} via-${data.gradientTo} to-${data.gradientFrom}`} />
+        <div className={`absolute bottom-0 left-0 right-0 h-1.5 bg-linear-to-r from-${data.gradientFrom} via-${data.gradientTo} to-${data.gradientFrom}`} />
         <div className="container max-w-4xl px-5">
           <p className="text-center text-b-red-dark/60 text-xs uppercase tracking-[0.25em] font-semibold mb-6">
             {data.ingredients.includes(",") ? "Ingredientes" : "Ingrediente unico"}
@@ -210,7 +210,7 @@ export default function ProductPageTemplate({
               >
                 <div className="relative w-14 h-14 mb-5">
                   <div
-                    className={`absolute inset-0 bg-gradient-to-t ${benefit.color} opacity-20 rounded-2xl`}
+                    className={`absolute inset-0 bg-linear-to-t ${benefit.color} opacity-20 rounded-2xl`}
                   />
                   <div
                     className="relative w-full h-full flex items-center justify-center text-2xl"
@@ -247,7 +247,7 @@ export default function ProductPageTemplate({
 
               <div className="bg-white rounded-3xl shadow-lg overflow-hidden">
                 <div
-                  className={`bg-gradient-to-r from-${data.gradientFrom} to-${data.gradientTo} p-5`}
+                  className={`bg-linear-to-r from-${data.gradientFrom} to-${data.gradientTo} p-5`}
                 >
                   <h3 className="text-white font-bold text-lg">
                     Informacion Nutricional
@@ -316,7 +316,7 @@ export default function ProductPageTemplate({
 
       {/* How to Use Section */}
       <section
-        className={`bg-gradient-to-b from-${data.gradientTo}/20 to-b-back py-20 md:py-28`}
+        className={`bg-linear-to-b from-${data.gradientTo}/20 to-b-back py-20 md:py-28`}
       >
         <div className="container max-w-6xl px-5">
           <h2 className="text-4xl md:text-5xl font-serif tracking-wide text-b-red-dark text-center mb-6">
@@ -367,7 +367,7 @@ export default function ProductPageTemplate({
             {data.presentations.map((pres) => (
               <div
                 key={pres.type}
-                className={`bg-gradient-to-t from-${data.gradientFrom} to-${data.gradientTo} rounded-3xl p-10 text-center shadow-xl relative overflow-hidden group`}
+                className={`bg-linear-to-t from-${data.gradientFrom} to-${data.gradientTo} rounded-3xl p-10 text-center shadow-xl relative overflow-hidden group`}
               >
                 <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <Image
@@ -418,11 +418,11 @@ export default function ProductPageTemplate({
                         alt={testimonial.name}
                         width={40}
                         height={40}
-                        className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                        className="w-10 h-10 rounded-full object-cover shrink-0"
                       />
                     ) : (
                       <div
-                        className={`w-10 h-10 rounded-full bg-gradient-to-br ${gradients[i % gradients.length]} flex-shrink-0`}
+                        className={`w-10 h-10 rounded-full bg-linear-to-br ${gradients[i % gradients.length]} shrink-0`}
                       />
                     )}
                     <span className="font-bold text-b-red-dark text-sm">

@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useEffect, useRef } from "react";
 
 const rand = (min: number, max: number) =>
   Math.random() * (max - min) + min;
@@ -7,24 +7,28 @@ const rand = (min: number, max: number) =>
 const origins = ["bottom left", "bottom right", "center left", "center", "top left", "top right"];
 
 const ProductTileDecor = () => {
-  const vars = useMemo(
-    () =>
-      ({
-        "--leaf-rot": `${rand(-12, 12).toFixed(1)}deg`,
-        "--leaf-scale": `${rand(1.04, 1.15).toFixed(2)}`,
-        "--leaf-origin": origins[Math.floor(Math.random() * origins.length)],
-        "--blob-scale": `${rand(1.06, 1.18).toFixed(2)}`,
-        "--blob-rot": `${rand(-6, 6).toFixed(1)}deg`,
-        "--blob-opacity": `${rand(0.25, 0.35).toFixed(2)}`,
-        "--dots-x": `${rand(-8, 8).toFixed(1)}px`,
-        "--dots-y": `${rand(-10, 4).toFixed(1)}px`,
-        "--dots-rot": `${rand(-6, 6).toFixed(1)}deg`,
-      }) as React.CSSProperties,
-    []
-  );
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Randomized after mount so server and client markup match
+  useEffect(() => {
+    const vars = {
+      "--leaf-rot": `${rand(-12, 12).toFixed(1)}deg`,
+      "--leaf-scale": `${rand(1.04, 1.15).toFixed(2)}`,
+      "--leaf-origin": origins[Math.floor(Math.random() * origins.length)],
+      "--blob-scale": `${rand(1.06, 1.18).toFixed(2)}`,
+      "--blob-rot": `${rand(-6, 6).toFixed(1)}deg`,
+      "--blob-opacity": `${rand(0.25, 0.35).toFixed(2)}`,
+      "--dots-x": `${rand(-8, 8).toFixed(1)}px`,
+      "--dots-y": `${rand(-10, 4).toFixed(1)}px`,
+      "--dots-rot": `${rand(-6, 6).toFixed(1)}deg`,
+    };
+    for (const [key, value] of Object.entries(vars)) {
+      ref.current?.style.setProperty(key, value);
+    }
+  }, []);
 
   return (
-    <div className="absolute -ml-16" style={vars}>
+    <div ref={ref} className="absolute -ml-16">
       <svg
         width="382"
         height="326"

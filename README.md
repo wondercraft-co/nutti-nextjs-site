@@ -4,15 +4,14 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 First, run the development server:
 
+Requires Node >=22.12 and pnpm (version pinned in `packageManager`; `corepack enable` picks it up).
+
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
+
+Sanity Studio lives in `sanity/` as a separate pnpm project (own lockfile): `cd sanity && pnpm install && pnpm dev`.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 

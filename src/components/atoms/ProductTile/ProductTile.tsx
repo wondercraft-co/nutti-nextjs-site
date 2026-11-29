@@ -22,7 +22,7 @@ const ProductTile = ({
   return (
     <div
       className={cn(
-        "product-tile bg-gradient-to-t rounded-3xl aspect-square relative flex items-center justify-center shadow-xl overflow-hidden",
+        "product-tile bg-linear-to-t rounded-3xl aspect-square relative flex items-center justify-center shadow-xl overflow-hidden",
         className
       )}
     >

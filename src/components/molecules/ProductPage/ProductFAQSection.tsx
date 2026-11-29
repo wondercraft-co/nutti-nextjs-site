@@ -43,7 +43,7 @@ export default function ProductFAQSection({ faqs }: ProductFAQSectionProps) {
               <Accordion.Header>
                 <Accordion.Trigger className="w-full flex items-center justify-between px-6 py-5 text-left text-b-red-dark font-semibold text-lg hover:bg-b-back/50 transition-colors group">
                   <span>{faq.question}</span>
-                  <ChevronDownIcon className="w-5 h-5 text-b-red-dark/40 flex-shrink-0 ml-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                  <ChevronDownIcon className="w-5 h-5 text-b-red-dark/40 shrink-0 ml-4 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                 </Accordion.Trigger>
               </Accordion.Header>
               <Accordion.Content className="overflow-hidden data-[state=open]:animate-slideDown data-[state=closed]:animate-slideUp">
