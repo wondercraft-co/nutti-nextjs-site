@@ -6,7 +6,6 @@
 
 @theme inline {
   --font-sans: var(--font-hk-grotesk);
-  --font-serif: var(--font-orange);
 }
 
 @theme {
@@ -120,6 +119,13 @@
   }
 }
 
+@utility font-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
+}
+
 @utility container {
   margin-inline: auto;
 }
@@ -194,17 +200,8 @@
     font-display: swap;
   }
 
-  @font-face {
-    font-family: 'Orange Squash Demo';
-    src: url('/fonts/OrangeSquashDemo-Regular.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-  }
-
   :root {
     --font-hk-grotesk: 'HK Grotesk', sans-serif;
-    --font-orange: 'Orange Squash Demo', serif;
   }
 }
 
@@ -266,4 +263,13 @@
 /* Filter pill active press */
 .recipe-filter-pill:active {
   transform: scale(0.96);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

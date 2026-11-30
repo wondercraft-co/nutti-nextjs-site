@@ -35,7 +35,7 @@ export default async function ProductRecipesSection({
   return (
     <section className="py-20 md:py-28 bg-b-back">
       <div className="container max-w-6xl px-5">
-        <h2 className="text-4xl md:text-5xl font-serif tracking-wide text-b-red-dark text-center mb-4">
+        <h2 className="text-4xl md:text-5xl font-display text-b-red-dark text-center mb-4">
           Recetas con {productName}
         </h2>
         <p className="text-center text-lg text-b-red-dark/60 max-w-2xl mx-auto mb-12">

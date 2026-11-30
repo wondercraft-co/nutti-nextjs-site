@@ -49,7 +49,7 @@ const RecipeListContainer = async ({ tag = "" }: IRecipeListContainerProps) => {
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-b-red-dark/60">
             Inspírate en la cocina
           </p>
-          <h1 className="font-serif text-5xl font-semibold md:text-7xl">
+          <h1 className="font-display text-5xl font-semibold md:text-7xl">
             Recetas Nutti
           </h1>
           <p className="mt-3 max-w-lg text-lg text-b-red-dark/70">
