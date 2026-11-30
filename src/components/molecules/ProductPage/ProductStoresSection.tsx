@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { groupByCity } from "@/utils/cities";
-import { sanityClient } from "@/utils/sanity";
+import { getStoreSummaries } from "@/sanity/stores";
 import Wave from "./Wave";
 
-type StoreSummary = { title: string | null; city: string | null };
-
 export default async function ProductStoresSection({ productName }: { productName?: string }) {
-  const stores = await sanityClient.fetch<StoreSummary[]>(
-    `*[_type == "store" && defined(city)]{title, city}`,
-    {},
-    { next: { revalidate: 3600 } }
-  );
+  const stores = await getStoreSummaries();
   if (stores.length === 0) return null;
   const cities = groupByCity(stores)
     .map((c) => ({ key: c.key, name: c.name, count: c.items.length }))

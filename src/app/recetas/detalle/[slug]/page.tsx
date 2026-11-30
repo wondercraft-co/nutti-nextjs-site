@@ -1,17 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock, Users } from "lucide-react";
 import type { Metadata } from "next";
 import LiteYouTube from "@/components/atoms/LiteYouTube";
 import RecipeCard from "@/components/atoms/RecipeCard";
+import SanityImage from "@/components/atoms/SanityImage";
 import MainLayout from "@/components/molecules/MainLayout";
 import { FlavorTile, productCatalog } from "@/components/molecules/ProductPage";
 import {
   SITE_URL,
-  getRecipe,
-  getRecipeSlugs,
-  getRecipesWithIngredient,
   ingredientLine,
   nuttiProducts,
   recipeImageUrl,
@@ -21,12 +18,11 @@ import {
   youtubeId,
 } from "@/utils/recipes";
 import { ingredientSlugAliases } from "@/utils/constants";
+import { getRecipe, getRecipeCards, getRecipeSlugs } from "@/sanity/recipes";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
-
-export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const recipes = await getRecipeSlugs();
@@ -76,7 +72,7 @@ export default async function RecipeDetail({ params }: PageProps) {
   const videoId = youtubeId(recipe.videoUrl);
   const image = recipeImageUrl(recipe);
   const url = `${SITE_URL}/recetas/detalle/${slug}`;
-  const related = mainProduct ? await getRecipesWithIngredient(mainProduct.slug, recipe._id, 4) : [];
+  const related = mainProduct ? await getRecipeCards({ ingredient: mainProduct.slug, excludeId: recipe._id, limit: 4 }) : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -148,10 +144,10 @@ export default async function RecipeDetail({ params }: PageProps) {
               {videoId && image ? (
                 <LiteYouTube id={videoId} title={recipe.title} poster={image} />
               ) : (
-                image && (
+                recipe.image && (
                   <div className="relative aspect-9/16 overflow-hidden rounded-3xl">
-                    <Image
-                      src={image}
+                    <SanityImage
+                      src={recipe.image.asset.url}
                       alt={recipe.title}
                       fill
                       priority

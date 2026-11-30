@@ -3,7 +3,7 @@
 import { ChevronDown, ExternalLink, MapPin, Navigation, Phone, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { groupByCity } from "@/utils/cities";
-import { Store } from "@/utils/sanity";
+import type { Store } from "@/sanity/types";
 
 interface IStoreListProps {
   stores: Store[];

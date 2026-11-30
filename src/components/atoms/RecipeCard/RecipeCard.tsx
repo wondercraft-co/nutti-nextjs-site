@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Play } from "lucide-react";
 import { productCatalog, themeStyle } from "@/components/molecules/ProductPage/catalog";
-import { nuttiProducts, recipeImageUrl } from "@/utils/recipes";
-import { Recipe } from "@/utils/sanity";
+import SanityImage from "@/components/atoms/SanityImage";
+import type { RecipeCard as RecipeCardData } from "@/sanity/types";
+import { nuttiProducts } from "@/utils/recipes";
 
 interface IRecipeCardProps {
-  recipe: Recipe;
+  recipe: RecipeCardData;
   index?: number;
 }
 
@@ -15,7 +15,8 @@ const MAX_CHIPS = 2;
 const ANY_CREAM_SLUG = "crema-nutti-tu-favorita";
 
 const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
-  const image = recipeImageUrl(recipe, 600);
+  const image = recipe.image?.asset.url;
+  const lqip = recipe.image?.asset.metadata?.lqip;
   const products = nuttiProducts(recipe);
   const anyCream = recipe.ingredients?.some((i) => i.ingredient?.slug?.current === ANY_CREAM_SLUG);
   const chips = products.slice(0, MAX_CHIPS);
@@ -29,14 +30,14 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
       >
         <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-b-orange">
           {image && (
-            <Image
+            <SanityImage
               src={image}
               alt=""
               fill
               priority={index < 4}
               sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-              placeholder={recipe.image.asset.metadata?.lqip ? "blur" : "empty"}
-              blurDataURL={recipe.image.asset.metadata?.lqip}
+              placeholder={lqip ? "blur" : "empty"}
+              blurDataURL={lqip}
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
             />
           )}

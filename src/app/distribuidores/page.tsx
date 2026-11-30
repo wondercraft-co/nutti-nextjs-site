@@ -4,9 +4,7 @@ import MainLayout from "@/components/molecules/MainLayout";
 import { HandUnderline } from "@/components/molecules/ProductPage";
 import { groupByCity } from "@/utils/cities";
 import { SITE_URL } from "@/utils/recipes";
-import { Store, sanityClient } from "@/utils/sanity";
-
-export const revalidate = 3600;
+import { getStores } from "@/sanity/stores";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -21,11 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Stockists() {
-  const stores = await sanityClient.fetch<Store[]>(
-    `*[_type == "store" && defined(city)] | order(city asc) [0...500]`,
-    {},
-    { next: { revalidate: 3600 } }
-  );
+  const stores = await getStores();
   const cities = groupByCity(stores);
   const topCities = [...cities].sort((a, b) => b.items.length - a.items.length).slice(0, 6);
 

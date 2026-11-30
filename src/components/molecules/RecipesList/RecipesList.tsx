@@ -1,8 +1,8 @@
 import RecipeCard from "@/components/atoms/RecipeCard";
-import { Recipe } from "@/utils/sanity";
+import type { RecipeCard as RecipeCardData } from "@/sanity/types";
 
 interface IRecipesListProps {
-  recipes: Recipe[];
+  recipes: RecipeCardData[];
 }
 
 const RecipesList = ({ recipes }: IRecipesListProps) => {

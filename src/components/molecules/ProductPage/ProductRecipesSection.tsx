@@ -1,4 +1,4 @@
-import { Recipe, sanityClient } from "@/utils/sanity";
+import { getRecipeCards } from "@/sanity/recipes";
 import RecipeCard from "@/components/atoms/RecipeCard";
 import Link from "next/link";
 
@@ -11,24 +11,7 @@ export default async function ProductRecipesSection({
   recipeSlug,
   productName,
 }: ProductRecipesSectionProps) {
-  const recipes = await sanityClient.fetch<Recipe[]>(
-    `*[_type == "recipe" && $keyword in ingredients[].ingredient->slug.current][0...8] {
-      ...,
-      ingredients[]{
-        ingredient->{_id, name, slug},
-        "name": ingredient->name,
-        number, unit
-      },
-      image {
-        asset->{
-          ...,
-          metadata
-        }
-      }
-    }`,
-    { keyword: recipeSlug },
-    { next: { revalidate: 120 } }
-  );
+  const recipes = await getRecipeCards({ ingredient: recipeSlug, limit: 8 });
 
   if (recipes.length === 0) return null;
 

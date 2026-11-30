@@ -9,8 +9,6 @@ interface PageProps {
   params: Promise<{ tag: string }>;
 }
 
-export const revalidate = 3600;
-
 export function generateStaticParams() {
   return recipesIngredients.map(({ slug }) => ({ tag: slug }));
 }
