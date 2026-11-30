@@ -120,9 +120,9 @@ export default async function Home() {
               </div>
               <div className="absolute -bottom-6 -left-6 hidden size-36 overflow-hidden rounded-3xl bg-linear-to-t from-b-yellow to-b-yellow-light shadow-xl md:block animate-[pop_500ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:700ms] motion-reduce:animate-none">
                 <Botanical seed="home-hero" />
-                <p className="relative flex h-full flex-col items-center justify-center text-center font-display text-4xl leading-none">
+                <p className="relative flex h-full flex-col items-center justify-center text-center font-display text-6xl leading-none">
                   10
-                  <span className="mt-1 font-sans text-sm font-semibold">sabores</span>
+                  <span className="mt-1 font-sans text-lg font-bold">sabores</span>
                 </p>
               </div>
             </div>

@@ -1,13 +1,23 @@
-export const navigationItems = [
-  { name: "Productos", href: "/", target: "" },
-  { name: "Recetas", href: "/recetas", target: "" },
-  { name: "Distribuidores", href: "/distribuidores", target: "" },
-  {
-    name: "Contáctanos",
-    href: "https://api.whatsapp.com/send?phone=573158006083&text=",
-    target: "_blank",
-  },
+export const primaryNavItems = [
+  { name: "Productos", href: "/#sabores" },
+  { name: "Recetas", href: "/recetas" },
+  { name: "Distribuidores", href: "/distribuidores" },
 ];
+
+export const contactItem = {
+  name: "Contáctanos",
+  href: "https://api.whatsapp.com/send?phone=573158006083&text=",
+};
+
+export const navigationItems = [
+  ...primaryNavItems.map((item) => ({ ...item, target: "" })),
+  { ...contactItem, target: "_blank" },
+];
+
+export function isNavItemActive(href: string, pathname: string): boolean {
+  if (href === "/#sabores") return pathname.startsWith("/productos");
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 
 

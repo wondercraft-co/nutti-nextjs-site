@@ -1,8 +1,31 @@
 import { Plus } from "lucide-react";
+import Link from "next/link";
+import { contactItem } from "@/utils/constants";
 import type { ProductFAQ } from "./types";
 
 interface ProductFAQSectionProps {
   faqs: ProductFAQ[];
+}
+
+const linkClass = "font-semibold text-b-red-dark underline underline-offset-4 hover:text-b-red-dark/70";
+
+// Every mention of distributors or WhatsApp in an answer links to where it names
+function linkifyAnswer(answer: string) {
+  return answer.split(/(distribuidores|WhatsApp)/).map((part, i) => {
+    if (part === "distribuidores")
+      return (
+        <Link key={i} href="/distribuidores" className={linkClass}>
+          {part}
+        </Link>
+      );
+    if (part === "WhatsApp")
+      return (
+        <a key={i} href={contactItem.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {part}
+        </a>
+      );
+    return part;
+  });
 }
 
 // Native <details> keeps closed answers in the HTML for search engines
@@ -34,7 +57,7 @@ export default function ProductFAQSection({ faqs }: ProductFAQSectionProps) {
                 {faq.question}
                 <Plus aria-hidden className="mt-1 size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" />
               </summary>
-              <p className="max-w-prose pb-6 leading-relaxed text-b-red-dark/80">{faq.answer}</p>
+              <p className="max-w-prose pb-6 leading-relaxed text-b-red-dark/80">{linkifyAnswer(faq.answer)}</p>
             </details>
           ))}
         </div>

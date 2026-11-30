@@ -20,7 +20,7 @@ export default async function ProductStoresSection({ productName }: { productNam
   const remaining = cities.length - topCities.length;
 
   return (
-    <section className="text-b-teal" aria-labelledby="donde-encontrarla">
+    <section id="donde-encontrarla" className="scroll-mt-4 text-b-teal" aria-labelledby="donde-encontrarla-titulo">
       <Wave />
       <div className="bg-b-teal px-5 py-16 text-b-red-dark md:py-24">
         <div className="container grid max-w-6xl gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
@@ -28,7 +28,7 @@ export default async function ProductStoresSection({ productName }: { productNam
             <p className="text-lg font-semibold">
               {stores.length} tiendas en {cities.length} ciudades de Colombia
             </p>
-            <h2 id="donde-encontrarla" className="mt-3 font-display text-5xl leading-[0.95] text-balance md:text-7xl">
+            <h2 id="donde-encontrarla-titulo" className="mt-3 font-display text-5xl leading-[0.95] text-balance md:text-7xl">
               Encuentra Nutti en tu ciudad
             </h2>
             <p className="mt-6 max-w-md text-xl">

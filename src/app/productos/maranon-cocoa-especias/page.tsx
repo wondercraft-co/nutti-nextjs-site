@@ -82,7 +82,7 @@ const data: ProductPageData = {
     { question: "¿Es apta para veganos y celíacos?", answer: "Sí. Es 100% vegetal y no contiene gluten. Se procesa en instalaciones que también manejan otros frutos secos." },
     { question: "¿Sabe a chocolate?", answer: "Sí, tiene un sabor que recuerda al chocolate artesanal gracias al cacao, pero sin la dulzura empalagosa del azúcar. Las especias le dan un toque cálido y aromático." },
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Es normal que se separe el aceite; mezcla bien antes de usar." },
-    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
+    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables de todo el país. Visita nuestros distribuidores o escríbenos por WhatsApp." },
     { question: "¿En qué presentaciones viene?", answer: "Disponible en vidrio de 240g (aprox. 12 porciones) y sachet flexible de 100g (aprox. 5 porciones)." },
   ],
   whatsappProduct: "Crema%20de%20Mara%C3%B1%C3%B3n%20Cocoa%20%26%20Especias",

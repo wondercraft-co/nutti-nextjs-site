@@ -201,11 +201,6 @@
   }
 }
 
-/* Filter pill active press */
-.recipe-filter-pill:active {
-  transform: scale(0.96);
-}
-
 @keyframes fade {
   from {
     opacity: 0;

@@ -82,7 +82,7 @@ const data: ProductPageData = {
     { question: "¿Es apta para veganos y celíacos?", answer: "Sí. Es 100% vegetal y no contiene gluten. Se procesa en instalaciones que también manejan otros frutos secos." },
     { question: "¿A qué sabe?", answer: "Tiene el sabor cremoso y suave de la macadamia con un toque frutal fresco y ligeramente dulce de la pitaya rosada. Es una combinación única y deliciosa." },
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Es normal que se separe el aceite; mezcla bien antes de usar." },
-    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
+    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables de todo el país. Visita nuestros distribuidores o escríbenos por WhatsApp." },
   ],
   whatsappProduct: "Crema%20de%20Macadamia%20Pinkfud",
 };

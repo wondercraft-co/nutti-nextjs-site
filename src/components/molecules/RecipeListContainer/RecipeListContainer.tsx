@@ -3,6 +3,8 @@ import Link from "next/link";
 import RecipesList from "../RecipesList";
 import { Recipe, sanityClient } from "@/utils/sanity";
 import { cn } from "@/utils";
+import { HandUnderline } from "@/components/molecules/ProductPage";
+import { productCatalog, themeStyle } from "@/components/molecules/ProductPage/catalog";
 
 interface IRecipeListContainerProps {
   tag?: string;
@@ -40,72 +42,64 @@ const RecipeListContainer = async ({ tag = "" }: IRecipeListContainerProps) => {
   const current = recipesIngredients.find((p) => p.slug === tag);
   return (
     <>
-      {/* Hero header */}
-      <div className="relative overflow-hidden bg-b-orange text-b-red-dark pb-10 pt-32 md:pt-40">
-        {/* Decorative circles */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-b-yellow/30 blur-3xl" />
-        <div className="pointer-events-none absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-b-pink/10 blur-2xl" />
-
-        <div className="container relative z-10 px-5">
-          <h1 className="font-display text-5xl md:text-7xl">
-            {current ? `Recetas con ${current.label}` : "Recetas con cremas de nueces"}
+      {/* Hero */}
+      <section className="bg-linear-to-b from-b-orange to-b-back pb-8 pt-28 text-b-red-dark md:pb-10 md:pt-36">
+        <div className="container max-w-6xl px-5">
+          <h1 className="font-display text-5xl leading-[1.02] text-balance md:text-6xl">
+            {current ? (
+              <>
+                Recetas con <HandUnderline className="text-b-pink">{current.label}</HandUnderline>
+              </>
+            ) : (
+              <>
+                Recetas con <HandUnderline className="text-b-pink">cremas de nueces</HandUnderline>
+              </>
+            )}
           </h1>
-          <p className="mt-3 max-w-lg text-lg text-b-red-dark/80">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">
             {current
               ? `Ideas fáciles y saludables para usar la ${current.label} Nutti en desayunos, snacks y postres.`
-              : "Desayunos, snacks, postres y bebidas fáciles y saludables, hechos con nuestras cremas de nueces."}
+              : "Desayunos, snacks, postres y bebidas fáciles y saludables."}
           </p>
 
-          {/* Product filters */}
-          <div className="mt-8">
-            <p className="mb-3 text-sm font-semibold text-b-red-dark/50">
-              Filtrar por producto
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              <li>
-                <Link
-                  className={cn(
-                    "recipe-filter-pill inline-block rounded-full border-2 px-4 py-2 text-sm font-semibold transition-all duration-200",
-                    !tag
-                      ? "border-b-red-dark bg-b-red-dark text-white"
-                      : "border-b-red-dark/20 bg-white/60 text-b-red-dark hover:border-b-red-dark/40 hover:bg-white"
-                  )}
-                  href="/recetas"
-                >
-                  Todas
-                </Link>
-              </li>
-              {recipesIngredients.map((product) => (
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Filtrar por crema">
+            <li>
+              <Link
+                href="/recetas"
+                aria-current={!tag ? "page" : undefined}
+                className={cn("flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-b-red-dark", !tag ? "bg-b-red-dark text-white" : "bg-white/80 hover:bg-white")}
+              >
+                Todas
+              </Link>
+            </li>
+            {recipesIngredients.map((product) => {
+              const entry = productCatalog.find((c) => c.slug === product.productSlug);
+              const active = tag === product.slug;
+              return (
                 <li key={product.slug}>
                   <Link
-                    className={cn(
-                      "recipe-filter-pill inline-block rounded-full border-2 px-4 py-2 text-sm font-semibold transition-all duration-200",
-                      tag === product.slug
-                        ? "border-b-red-dark bg-b-red-dark text-white"
-                        : "border-b-red-dark/20 bg-white/60 text-b-red-dark hover:border-b-red-dark/40 hover:bg-white"
-                    )}
-                    href={
-                      tag === product.slug
-                        ? "/recetas"
-                        : `/recetas/${product.slug}`
-                    }
+                    href={active ? "/recetas" : `/recetas/${product.slug}`}
+                    aria-current={active ? "page" : undefined}
+                    style={entry ? themeStyle(entry.accent, entry.tint) : undefined}
+                    className={cn("flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-b-red-dark", active ? "bg-b-red-dark text-white" : "bg-white/80 hover:bg-white")}
                   >
-                    {product.name}
+                    <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-linear-to-br from-(--accent) to-(--tint)" />
+                    {entry?.name ?? product.name}
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         </div>
-      </div>
+      </section>
 
       {/* Recipes grid */}
-      <div className="container px-5 py-12 md:py-16">
+      <div className="container max-w-6xl px-5 pb-16 pt-4 md:pb-24">
         {recipes.length > 0 ? (
           <>
             <p className="mb-8 text-sm font-medium text-b-red-dark/70">
               {recipes.length} receta{recipes.length !== 1 ? "s" : ""}
-              {tag ? ` con ${recipesIngredients.find(p => p.slug === tag)?.name || tag}` : ""}
+              {current ? ` con ${current.label}` : ""}
             </p>
             <RecipesList recipes={recipes} />
           </>

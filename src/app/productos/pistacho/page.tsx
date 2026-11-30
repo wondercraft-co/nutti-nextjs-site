@@ -80,7 +80,7 @@ const data: ProductPageData = {
     { question: "¿Por qué solo viene en sachet?", answer: "La crema de pistacho es una de nuestras presentaciones más exclusivas. Actualmente está disponible en sachet flexible de 100g, perfecto para probar y disfrutar." },
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Es normal que se separe el aceite natural; mezcla bien antes de usar." },
     { question: "¿Cuántas calorías tiene una porción?", answer: "Una porción de 20g (2 cucharadas) contiene 114 calorías, 9g de grasa total, 4g de proteína y 2g de fibra." },
-    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
+    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables de todo el país. Visita nuestros distribuidores o escríbenos por WhatsApp." },
   ],
   whatsappProduct: "Crema%20de%20Pistacho",
 };

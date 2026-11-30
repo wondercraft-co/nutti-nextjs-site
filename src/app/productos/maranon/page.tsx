@@ -83,7 +83,7 @@ const data: ProductPageData = {
     { question: "¿Por qué la crema de marañón es la favorita de los clientes?", answer: "El marañón tiene una textura naturalmente cremosa y un sabor ligeramente dulce y mantecoso que la hace irresistible. Es la crema más versátil para cocinar y la más adictiva para comer sola." },
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Es normal que se separe el aceite natural; mezcla bien antes de usar." },
     { question: "¿Cuántas calorías tiene una porción?", answer: "Una porción de 20g (2 cucharadas) contiene 115 calorías, 9.4g de grasa total, 3g de proteína y 0.6g de fibra." },
-    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
+    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables de todo el país. Visita nuestros distribuidores o escríbenos por WhatsApp." },
     { question: "¿En qué presentaciones viene?", answer: "Disponible en vidrio de 240g (aprox. 12 porciones) y sachet flexible de 100g (aprox. 5 porciones)." },
   ],
   whatsappProduct: "Crema%20de%20Mara%C3%B1%C3%B3n",

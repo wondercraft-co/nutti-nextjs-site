@@ -80,7 +80,7 @@ const data: ProductPageData = {
     { question: "¿Es apta para veganos y celíacos?", answer: "Sí. Es 100% vegetal y no contiene gluten. Se procesa en instalaciones que también manejan otros frutos secos." },
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco, protegida de la luz para preservar los antioxidantes del matcha. Es normal que se separe el aceite; mezcla bien antes de usar." },
     { question: "¿Cuántas calorías tiene una porción?", answer: "Una porción de 20g (2 cucharadas) contiene 142 calorías, 13.8g de grasa total, 1.5g de proteína y 1.7g de fibra." },
-    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
+    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables de todo el país. Visita nuestros distribuidores o escríbenos por WhatsApp." },
   ],
   whatsappProduct: "Crema%20de%20Macadamia%20Matchacha",
 };

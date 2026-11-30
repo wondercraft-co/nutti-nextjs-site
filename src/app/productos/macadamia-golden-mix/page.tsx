@@ -80,7 +80,7 @@ const data: ProductPageData = {
     { question: "¿La cúrcuma se absorbe mejor con grasas?", answer: "Sí. La curcumina es liposoluble, lo que significa que las grasas saludables de la macadamia mejoran significativamente su absorción y biodisponibilidad en el cuerpo." },
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Es normal que se separe el aceite natural; mezcla bien antes de usar." },
     { question: "¿Cuántas calorías tiene una porción?", answer: "Una porción de 20g (2 cucharadas) contiene 139 calorías, 13.4g de grasa total, 1.5g de proteína y 1.6g de fibra." },
-    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
+    { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables de todo el país. Visita nuestros distribuidores o escríbenos por WhatsApp." },
   ],
   whatsappProduct: "Crema%20de%20Macadamia%20Golden%20Mix",
 };
