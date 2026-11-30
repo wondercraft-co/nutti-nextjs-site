@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "generate:component": "plop --plopfile ./scripts/plop/plop-component.js",
-    "genc": "pnpm generate:component"
+    "genc": "pnpm generate:component",
+    "og:images": "node scripts/og-images.mts"
   },
   "dependencies": {
     "@portabletext/react": "^8.0.2",
@@ -37,6 +38,7 @@
     "plop": "^4.0.5",
     "portless": "0.18.1",
     "postcss": "^8.5.34",
+    "sharp": "^0.35.6",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
