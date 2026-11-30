@@ -1,20 +1,25 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
+export const metadata: Metadata = pageMetadata({
   title: "Crema de Marañón Cocoa & Especias | Sin Azúcar | Nutti",
-  description: "Crema de marañón con cacao y especias Nutti. La combinación de marañón con cacao y especias naturales. Sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína y antioxidantes.",
-  keywords: ["crema de maranon cacao", "maranon cocoa especias", "nutti cocoa", "crema de maranon chocolate", "maranon con cacao", "crema saludable cacao", "crema de maranon colombia"],
-  openGraph: {
-    title: "Crema de Marañón Cocoa & Especias | Nutti",
-    description: "Marañón con cacao y especias. Todo el sabor del cacao combinado con la cremosidad del marañón, sin azúcar.",
-    images: ["/products/vidrio-cocoa.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/maranon-cocoa-especias" },
-};
+  description: "Crema de marañón Nutti con cocoa, canela, vainilla y jengibre. Sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína y antioxidantes.",
+  path: "/productos/maranon-cocoa-especias",
+  image: productOgImage("maranon-cocoa-especias", "Marañón Cocoa & Especias"),
+  socialTitle: "Crema de Marañón Cocoa & Especias | Nutti",
+  socialDescription: "Marañón con cacao y especias. Todo el sabor del cacao combinado con la cremosidad del marañón, sin azúcar.",
+  keywords: [
+    "crema de maranon cacao",
+    "maranon cocoa especias",
+    "nutti cocoa",
+    "crema de maranon chocolate",
+    "maranon con cacao",
+    "crema saludable cacao",
+    "crema de maranon colombia",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "maranon-cocoa-especias",
@@ -92,7 +97,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Crema de Marañón Cocoa & Especias Nutti",
-  image: ["https://www.nutti.co/products/vidrio-cocoa.png", "https://www.nutti.co/products/sachet-cocoa.png"],
+  image: ["https://www.nutti.co/products/sachet-cocoa.png", "https://www.nutti.co/products/vidrio-cocoa.png"],
   description: "Crema de marañón con cacao y especias. Sin azúcar, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },

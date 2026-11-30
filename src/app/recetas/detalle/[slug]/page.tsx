@@ -8,16 +8,18 @@ import MainLayout from "@/components/molecules/MainLayout";
 import RecipesList from "@/components/molecules/RecipesList";
 import { FlavorTile, productCatalog } from "@/components/molecules/ProductPage";
 import {
-  SITE_URL,
   ingredientLine,
   nuttiProducts,
   recipeImageUrl,
   recipeIntro,
   recipeMetaDescription,
+  recipeOgImage,
+  recipeSeoTitle,
   recipeSteps,
   youtubeId,
 } from "@/utils/recipes";
 import { ingredientSlugAliases } from "@/utils/constants";
+import { SITE_URL, pageMetadata } from "@/utils/seo";
 import { getRecipe, getRecipeCards, getRecipeSlugs } from "@/sanity/recipes";
 
 interface PageProps {
@@ -33,28 +35,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const recipe = await getRecipe(slug);
   if (!recipe) return {};
-  const products = nuttiProducts(recipe);
-  const title = products.length
-    ? `${recipe.title}: receta con ${products[0].label} | Nutti`
-    : `${recipe.title}: receta saludable | Nutti`;
-  const description = recipeMetaDescription(recipe);
-  const image = recipeImageUrl(recipe);
-  const url = `${SITE_URL}/recetas/detalle/${slug}`;
-  return {
-    metadataBase: new URL(SITE_URL),
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      title,
-      description,
-      locale: "es_CO",
-      siteName: "Nutti",
-      images: image ? [{ url: image, alt: recipe.title }] : undefined,
-    },
-  };
+  return pageMetadata({
+    title: recipeSeoTitle(recipe),
+    description: recipeMetaDescription(recipe),
+    path: `/recetas/detalle/${slug}`,
+    image: recipeOgImage(recipe),
+    type: "article",
+  });
 }
 
 const iso = (minutes: number) => `PT${minutes}M`;
@@ -183,7 +170,7 @@ export default async function RecipeDetail({ params }: PageProps) {
                 {catalogProduct && (
                   <div className="mt-8 flex items-center gap-5 rounded-3xl bg-white/70 p-4">
                     <div className="w-24 shrink-0">
-                      <FlavorTile product={catalogProduct} seed={`recipe-${catalogProduct.slug}`} sizes="96px" hideName preferSachet muted compact />
+                      <FlavorTile product={catalogProduct} seed={`recipe-${catalogProduct.slug}`} sizes="96px" hideName muted compact />
                     </div>
                     <div>
                       <p className="text-sm text-b-red-dark/70">Hecha con</p>

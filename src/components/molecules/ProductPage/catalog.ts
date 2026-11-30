@@ -24,6 +24,9 @@ export const productCatalog: CatalogEntry[] = [
   { slug: "macadamia-golden-mix", name: "Golden Mix", image: "/products/vidrio-golden.png", accent: "b-yellow", tint: "b-teal-light", group: "mezcla", ingredients: ["macadamia", "aceite de coco", "cúrcuma", "jengibre", "maca", "cardamomo", "betaglucanos de Ganoderma", "canela", "pimienta negra"] },
 ];
 
+/** Default product photo: the flex (sachet); the jar only for flavors without one */
+export const productImage = (p: Pick<CatalogEntry, "image" | "sachetImage">) => p.sachetImage ?? p.image;
+
 export function getCatalogEntry(slug: string): CatalogEntry {
   const entry = productCatalog.find((p) => p.slug === slug);
   if (!entry) throw new Error(`Unknown product slug: ${slug}`);

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next/types";
+import { SITE_URL, pageMetadata } from "@/utils/seo";
 import GoldBadge from "@/components/atoms/GoldBadge";
 import InstagramFeed from "@/components/atoms/InstagramFeed";
 import { getRecipeCards } from "@/sanity/recipes";
@@ -19,13 +20,12 @@ import {
   type ProductTestimonial,
 } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
-  title: "Nutti - Cremas de nueces 100% naturales",
+export const metadata: Metadata = pageMetadata({
+  title: "Nutti | Cremas de nueces 100% naturales",
   description:
-    "Cremas de almendra, maní, marañón, macadamia y pistacho hechas solo con la nuez. Sin sal, sin azúcar, sin conservantes. Encuéntralas en más de 100 mercados saludables de Colombia.",
-  alternates: { canonical: "https://www.nutti.co" },
-};
+    "Cremas de almendra, maní, marañón, macadamia y pistacho hechas solo con la nuez. Sin sal, sin azúcar, sin conservantes. En más de 100 tiendas de Colombia.",
+  path: "/",
+});
 
 const testimonials: ProductTestimonial[] = [
   { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos", img: "/profiles/drcarlosjaramillo.jpg" },
@@ -47,9 +47,9 @@ const jsonLd = {
     {
       "@type": "Organization",
       name: "Nutti",
-      url: "https://www.nutti.co",
-      logo: "https://www.nutti.co/nutti-logo.svg",
-      sameAs: ["https://www.instagram.com/nutti.co"],
+      url: SITE_URL,
+      logo: `${SITE_URL}/nutti-logo.svg`,
+      sameAs: ["https://www.instagram.com/nutti.co", "https://www.facebook.com/nutti.co/"],
     },
     {
       "@type": "ItemList",
@@ -58,7 +58,7 @@ const jsonLd = {
         "@type": "ListItem",
         position: i + 1,
         name: p.name,
-        url: `https://www.nutti.co/productos/${p.slug}`,
+        url: `${SITE_URL}/productos/${p.slug}`,
       })),
     },
   ],
@@ -134,7 +134,7 @@ export default async function Home() {
             <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
               {classics.map((p) => (
                 <li key={p.slug}>
-                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={ingredientSummary(p)} preferSachet muted />
+                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={ingredientSummary(p)} muted />
                 </li>
               ))}
             </ul>
@@ -144,7 +144,7 @@ export default async function Home() {
             <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
               {blends.map((p) => (
                 <li key={p.slug}>
-                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={ingredientSummary(p)} preferSachet muted />
+                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={ingredientSummary(p)} muted />
                 </li>
               ))}
             </ul>

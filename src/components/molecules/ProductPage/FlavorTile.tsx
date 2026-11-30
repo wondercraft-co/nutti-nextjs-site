@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/utils";
 import Botanical from "./Botanical";
-import { themeStyle, type CatalogEntry } from "./catalog";
+import { productImage, themeStyle, type CatalogEntry } from "./catalog";
 
 interface FlavorTileProps {
   product: CatalogEntry;
@@ -10,7 +10,6 @@ interface FlavorTileProps {
   sizes: string;
   description?: string;
   hideName?: boolean;
-  preferSachet?: boolean;
   muted?: boolean;
   current?: boolean;
   compact?: boolean;
@@ -22,12 +21,11 @@ export default function FlavorTile({
   sizes,
   description,
   hideName = false,
-  preferSachet = false,
   muted = false,
   current = false,
   compact = false,
 }: FlavorTileProps) {
-  const showSachet = preferSachet && product.sachetImage !== undefined;
+  const hasFlex = product.sachetImage !== undefined;
   const radius = compact ? "rounded-2xl" : "rounded-3xl";
   return (
     <Link
@@ -53,19 +51,15 @@ export default function FlavorTile({
         />
         <Botanical seed={seed} />
         <Image
-          src={showSachet && product.sachetImage ? product.sachetImage : product.image}
+          src={productImage(product)}
           alt=""
           fill
           sizes={sizes}
           className={cn(
             "object-contain transition-transform duration-300 motion-reduce:transition-none",
             compact ? "p-1 drop-shadow-md" : "p-3 drop-shadow-lg",
-            // product PNGs carry transparent padding; scale up so sachets and fallback jars read at similar size
-            showSachet
-              ? "scale-140 group-hover:scale-145"
-              : preferSachet
-                ? "scale-150 group-hover:scale-155"
-                : "group-hover:scale-105"
+            // product PNGs carry transparent padding; scale up so flex and fallback jars read at similar size
+            hasFlex ? "scale-140 group-hover:scale-145" : "scale-150 group-hover:scale-155"
           )}
         />
       </span>

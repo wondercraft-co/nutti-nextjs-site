@@ -1,20 +1,27 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
-  title: "Crema de Almendra 100% Natural | Sin Azúcar ni Aditivos | Nutti",
-  description: "Crema de almendra Nutti, hecha con almendras 100% naturales. Sin sal, sin azúcar, sin conservantes ni aceites añadidos. Rica en vitamina E, fibra y proteína. Disponible en vidrio de 230g y sachet de 100g.",
-  keywords: ["crema de almendra", "mantequilla de almendra", "almendra natural", "crema de nueces", "nutti almendra", "almendra sin azúcar", "almendra 100 natural", "snack saludable", "crema de almendra colombia"],
-  openGraph: {
-    title: "Crema de Almendra 100% Natural | Nutti",
-    description: "Solo almendras. Sin sal, sin azúcar, sin conservantes. El sabor puro de la almendra en cada cucharada.",
-    images: ["/products/vidrio-almendras.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/almendra" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Crema de Almendra 100% Natural | Sin Azúcar | Nutti",
+  description: "Crema de almendra Nutti 100% natural: solo almendras. Sin sal, sin azúcar, sin conservantes ni aceites. Rica en vitamina E. Vidrio 230g y sachet 100g.",
+  path: "/productos/almendra",
+  image: productOgImage("almendra", "Almendra"),
+  socialTitle: "Crema de Almendra 100% Natural | Nutti",
+  socialDescription: "Solo almendras. Sin sal, sin azúcar, sin conservantes. El sabor puro de la almendra en cada cucharada.",
+  keywords: [
+    "crema de almendra",
+    "mantequilla de almendra",
+    "almendra natural",
+    "crema de nueces",
+    "nutti almendra",
+    "almendra sin azúcar",
+    "almendra 100 natural",
+    "snack saludable",
+    "crema de almendra colombia",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "almendra",
@@ -93,7 +100,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Crema de Almendra Nutti",
-  image: ["https://www.nutti.co/products/vidrio-almendras.png", "https://www.nutti.co/products/sachet-almendra.png"],
+  image: ["https://www.nutti.co/products/sachet-almendra.png", "https://www.nutti.co/products/vidrio-almendras.png"],
   description: "Crema de almendra 100% natural. Hecha únicamente con almendras, sin sal, sin azúcar, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },

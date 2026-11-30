@@ -1,20 +1,27 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
-  title: "Crema de Marañón 100% Natural | Sin Azúcar ni Aditivos | Nutti",
-  description: "Crema de marañón Nutti, hecha con nueces de marañón 100% naturales. Sin sal, sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína, hierro y grasas saludables. Disponible en vidrio y sachet.",
-  keywords: ["crema de maranon", "crema de marañón", "mantequilla de maranon", "crema de cajun", "maranon natural", "nutti maranon", "crema de anacardo", "maranon sin azucar", "crema de maranon colombia"],
-  openGraph: {
-    title: "Crema de Marañón 100% Natural | Nutti",
-    description: "Solo marañón. Sin sal, sin azúcar, sin conservantes. El sabor único del marañón en cada cucharada.",
-    images: ["/products/vidrio-maranon.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/maranon" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Crema de Marañón 100% Natural | Sin Azúcar | Nutti",
+  description: "Crema de marañón Nutti 100% natural: solo marañón. Sin sal, sin azúcar, sin conservantes ni aceites. Rica en proteína y hierro. En vidrio y sachet.",
+  path: "/productos/maranon",
+  image: productOgImage("maranon", "Marañón"),
+  socialTitle: "Crema de Marañón 100% Natural | Nutti",
+  socialDescription: "Solo marañón. Sin sal, sin azúcar, sin conservantes. El sabor único del marañón en cada cucharada.",
+  keywords: [
+    "crema de maranon",
+    "crema de marañón",
+    "mantequilla de maranon",
+    "crema de cajun",
+    "maranon natural",
+    "nutti maranon",
+    "crema de anacardo",
+    "maranon sin azucar",
+    "crema de maranon colombia",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "maranon",
@@ -93,7 +100,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Crema de Marañón Nutti",
-  image: ["https://www.nutti.co/products/vidrio-maranon.png", "https://www.nutti.co/products/sachet-maranon.png"],
+  image: ["https://www.nutti.co/products/sachet-maranon.png", "https://www.nutti.co/products/vidrio-maranon.png"],
   description: "Crema de marañón 100% natural. Hecha únicamente con nueces de marañón, sin sal, sin azúcar, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },

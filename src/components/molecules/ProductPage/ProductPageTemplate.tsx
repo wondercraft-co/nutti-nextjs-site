@@ -269,7 +269,6 @@ function FlavorSwitcher({ currentSlug }: { currentSlug: string }) {
               seed={p.slug}
               sizes="96px"
               current={p.slug === currentSlug}
-              preferSachet
               muted
               compact
             />
