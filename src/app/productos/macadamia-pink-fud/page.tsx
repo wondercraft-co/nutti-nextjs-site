@@ -34,8 +34,8 @@ const data: ProductPageData = {
   tags: ["Sin azúcar añadida", "Sin conservantes", "Con pitaya rosada", "Sin aceites añadidos", "Vegana", "Sin gluten"],
   heroImage: "/products/sachet-pink.png",
   heroImageAlt: "Crema de Macadamia Pinkfud Nutti - Sachet 100g",
-  secondaryImage: "/products/vidrio-pink.png",
-  secondaryImageAlt: "Crema de Macadamia Pinkfud Nutti - Vidrio",
+  secondaryImage: undefined,
+  secondaryImageAlt: undefined,
   aboutTitle: "El lado rosa de la macadamia",
   aboutParagraphs: [
     "Pinkfud nace de la idea de crear una crema de nueces que fuera tan deliciosa como un postre, pero sin azúcar, sin conservantes y sin ningún aditivo. El resultado: la combinación perfecta de macadamia y pitaya rosada en polvo.",
@@ -73,7 +73,6 @@ const data: ProductPageData = {
   ],
   recipeSlug: "crema-de-macadamia-pitaya-rosada",
   presentations: [
-    { type: "vidrio", image: "/products/vidrio-pink.png", alt: "Crema de Macadamia Pinkfud Nutti vidrio", weight: "100g", servings: "5", description: "Presentación en frasco de vidrio. Ideal para tener en casa y disfrutar a diario." },
     { type: "sachet", image: "/products/sachet-pink.png", alt: "Crema de Macadamia Pinkfud Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentación flexible y portátil. Perfecta para llevar tu snack rosado a todas partes." },
   ],
   testimonials: [
@@ -98,7 +97,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Crema de Macadamia Pinkfud Nutti",
-  image: ["https://www.nutti.co/products/sachet-pink.png", "https://www.nutti.co/products/vidrio-pink.png"],
+  image: ["https://www.nutti.co/products/sachet-pink.png"],
   description: "Crema de macadamia con pitaya rosada en polvo. Sin azúcar añadida, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },
