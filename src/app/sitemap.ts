@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { productCatalog } from "@/components/molecules/ProductPage/catalog";
+import { productCatalog, productImage } from "@/components/molecules/ProductPage/catalog";
 import { recipesIngredients } from "@/utils/constants";
 import { getRecipeSlugs } from "@/sanity/recipes";
-import { SITE_URL } from "@/utils/recipes";
+import { SITE_URL } from "@/utils/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const recipes = await getRecipeSlugs();
@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/productos/${p.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.9,
-      images: [`${SITE_URL}${p.image}`],
+      images: [`${SITE_URL}${productImage(p)}`],
     })),
     { url: `${SITE_URL}/recetas`, changeFrequency: "weekly", priority: 0.8 },
     ...recipesIngredients.map((t) => ({

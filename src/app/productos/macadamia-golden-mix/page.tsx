@@ -1,20 +1,25 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
+export const metadata: Metadata = pageMetadata({
   title: "Crema de Macadamia Golden Mix con Cúrcuma | Nutti",
-  description: "Crema de macadamia Golden Mix Nutti con cúrcuma y especias. La combinación perfecta de macadamia con cúrcuma y especias naturales. Sin azúcar, sin conservantes ni aceites añadidos.",
-  keywords: ["crema de macadamia curcuma", "macadamia golden mix", "nutti golden mix", "macadamia especias", "crema de macadamia con curcuma", "golden milk macadamia", "crema antiinflamatoria"],
-  openGraph: {
-    title: "Crema de Macadamia Golden Mix | Nutti",
-    description: "Macadamia con cúrcuma y especias. Una combinación única con propiedades antiinflamatorias naturales.",
-    images: ["/products/vidrio-golden.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/macadamia-golden-mix" },
-};
+  description: "Crema de macadamia Golden Mix Nutti con cúrcuma, jengibre, maca y especias. Sin azúcar ni conservantes.",
+  path: "/productos/macadamia-golden-mix",
+  image: productOgImage("macadamia-golden-mix", "Macadamia Golden Mix"),
+  socialTitle: "Crema de Macadamia Golden Mix | Nutti",
+  socialDescription: "Macadamia con cúrcuma y especias. Una combinación única con propiedades antiinflamatorias naturales.",
+  keywords: [
+    "crema de macadamia curcuma",
+    "macadamia golden mix",
+    "nutti golden mix",
+    "macadamia especias",
+    "crema de macadamia con curcuma",
+    "golden milk macadamia",
+    "crema antiinflamatoria",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "macadamia-golden-mix",

@@ -1,20 +1,25 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
-  title: "Crema de Pistacho 100% Natural | Sin Azúcar ni Aditivos | Nutti",
-  description: "Crema de pistacho Nutti, hecha con pistachos 100% naturales. Sin sal, sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína, antioxidantes y grasas saludables. Sachet de 100g.",
-  keywords: ["crema de pistacho", "mantequilla de pistacho", "pistacho natural", "nutti pistacho", "pistacho sin azucar", "crema de pistacho colombia", "pistacho 100 natural"],
-  openGraph: {
-    title: "Crema de Pistacho 100% Natural | Nutti",
-    description: "Solo pistachos. Sin sal, sin azúcar, sin conservantes. El sabor único del pistacho en cada cucharada.",
-    images: ["/products/sachet-pistacho.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/pistacho" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Crema de Pistacho 100% Natural | Sin Azúcar | Nutti",
+  description: "Crema de pistacho Nutti 100% natural: solo pistachos. Sin sal, sin azúcar, sin conservantes ni aceites. Rica en proteína y antioxidantes. Sachet 100g.",
+  path: "/productos/pistacho",
+  image: productOgImage("pistacho", "Pistacho"),
+  socialTitle: "Crema de Pistacho 100% Natural | Nutti",
+  socialDescription: "Solo pistachos. Sin sal, sin azúcar, sin conservantes. El sabor único del pistacho en cada cucharada.",
+  keywords: [
+    "crema de pistacho",
+    "mantequilla de pistacho",
+    "pistacho natural",
+    "nutti pistacho",
+    "pistacho sin azucar",
+    "crema de pistacho colombia",
+    "pistacho 100 natural",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "pistacho",

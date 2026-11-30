@@ -3,20 +3,15 @@ import StoreList from "@/components/atoms/StoreList";
 import MainLayout from "@/components/molecules/MainLayout";
 import { HandUnderline } from "@/components/molecules/ProductPage";
 import { groupByCity } from "@/utils/cities";
-import { SITE_URL } from "@/utils/recipes";
+import { pageMetadata } from "@/utils/seo";
 import { getStores } from "@/sanity/stores";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "Dónde comprar cremas de nueces Nutti | Distribuidores en Colombia",
+export const metadata: Metadata = pageMetadata({
+  title: "Dónde comprar cremas de nueces Nutti en Colombia",
   description:
     "Encuentra las cremas de nueces Nutti en mercados saludables de Bogotá, Medellín, Cali, Bucaramanga y más ciudades de Colombia.",
-  alternates: { canonical: `${SITE_URL}/distribuidores` },
-  openGraph: {
-    url: `${SITE_URL}/distribuidores`,
-    images: `${SITE_URL}/api/og?title=Distribuidores`,
-  },
-};
+  path: "/distribuidores",
+});
 
 export default async function Stockists() {
   const stores = await getStores();

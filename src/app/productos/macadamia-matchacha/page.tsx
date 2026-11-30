@@ -1,20 +1,26 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
+export const metadata: Metadata = pageMetadata({
   title: "Crema de Macadamia Matchacha con Té Matcha | Nutti",
-  description: "Crema de macadamia Matchacha Nutti con té matcha. La fusión de macadamia con té matcha japonés. Sin azúcar, sin conservantes ni aceites añadidos. Rica en antioxidantes y L-teanina.",
-  keywords: ["crema de macadamia matcha", "macadamia matchacha", "nutti matchacha", "macadamia te matcha", "macadamia té matcha", "crema matcha", "matcha colombia", "crema de nueces matcha"],
-  openGraph: {
-    title: "Crema de Macadamia Matchacha | Nutti",
-    description: "Macadamia con té matcha japonés. Antioxidantes, L-teanina y el sabor único del matcha en cada cucharada.",
-    images: ["/products/vidrio-matcha.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/macadamia-matchacha" },
-};
+  description: "Crema de macadamia Matchacha Nutti con té matcha japonés. Sin azúcar, sin conservantes ni aceites añadidos. Rica en antioxidantes y L-teanina.",
+  path: "/productos/macadamia-matchacha",
+  image: productOgImage("macadamia-matchacha", "Macadamia Matchacha"),
+  socialTitle: "Crema de Macadamia Matchacha | Nutti",
+  socialDescription: "Macadamia con té matcha japonés. Antioxidantes, L-teanina y el sabor único del matcha en cada cucharada.",
+  keywords: [
+    "crema de macadamia matcha",
+    "macadamia matchacha",
+    "nutti matchacha",
+    "macadamia te matcha",
+    "macadamia té matcha",
+    "crema matcha",
+    "matcha colombia",
+    "crema de nueces matcha",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "macadamia-matchacha",

@@ -1,20 +1,27 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
-  title: "Crema de Maní 100% Natural | Sin Azúcar ni Aditivos | Nutti",
-  description: "Crema de maní Nutti, hecha con maní 100% natural. Sin sal, sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína, fibra y grasas saludables. Disponible en vidrio de 240g y sachet de 100g.",
-  keywords: ["crema de mani", "crema de maní", "mantequilla de mani", "mani natural", "crema de mani sin azucar", "nutti mani", "mani 100 natural", "crema de mani colombia", "mani proteina"],
-  openGraph: {
-    title: "Crema de Maní 100% Natural | Nutti",
-    description: "Solo maní. Sin sal, sin azúcar, sin conservantes. Todo el sabor y la proteína del maní en cada cucharada.",
-    images: ["/products/vidrio-mani.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/mani" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Crema de Maní 100% Natural | Sin Azúcar | Nutti",
+  description: "Crema de maní Nutti 100% natural: solo maní. Sin sal, sin azúcar, sin conservantes ni aceites. Rica en proteína y fibra. Vidrio 240g y sachet 100g.",
+  path: "/productos/mani",
+  image: productOgImage("mani", "Maní"),
+  socialTitle: "Crema de Maní 100% Natural | Nutti",
+  socialDescription: "Solo maní. Sin sal, sin azúcar, sin conservantes. Todo el sabor y la proteína del maní en cada cucharada.",
+  keywords: [
+    "crema de mani",
+    "crema de maní",
+    "mantequilla de mani",
+    "mani natural",
+    "crema de mani sin azucar",
+    "nutti mani",
+    "mani 100 natural",
+    "crema de mani colombia",
+    "mani proteina",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "mani",
@@ -93,7 +100,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Crema de Maní Nutti",
-  image: ["https://www.nutti.co/products/vidrio-mani.png", "https://www.nutti.co/products/sachet-mani.png"],
+  image: ["https://www.nutti.co/products/sachet-mani.png", "https://www.nutti.co/products/vidrio-mani.png"],
   description: "Crema de maní 100% natural. Hecha únicamente con maní, sin sal, sin azúcar, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },

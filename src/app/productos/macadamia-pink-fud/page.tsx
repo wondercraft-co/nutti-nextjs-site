@@ -1,20 +1,27 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
+export const metadata: Metadata = pageMetadata({
   title: "Crema de Macadamia Pinkfud con Pitaya Rosada | Nutti",
-  description: "Crema de macadamia Pinkfud Nutti con pitaya rosada en polvo. La combinación irresistible de macadamia con pitaya rosada natural. Sin azúcar añadida, sin conservantes ni aceites añadidos.",
-  keywords: ["crema de macadamia pitaya", "macadamia pinkfud", "nutti pinkfud", "macadamia pitaya rosada", "crema de macadamia rosada", "pitaya rosada", "dragon fruit", "crema saludable pitaya", "crema de macadamia colombia"],
-  openGraph: {
-    title: "Crema de Macadamia Pinkfud | Nutti",
-    description: "Macadamia con pitaya rosada. Una explosión de sabor rosado, sin azúcar ni conservantes.",
-    images: ["/products/sachet-pink.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/macadamia-pink-fud" },
-};
+  description: "Crema de macadamia Pinkfud Nutti con pitaya rosada natural. Sin azúcar añadida, sin conservantes ni aceites añadidos.",
+  path: "/productos/macadamia-pink-fud",
+  image: productOgImage("macadamia-pink-fud", "Macadamia Pinkfud"),
+  socialTitle: "Crema de Macadamia Pinkfud | Nutti",
+  socialDescription: "Macadamia con pitaya rosada. Una explosión de sabor rosado, sin azúcar ni conservantes.",
+  keywords: [
+    "crema de macadamia pitaya",
+    "macadamia pinkfud",
+    "nutti pinkfud",
+    "macadamia pitaya rosada",
+    "crema de macadamia rosada",
+    "pitaya rosada",
+    "dragon fruit",
+    "crema saludable pitaya",
+    "crema de macadamia colombia",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "macadamia-pink-fud",

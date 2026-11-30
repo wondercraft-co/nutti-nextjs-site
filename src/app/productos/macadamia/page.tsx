@@ -1,12 +1,15 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
-  title: "Crema de Macadamia 100% Natural | Sin Azúcar ni Aditivos | Nutti",
-  description:
-    "Crema de macadamia Nutti, hecha con nueces de macadamia 100% naturales. Sin sal, sin azúcar, sin conservantes ni aceites añadidos. Rica en grasas saludables, fibra y proteína. Disponible en vidrio de 230g y sachet de 100g.",
+export const metadata: Metadata = pageMetadata({
+  title: "Crema de Macadamia 100% Natural | Sin Azúcar | Nutti",
+  description: "Crema de macadamia Nutti 100% natural: solo macadamia. Sin sal, sin azúcar, sin conservantes ni aceites. Rica en grasas saludables. Vidrio y sachet.",
+  path: "/productos/macadamia",
+  image: productOgImage("macadamia", "Macadamia"),
+  socialTitle: "Crema de Macadamia 100% Natural | Nutti",
+  socialDescription: "Solo macadamia. Sin sal, sin azúcar, sin conservantes. El sabor puro de la nuez de macadamia en cada cucharada.",
   keywords: [
     "crema de macadamia",
     "mantequilla de macadamia",
@@ -18,17 +21,7 @@ export const metadata: Metadata = {
     "snack saludable",
     "crema de macadamia colombia",
   ],
-  openGraph: {
-    title: "Crema de Macadamia 100% Natural | Nutti",
-    description:
-      "Solo macadamia. Sin sal, sin azúcar, sin conservantes. El sabor puro de la nuez de macadamia en cada cucharada.",
-    images: ["/products/vidrio-macadamia.png"],
-    type: "website",
-    locale: "es_CO",
-    siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/macadamia" },
-};
+});
 
 const data: ProductPageData = {
   slug: "macadamia",
@@ -108,7 +101,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Crema de Macadamia Nutti",
-  image: ["https://www.nutti.co/products/vidrio-macadamia.png", "https://www.nutti.co/products/sachet-macadamia.png"],
+  image: ["https://www.nutti.co/products/sachet-macadamia.png", "https://www.nutti.co/products/vidrio-macadamia.png"],
   description: "Crema de macadamia 100% natural. Hecha únicamente con nueces de macadamia, sin sal, sin azúcar, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },

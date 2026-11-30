@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
 import { Bricolage_Grotesque } from "next/font/google";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/utils/seo";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
@@ -9,6 +10,15 @@ const display = Bricolage_Grotesque({
   variable: "--font-bricolage",
   display: "swap",
 });
+
+// Fallback for routes without their own metadata (404). Pages use pageMetadata().
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Nutti | Cremas de nueces 100% naturales",
+  description: "Cremas de nueces 100% naturales: sin sal, sin azúcar, sin conservantes ni aceites añadidos.",
+  openGraph: { siteName: SITE_NAME, locale: "es_CO", type: "website", images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE.url] },
+};
 
 export default function RootLayout({
   children,
@@ -18,8 +28,6 @@ export default function RootLayout({
   return (
     <html lang="es" className={display.variable}>
       <head>
-        <meta property="og:image" content="https://www.nutti.co/seo.png" />
-        <meta name="twitter:image" content="https://www.nutti.co/seo.png" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"

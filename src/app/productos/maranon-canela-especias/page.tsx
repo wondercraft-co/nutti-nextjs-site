@@ -1,20 +1,25 @@
 import { Metadata } from "next/types";
+import { pageMetadata, productOgImage } from "@/utils/seo";
 import { ProductPageTemplate } from "@/components/molecules/ProductPage";
 import type { ProductPageData } from "@/components/molecules/ProductPage";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
+export const metadata: Metadata = pageMetadata({
   title: "Crema de Marañón Canela & Especias | Sin Azúcar | Nutti",
-  description: "Crema de marañón con canela y especias Nutti. La combinación de marañón con canela y especias naturales. Sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína y propiedades antiinflamatorias.",
-  keywords: ["crema de maranon canela", "maranon canela especias", "nutti canela", "crema de maranon con canela", "maranon especias", "crema saludable canela", "crema de maranon colombia"],
-  openGraph: {
-    title: "Crema de Marañón Canela & Especias | Nutti",
-    description: "Marañón con canela y especias. El sabor cálido de la canela con la cremosidad del marañón, sin azúcar.",
-    images: ["/products/vidrio-canela.png"],
-    type: "website", locale: "es_CO", siteName: "Nutti",
-  },
-  alternates: { canonical: "https://www.nutti.co/productos/maranon-canela-especias" },
-};
+  description: "Crema de marañón Nutti con canela Ceylán, vainilla y nuez moscada. Sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína.",
+  path: "/productos/maranon-canela-especias",
+  image: productOgImage("maranon-canela-especias", "Marañón Canela & Especias"),
+  socialTitle: "Crema de Marañón Canela & Especias | Nutti",
+  socialDescription: "Marañón con canela y especias. El sabor cálido de la canela con la cremosidad del marañón, sin azúcar.",
+  keywords: [
+    "crema de maranon canela",
+    "maranon canela especias",
+    "nutti canela",
+    "crema de maranon con canela",
+    "maranon especias",
+    "crema saludable canela",
+    "crema de maranon colombia",
+  ],
+});
 
 const data: ProductPageData = {
   slug: "maranon-canela-especias",
@@ -93,7 +98,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Crema de Marañón Canela & Especias Nutti",
-  image: ["https://www.nutti.co/products/vidrio-canela.png", "https://www.nutti.co/products/sachet-canela.png"],
+  image: ["https://www.nutti.co/products/sachet-canela.png", "https://www.nutti.co/products/vidrio-canela.png"],
   description: "Crema de marañón con canela y especias. Sin azúcar, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
   offers: { "@type": "AggregateOffer", priceCurrency: "COP", availability: "https://schema.org/InStock" },
