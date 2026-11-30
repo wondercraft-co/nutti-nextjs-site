@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { Clock, Users } from "lucide-react";
 import type { Metadata } from "next";
 import LiteYouTube from "@/components/atoms/LiteYouTube";
-import RecipeCard from "@/components/atoms/RecipeCard";
 import SanityImage from "@/components/atoms/SanityImage";
 import MainLayout from "@/components/molecules/MainLayout";
+import RecipesList from "@/components/molecules/RecipesList";
 import { FlavorTile, productCatalog } from "@/components/molecules/ProductPage";
 import {
   SITE_URL,
@@ -138,9 +138,12 @@ export default async function RecipeDetail({ params }: PageProps) {
             </ol>
           </nav>
 
-          <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14 lg:gap-20">
+          {/* Mobile: title, video, recipe. Desktop: video pinned left, title + recipe right. */}
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-14 md:gap-y-0 lg:gap-x-20">
+            <h1 className="font-display text-5xl leading-[1.02] text-balance md:col-start-2 md:row-start-1 md:text-6xl">{recipe.title}</h1>
+
             {/* Video: the protagonist. Sized to fit the viewport height and pinned while the recipe scrolls. */}
-            <div className="mx-auto w-full max-w-sm md:sticky md:top-28 md:mx-0 md:w-[min(24rem,calc((100svh-9rem)*9/16))] md:self-start">
+            <div className="mx-auto w-full max-w-sm md:sticky md:top-28 md:col-start-1 md:row-span-2 md:row-start-1 md:mx-0 md:w-[min(24rem,calc((100svh-9rem)*9/16))] md:self-start">
               {videoId && image ? (
                 <LiteYouTube id={videoId} title={recipe.title} poster={image} />
               ) : (
@@ -159,9 +162,8 @@ export default async function RecipeDetail({ params }: PageProps) {
               )}
             </div>
 
-            <div className="min-w-0">
-                <h1 className="font-display text-5xl leading-[1.02] text-balance md:text-6xl">{recipe.title}</h1>
-                {intro && <p className="mt-5 max-w-prose text-xl leading-relaxed">{intro}</p>}
+            <div className="mt-4 min-w-0 md:col-start-2 md:row-start-2 md:mt-0">
+                {intro && <p className="max-w-prose text-xl leading-relaxed md:mt-5">{intro}</p>}
 
                 {(recipe.prepTime || recipe.servings) && (
                   <ul className="mt-6 flex flex-wrap gap-3">
@@ -257,11 +259,7 @@ export default async function RecipeDetail({ params }: PageProps) {
                 Ver todas
               </Link>
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-              {related.map((r, i) => (
-                <RecipeCard key={r._id} recipe={r} index={i} />
-              ))}
-            </div>
+            <RecipesList recipes={related} className="mt-10" />
           </div>
         </section>
       )}
