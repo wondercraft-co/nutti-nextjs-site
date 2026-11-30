@@ -1,5 +1,5 @@
 import { getRecipeCards } from "@/sanity/recipes";
-import RecipeCard from "@/components/atoms/RecipeCard";
+import RecipesList from "@/components/molecules/RecipesList";
 import Link from "next/link";
 
 interface ProductRecipesSectionProps {
@@ -24,11 +24,7 @@ export default async function ProductRecipesSection({
         <p className="text-center text-lg text-b-red-dark/60 max-w-2xl mx-auto mb-12">
           Inspírate con estas recetas hechas con nuestra crema de {productName.toLowerCase()}.
         </p>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-          {recipes.map((recipe, index) => (
-            <RecipeCard key={recipe._id} recipe={recipe} index={index} />
-          ))}
-        </div>
+        <RecipesList recipes={recipes} />
         <div className="text-center mt-10">
           <Link
             href={`/recetas/${recipeSlug}`}

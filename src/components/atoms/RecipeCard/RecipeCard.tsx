@@ -48,7 +48,7 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
             </span>
           )}
         </div>
-        <h3 className="mt-3 line-clamp-2 min-h-[2.5em] text-lg font-bold leading-tight text-b-red-dark decoration-2 underline-offset-4 group-hover:underline md:text-xl">
+        <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-tight text-b-red-dark decoration-2 underline-offset-4 group-hover:underline md:text-xl">
           {recipe.title}
         </h3>
       </Link>
