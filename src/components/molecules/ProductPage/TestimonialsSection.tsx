@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { cn } from "@/utils";
 import Wave from "./Wave";
 import type { ProductTestimonial } from "./types";
@@ -25,6 +26,7 @@ export default function TestimonialsSection({
   testimonials: ProductTestimonial[];
   joinsBandAbove?: boolean;
 }) {
+  const t = useTranslations("Testimonials");
   if (testimonials.length === 0) return null;
   return (
     <section aria-labelledby="testimonios" className="text-(--tint)">
@@ -32,8 +34,9 @@ export default function TestimonialsSection({
       <div className="bg-(--tint) py-16 text-b-red-dark md:py-24">
         <div className="container max-w-6xl px-5">
           <h2 id="testimonios" className="font-display text-4xl md:text-5xl">
-            Lo que dicen nuestros clientes
+            {t("title")}
           </h2>
+          {t("note") && <p className="mt-2 text-sm text-b-red-dark/70">{t("note")}</p>}
         </div>
         <ul className="mx-auto mt-12 flex max-w-6xl snap-x gap-6 overflow-x-auto px-5 pb-6 pt-2 [scrollbar-width:none] md:flex-wrap md:justify-center md:overflow-visible">
           {testimonials.map((t, i) => (

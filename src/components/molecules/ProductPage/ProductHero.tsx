@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { cn } from "@/utils";
 import Botanical from "./Botanical";
@@ -17,7 +18,7 @@ interface ProductHeroProps {
   ingredients: string[];
   claims: string[];
   stats: { value: string; label: string }[];
-  labelImage: string;
+  labelImage?: string;
   labelAlt: string;
   intro: React.ReactNode;
   children: React.ReactNode;
@@ -42,10 +43,11 @@ export default function ProductHero({
     ...presentations.map((p): GalleryItem => ({ kind: "image", src: p.image, alt: p.alt, fit: "contain", sachet: p.type === "sachet" })),
     { kind: "ingredients", ingredients, claims },
     ...stats.map((s): GalleryItem => ({ kind: "stat", ...s })),
-    { kind: "image", src: labelImage, alt: labelAlt, fit: "contain" },
+    ...(labelImage ? [{ kind: "image", src: labelImage, alt: labelAlt, fit: "contain" } satisfies GalleryItem] : []),
   ];
   const [active, setActive] = useState(0);
   const current = items[active];
+  const t = useTranslations("Gallery");
 
   return (
     <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-14 lg:gap-20">
@@ -54,12 +56,12 @@ export default function ProductHero({
         <div className="relative aspect-square overflow-hidden rounded-[2rem]">
           <span aria-hidden className="absolute inset-0 bg-linear-to-t from-(--accent) to-(--tint) opacity-60" />
           <Botanical seed={seed} />
-          <GallerySlide item={current} priority={active === 0} />
+          <GallerySlide item={current} priority={active === 0} t={t} />
         </div>
         <div
           className="mt-3 -mx-1 flex gap-3 overflow-x-auto p-1 pb-2 [scrollbar-width:none]"
           role="tablist"
-          aria-label="Imágenes del producto"
+          aria-label={t("imagesLabel")}
         >
           {items.map((item, i) => (
             <button
@@ -67,14 +69,14 @@ export default function ProductHero({
               type="button"
               role="tab"
               aria-selected={active === i}
-              aria-label={thumbLabel(item)}
+              aria-label={thumbLabel(item, t)}
               onClick={() => setActive(i)}
               className={cn(
                 "relative size-18 shrink-0 overflow-hidden rounded-2xl bg-linear-to-t from-(--accent)/60 to-(--tint)/60 outline-offset-2 transition-shadow focus-visible:outline-2 focus-visible:outline-b-red-dark",
                 active === i ? "ring-2 ring-b-red-dark" : "opacity-70 hover:opacity-100"
               )}
             >
-              <GalleryThumb item={item} />
+              <GalleryThumb item={item} t={t} />
             </button>
           ))}
         </div>
@@ -86,7 +88,7 @@ export default function ProductHero({
 
         {presentations.length > 0 && (
           <fieldset className="mt-8">
-            <legend className="mb-3 font-semibold">Presentaciones</legend>
+            <legend className="mb-3 font-semibold">{t("presentations")}</legend>
             <div className="grid grid-cols-2 gap-3">
               {presentations.map((p, i) => (
                 <button
@@ -102,9 +104,9 @@ export default function ProductHero({
                   <Image src={p.image} alt="" width={56} height={56} className="size-14 shrink-0" />
                   <span>
                     <span className="block font-semibold">
-                      {p.type === "vidrio" ? "Vidrio" : "Sachet"} {p.weight}
+                      {p.type === "vidrio" ? t("jar") : t("sachet")} {p.weight}
                     </span>
-                    <span className="block text-sm text-b-red-dark/70">{p.servings} porciones</span>
+                    <span className="block text-sm text-b-red-dark/70">{t("servings", { count: p.servings })}</span>
                   </span>
                 </button>
               ))}
@@ -121,13 +123,15 @@ export default function ProductHero({
   );
 }
 
-function thumbLabel(item: GalleryItem) {
+type Translate = ReturnType<typeof useTranslations<"Gallery">>;
+
+function thumbLabel(item: GalleryItem, t: Translate) {
   if (item.kind === "image") return item.alt;
-  if (item.kind === "ingredients") return "Ingredientes";
+  if (item.kind === "ingredients") return t("ingredients");
   return `${item.value} ${item.label}`;
 }
 
-function GallerySlide({ item, priority }: { item: GalleryItem; priority: boolean }) {
+function GallerySlide({ item, priority, t }: { item: GalleryItem; priority: boolean; t: Translate }) {
   if (item.kind === "image") {
     return (
       <Image
@@ -150,7 +154,7 @@ function GallerySlide({ item, priority }: { item: GalleryItem; priority: boolean
     return (
       <div className="relative flex h-full flex-col justify-center bg-[color-mix(in_oklab,var(--accent)_60%,var(--color-b-back))] p-8 text-b-red-dark md:p-12">
         <p className="text-lg font-semibold">
-          {item.ingredients.length === 1 ? "Un solo ingrediente" : `${item.ingredients.length} ingredientes`}
+          {item.ingredients.length === 1 ? t("singleIngredient") : t("ingredientCount", { count: item.ingredients.length })}
         </p>
         <p className="mt-2 font-display text-5xl leading-[1.05] md:text-6xl">
           {item.ingredients.join(", ")}.
@@ -167,7 +171,7 @@ function GallerySlide({ item, priority }: { item: GalleryItem; priority: boolean
   );
 }
 
-function GalleryThumb({ item }: { item: GalleryItem }) {
+function GalleryThumb({ item, t }: { item: GalleryItem; t: Translate }) {
   if (item.kind === "image") {
     return (
       <Image
@@ -181,7 +185,7 @@ function GalleryThumb({ item }: { item: GalleryItem }) {
   }
   return (
     <span className="flex h-full items-center justify-center bg-[color-mix(in_oklab,var(--accent)_60%,var(--color-b-back))] p-1 text-center font-display text-sm leading-none text-b-red-dark">
-      {item.kind === "stat" ? item.value : "Ingre­dientes"}
+      {item.kind === "stat" ? item.value : t("ingredientsThumb")}
     </span>
   );
 }

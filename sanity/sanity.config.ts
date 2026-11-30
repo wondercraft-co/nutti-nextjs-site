@@ -9,7 +9,7 @@ export default defineConfig({
   title: 'Nutti Sanity Website',
 
   projectId: '131yx63g',
-  dataset: 'production',
+  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 
   plugins: [
     structureTool(),

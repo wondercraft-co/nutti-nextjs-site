@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { cn } from "@/utils";
 import type { NutritionRow } from "./types";
 
@@ -14,27 +15,28 @@ export default function NutritionLabel({
   servingsPerContainer,
   productName,
 }: NutritionLabelProps) {
+  const t = useTranslations("Nutrition");
   const [calories, ...rest] = rows;
   return (
     <figure className="w-full max-w-sm rounded-sm border-2 border-b-red-dark bg-white p-4 text-b-red-dark">
       <figcaption className="border-b-8 border-b-red-dark pb-2">
-        <p className="text-3xl font-bold leading-none">Información nutricional</p>
+        <p className="text-3xl font-bold leading-none">{t("title")}</p>
         <p className="mt-2 text-sm">{productName}</p>
         <p className="mt-1 text-sm">
-          {servingsPerContainer} porciones por envase
+          {t("servingsPerContainer", { count: servingsPerContainer })}
         </p>
         <p className="flex justify-between font-bold">
-          <span>Tamaño de porción</span>
+          <span>{t("servingSize")}</span>
           <span>{servingSize}</span>
         </p>
       </figcaption>
       <table className="w-full text-sm">
-        <caption className="sr-only">Valores por porción y por 100 g</caption>
+        <caption className="sr-only">{t("caption")}</caption>
         <thead>
           <tr className="border-b border-b-red-dark/40 text-xs">
             <th scope="col" className="py-1 text-left font-normal" />
-            <th scope="col" className="py-1 text-right font-normal">100 g</th>
-            <th scope="col" className="w-20 py-1 text-right font-bold">Porción</th>
+            <th scope="col" className="py-1 text-right font-normal">{t("per100")}</th>
+            <th scope="col" className="w-20 py-1 text-right font-bold">{t("perServing")}</th>
           </tr>
         </thead>
         <tbody>

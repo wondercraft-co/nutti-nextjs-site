@@ -1,0 +1,227 @@
+{
+  "Meta": {
+    "ogLocale": "en_US",
+    "defaultTitle": "Nutti | 100% natural nut butters",
+    "defaultDescription": "100% natural nut butters: no salt, no sugar, no preservatives and no added oils.",
+    "defaultOgAlt": "Nutti nut butters"
+  },
+  "Nav": {
+    "products": "Products",
+    "recipes": "Recipes",
+    "stockists": "Where to buy",
+    "contact": "Contact us",
+    "contactWhatsapp": "Chat with us on WhatsApp",
+    "logoAlt": "Nutti, home",
+    "mainLabel": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "menuDescription": "Nutti main navigation",
+    "switchLanguage": "Español",
+    "switchLanguageShort": "ES",
+    "switchLanguageLabel": "View this page in Spanish"
+  },
+  "Footer": {
+    "tagline": "100% natural nut butters.",
+    "creams": "Nut butters",
+    "explore": "Explore",
+    "social": "Social media",
+    "rights": "© {year} Nutti. All rights reserved."
+  },
+  "NotFound": {
+    "metaTitle": "Page not found | Nutti",
+    "title": "The page you're looking for doesn't exist",
+    "cta": "See our nut butters"
+  },
+  "Home": {
+    "metaTitle": "Nutti | 100% Natural Nut Butters, No Added Sugar",
+    "metaDescription": "Cashew and pistachio butters made only with nuts, plus two spiced cashew blends. No salt, no added sugar, no preservatives. In squeeze pouches.",
+    "heroLine1": "Nut butters.",
+    "heroLine2": "100% natural.",
+    "heroBody": "Free of salt, sugar, artificial sweeteners, preservatives, added oils and additives.",
+    "seeFlavors": "See flavors",
+    "whereToFind": "Where to buy",
+    "heroImageAlt": "Nutti nut butter jars and pouches in every flavor",
+    "flavorCount": "flavors",
+    "flavorsTitle": "Our flavors",
+    "classics": "Classics",
+    "classicsBody": "One ingredient.",
+    "blends": "Blends",
+    "blendsBody": "A cashew base with warm spices.",
+    "promiseLabel": "Ingredients",
+    "promiseIntro": "What's inside the classics",
+    "promiseClaim": "100% natural.",
+    "recipesTitle": "Recipes with Nutti",
+    "allRecipes": "See all recipes",
+    "itemListName": "Nutti nut butters"
+  },
+  "Product": {
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Home",
+    "products": "Products",
+    "features": "Features",
+    "flavorsLabel": "Flavors",
+    "flavor": "Flavor:",
+    "ingredients": "Ingredients",
+    "howToEnjoy": "How to enjoy it",
+    "nutritionInfo": "Nutrition facts",
+    "nutritionSummary": "One {servingSize} serving has {firstRow}. See the full table <link>below</link>.",
+    "sanitaryRegistration": "Origin",
+    "whereToFind": "Where to buy",
+    "askWhatsapp": "Ask us on WhatsApp",
+    "whatsappText": "Hi! I have a question about {product}",
+    "insideOne": "What's inside",
+    "insideMany": "What's inside, nothing else",
+    "naturalClaim": "100% natural.",
+    "benefitsTitle": "What it brings",
+    "moreFlavors": "More flavors",
+    "labelAlt": "Nutrition label for Nutti {product} {weight}",
+    "proteinStat": "protein per 100 g",
+    "fiberStat": "fiber per 100 g",
+    "proteinPrefix": "protein",
+    "fiberPrefix": "dietary fiber",
+    "origin": "Made in Colombia"
+  },
+  "Gallery": {
+    "imagesLabel": "Product images",
+    "presentations": "Size",
+    "jar": "Jar",
+    "sachet": "Squeeze pouch",
+    "servings": "{count} servings",
+    "ingredients": "Ingredients",
+    "ingredientsThumb": "Ingre­dients",
+    "singleIngredient": "One ingredient",
+    "ingredientCount": "{count} ingredients"
+  },
+  "Nutrition": {
+    "title": "Nutrition facts",
+    "servingsPerContainer": "{count} servings per container",
+    "servingSize": "Serving size",
+    "caption": "Values per serving and per 100 g",
+    "per100": "100 g",
+    "perServing": "Serving"
+  },
+  "Carousel": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "Testimonials": {
+    "title": "What our customers say",
+    "note": "Instagram comments from customers in Colombia, translated from Spanish."
+  },
+  "Faq": {
+    "title": "Frequently asked questions",
+    "stockistsWord": "where to buy"
+  },
+  "StoresSection": {
+    "count": "{stores} stores in {cities} cities in Colombia",
+    "title": "Find Nutti in your city",
+    "bodyProduct": "Find your city and ask for {product} at the nearest store.",
+    "body": "Find your city and the nearest store.",
+    "cta": "Find my store",
+    "storeCount": "{count, plural, one {# store} other {# stores}}",
+    "moreCities": "and {count} more cities"
+  },
+  "ComingSoon": {
+    "eyebrow": "Coming soon to the US",
+    "title": "We're bringing Nutti to the US",
+    "body": "Nutti isn't in US stores yet. Message us and we'll let you know how to get your nut butter.",
+    "cta": "Message us on WhatsApp",
+    "more": "Learn more",
+    "whatsappText": "Hi! I'm in the US and I'd like to get Nutti",
+    "pageTitleStart": "Nutti is coming",
+    "pageTitleHighlight": "to the US",
+    "pageBody": "We make our nut butters in Colombia, and we're getting ready to bring them to US shelves. Until then, here's how to reach us.",
+    "shopperTitle": "Want to try Nutti?",
+    "shopperBody": "Message us and we'll tell you how to get your nut butter, and let you know when Nutti lands near you.",
+    "retailerTitle": "Own a store?",
+    "retailerBody": "We're looking for US retailers and distributors who share our idea of real food. Let's talk.",
+    "retailerWhatsappText": "Hi! I run a store in the US and I'm interested in carrying Nutti",
+    "retailerCta": "Carry Nutti",
+    "pageEyebrow": "Where to buy"
+  },
+  "ProductRecipes": {
+    "title": "{product} recipes",
+    "body": "Get inspired by these recipes made with our {product} butter.",
+    "cta": "See all {product} recipes"
+  },
+  "Recipes": {
+    "metaTitle": "Healthy Recipes with Nut Butter | Nutti",
+    "metaDescription": "Easy, healthy recipes with Nutti cashew and pistachio butters: breakfasts, snacks, desserts and drinks with no added sugar from the butter.",
+    "tagMetaTitle": "Recipes with {label} | Nutti",
+    "tagMetaDescription": "Easy, healthy recipes with Nutti {label}: breakfasts, snacks and desserts.",
+    "titlePrefix": "Recipes with",
+    "titleAll": "nut butter",
+    "bodyTag": "Easy, healthy ideas for Nutti {label} at breakfast, snack time and dessert.",
+    "bodyAll": "Easy, healthy breakfasts, snacks, desserts and drinks.",
+    "filterLabel": "Filter by nut butter",
+    "all": "All",
+    "count": "{count, plural, one {# recipe} other {# recipes}}",
+    "countTag": "{count, plural, one {# recipe} other {# recipes}} with {label}",
+    "empty": "No recipes with this product yet.",
+    "seeAll": "See all recipes"
+  },
+  "RecipeCard": {
+    "video": "Video",
+    "creamsLabel": "Nutti nut butters",
+    "anyCream": "Any Nutti nut butter"
+  },
+  "Recipe": {
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Home",
+    "recipes": "Recipes",
+    "servings": "{count, plural, one {# serving} other {# servings}}",
+    "minutes": "{count} min",
+    "madeWith": "Made with",
+    "madeWithProduct": "Nutti {product}",
+    "meetCream": "Meet the nut butter",
+    "ingredients": "Ingredients",
+    "preparation": "Instructions",
+    "watchVideo": "Watch the step-by-step in the video.",
+    "moreWith": "More {product} recipes",
+    "seeAll": "See all",
+    "seoTitleProduct": "{title}: Recipe with {product} | Nutti",
+    "seoTitleGeneric": "{title}: Healthy Recipe | Nutti",
+    "metaFallbackProducts": "{title}, a healthy recipe with Nutti {products}.",
+    "metaFallbackGeneric": "{title}, a healthy recipe with Nutti nut butter.",
+    "metaSuffix": "Ingredients and step-by-step instructions.",
+    "listJoiner": " and ",
+    "ldYield": "{count} servings",
+    "ldCategory": "Healthy recipe",
+    "ldCuisine": "Colombian",
+    "ldKeywordRecipe": "healthy recipe",
+    "ldKeywordCreams": "nut butter"
+  },
+  "Stockists": {
+    "metaTitle": "Where to Buy Nutti Nut Butter in the US",
+    "metaDescription": "Nutti nut butters are coming to the US. Message us to get yours, or to carry Nutti in your store.",
+    "titleStart": "Find Nutti",
+    "titleHighlight": "near you",
+    "body": "We're in {stores} health food stores in {cities} cities in Colombia.",
+    "topCitiesLabel": "Cities with the most stores",
+    "byCityLabel": "Stores by city",
+    "noStoreTitle": "No store in your city?",
+    "noStoreBody": "Message us and we'll tell you how to get your Nutti nut butter.",
+    "noStoreWhatsappText": "Hi! I'd like to know where to buy Nutti in my city",
+    "writeWhatsapp": "Message us on WhatsApp"
+  },
+  "StoreList": {
+    "search": "Search your city or store",
+    "clear": "Clear search",
+    "results": "{stores, plural, one {# store} other {# stores}} in {cities, plural, one {# city} other {# cities}}",
+    "noResults": "No stores match that search. Try your city's name.",
+    "allCities": "{count} cities, in alphabetical order",
+    "storeCount": "{count, plural, one {# store} other {# stores}}",
+    "directions": "Directions",
+    "website": "Website"
+  },
+  "Video": {
+    "play": "Play the {title} video"
+  },
+  "LanguageSuggestion": {
+    "label": "Idioma",
+    "text": "Esta página también está disponible en español.",
+    "cta": "Ver en español",
+    "dismiss": "Cerrar"
+  }
+}

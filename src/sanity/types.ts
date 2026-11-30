@@ -26,6 +26,8 @@ export interface RecipeIngredient {
   name: string | null;
   number?: string;
   unit?: string;
+  /** English recipes: grams or ml shown in parentheses */
+  metric?: string;
 }
 
 /** Fields a recipe card renders */
@@ -43,11 +45,13 @@ export interface Recipe extends Omit<RecipeCard, "ingredients"> {
   _updatedAt: string;
   ingredients: RecipeIngredient[] | null;
   /** Plain text of the portable-text `description` (Instagram caption) */
-  descriptionText?: string;
+  descriptionText?: string | null;
   intro?: string;
   prepTime?: number;
   servings?: number;
   steps?: string[];
+  /** Slug of the same recipe in the other language */
+  alternateSlug: string | null;
 }
 
 export interface Store {

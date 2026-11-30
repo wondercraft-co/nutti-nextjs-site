@@ -1,9 +1,11 @@
-import Image from "next/image";
-import Link from "next/link";
 import { Check, ChevronDown } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import MainLayout from "@/components/molecules/MainLayout";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/utils";
-import { formatIngredients, getCatalogEntry, ingredientList, productCatalog, themeStyle } from "./catalog";
+import { whatsappUrl } from "@/utils/constants";
+import type { LocaleHrefs } from "@/utils/seo";
+import { catalogFor, formatIngredients, getCatalogEntry, ingredientList, themeStyle } from "./catalog";
 import NutritionLabel from "./NutritionLabel";
 import ProductFAQSection from "./ProductFAQSection";
 import ProductHero from "./ProductHero";
@@ -20,29 +22,33 @@ import type { NutritionRow, ProductPageData } from "./types";
 interface ProductPageTemplateProps {
   data: ProductPageData;
   jsonLd: Record<string, unknown>;
+  alternates: LocaleHrefs;
 }
 
+type Translate = ReturnType<typeof useTranslations<"Product">>;
 
 const normalize = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-function pickStats(rows: NutritionRow[]) {
+function pickStats(rows: NutritionRow[], t: Translate) {
   const find = (prefix: string) => rows.find((r) => normalize(r.label).startsWith(prefix));
-  const protein = find("proteina");
-  const fiber = find("fibra");
+  const protein = find(t("proteinPrefix"));
+  const fiber = find(t("fiberPrefix"));
   return [
-    protein && { value: protein.per100, label: "de proteína por cada 100 g" },
-    fiber && { value: fiber.per100, label: "de fibra por cada 100 g" },
+    protein && { value: protein.per100, label: t("proteinStat") },
+    fiber && { value: fiber.per100, label: t("fiberStat") },
   ].filter((s): s is { value: string; label: string } => Boolean(s));
 }
 
-export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplateProps) {
-  const catalogEntry = getCatalogEntry(data.slug);
+export default function ProductPageTemplate({ data, jsonLd, alternates }: ProductPageTemplateProps) {
+  const t = useTranslations("Product");
+  const locale = useLocale();
+  const catalogEntry = getCatalogEntry(data.slug, locale);
   const ingredients = ingredientList(catalogEntry.ingredients);
-  const otherFlavors = productCatalog.filter((p) => p.slug !== data.slug);
-  const whatsappHref = `https://api.whatsapp.com/send?phone=573158006083&text=Hola!%20Tengo%20una%20pregunta%20sobre%20la%20${data.whatsappProduct}`;
+  const otherFlavors = catalogFor(locale).filter((p) => p.slug !== data.slug);
+  const whatsappHref = whatsappUrl(t("whatsappText", { product: decodeURIComponent(data.whatsappProduct) }));
 
   return (
-    <MainLayout>
+    <MainLayout alternates={alternates}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -57,9 +63,9 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
               presentations={data.presentations}
               ingredients={ingredients}
               claims={data.tags.slice(0, 3)}
-              stats={pickStats(data.nutritionRows)}
+              stats={pickStats(data.nutritionRows, t)}
               labelImage={data.labelImage}
-              labelAlt={`Etiqueta nutricional ${data.fullName} Nutti ${data.labelWeight}`}
+              labelAlt={t("labelAlt", { product: data.fullName, weight: data.labelWeight })}
               intro={
                 <>
                   <Breadcrumb name={data.name} />
@@ -68,7 +74,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                   </h1>
                   <p className="mt-3 text-xl font-semibold">{data.tagline}</p>
                   <p className="mt-4 max-w-prose text-lg leading-relaxed">{data.heroDescription}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2" aria-label="Características">
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={t("features")}>
                     {data.tags.map((tag) => (
                       <li
                         key={tag}
@@ -85,10 +91,10 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
               <FlavorSwitcher currentSlug={data.slug} />
 
               <div className="mt-8 divide-y divide-b-red-dark/15 border-y border-b-red-dark/15">
-                <InfoDetails title="Ingredientes" open>
-                  <p>{formatIngredients(catalogEntry.ingredients)}.</p>
+                <InfoDetails title={t("ingredients")} open>
+                  <p>{formatIngredients(catalogEntry.ingredients, locale)}.</p>
                 </InfoDetails>
-                <InfoDetails title="Cómo disfrutarla">
+                <InfoDetails title={t("howToEnjoy")}>
                   <ul className="space-y-3">
                     {data.uses.map((use) => (
                       <li key={use.title}>
@@ -98,23 +104,25 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                     ))}
                   </ul>
                 </InfoDetails>
-                <InfoDetails title="Información nutricional">
+                <InfoDetails title={t("nutritionInfo")}>
                   <p>
-                    Una porción de {data.servingSize} aporta{" "}
-                    {data.nutritionRows
-                      .slice(0, 1)
-                      .map((r) => `${r.perServing} ${r.label.toLowerCase()}`)
-                      .join("")}
-                    . Mira la tabla completa{" "}
-                    <a href="#informacion-nutricional" className="font-semibold underline underline-offset-4">
-                      más abajo
-                    </a>
-                    .
+                    {t.rich("nutritionSummary", {
+                      servingSize: data.servingSize,
+                      firstRow: data.nutritionRows
+                        .slice(0, 1)
+                        .map((r) => `${r.perServing} ${r.label.toLowerCase()}`)
+                        .join(""),
+                      link: (chunks) => (
+                        <a href="#informacion-nutricional" className="font-semibold underline underline-offset-4">
+                          {chunks}
+                        </a>
+                      ),
+                    })}
                   </p>
                 </InfoDetails>
-                <InfoDetails title="Registro sanitario">
-                  <p>INVIMA RSA-006374-2018</p>
-                  <p>Industria Colombiana</p>
+                <InfoDetails title={t("sanitaryRegistration")}>
+                  {locale === "es" && <p>INVIMA RSA-006374-2018</p>}
+                  <p>{t("origin")}</p>
                 </InfoDetails>
               </div>
 
@@ -123,7 +131,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                   href="#donde-encontrarla"
                   className="rounded-full bg-b-red-dark px-7 py-4 font-semibold text-white transition-colors hover:bg-(--accent) hover:text-b-red-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-b-red-dark"
                 >
-                  Dónde encontrarla
+                  {t("whereToFind")}
                 </a>
                 <a
                   href={whatsappHref}
@@ -131,7 +139,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                   rel="noopener noreferrer"
                   className="font-semibold underline underline-offset-4 hover:text-b-red-dark/70"
                 >
-                  Pregúntanos por WhatsApp
+                  {t("askWhatsapp")}
                 </a>
               </div>
             </ProductHero>
@@ -144,7 +152,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
           <div className="bg-(--accent) px-5 py-16 text-b-red-dark md:py-24">
             <div className="container max-w-6xl">
               <p className="text-xl font-semibold">
-                {ingredients.length === 1 ? "Lo que lleva adentro" : "Lo que lleva adentro, nada más"}
+                {ingredients.length === 1 ? t("insideOne") : t("insideMany")}
               </p>
               <p
                 className={cn(
@@ -157,7 +165,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                 {ingredients.join(", ")}.
                 {ingredients.length === 1 && (
                   <span className="block text-b-red-dark/60">
-                    <HandUnderline className="text-white">100% naturales.</HandUnderline>
+                    <HandUnderline className="text-white">{t("naturalClaim")}</HandUnderline>
                   </span>
                 )}
               </p>
@@ -178,7 +186,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                 ))}
               </div>
 
-              <h3 className="mt-14 text-2xl font-bold">Lo que aporta</h3>
+              <h3 className="mt-14 text-2xl font-bold">{t("benefitsTitle")}</h3>
               <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
                 {data.benefits.map((b) => (
                   <div key={b.title} className="border-t-2 border-(--accent) pt-3">
@@ -212,7 +220,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
 
         {/* More flavors */}
         <div className="pb-24 pt-4">
-          <Carousel title="Más sabores" titleId="mas-sabores">
+          <Carousel title={t("moreFlavors")} titleId="mas-sabores">
             {otherFlavors.map((p) => (
               <li key={p.slug} className="w-44 shrink-0 snap-start md:w-52">
                 <FlavorTile product={p} seed={`more-${p.slug}`} sizes="208px" />
@@ -226,19 +234,20 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
 }
 
 function Breadcrumb({ name }: { name: string }) {
+  const t = useTranslations("Product");
   return (
-    <nav aria-label="Ruta de navegación" className="text-sm text-b-red-dark/70">
+    <nav aria-label={t("breadcrumbLabel")} className="text-sm text-b-red-dark/70">
       <ol className="flex items-center gap-2" itemScope itemType="https://schema.org/BreadcrumbList">
         <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
           <Link href="/" itemProp="item" className="hover:text-b-red-dark">
-            <span itemProp="name">Inicio</span>
+            <span itemProp="name">{t("home")}</span>
           </Link>
           <meta itemProp="position" content="1" />
         </li>
         <li aria-hidden>/</li>
         <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
           <Link href="/" itemProp="item" className="hover:text-b-red-dark">
-            <span itemProp="name">Productos</span>
+            <span itemProp="name">{t("products")}</span>
           </Link>
           <meta itemProp="position" content="2" />
         </li>
@@ -255,14 +264,16 @@ function Breadcrumb({ name }: { name: string }) {
 }
 
 function FlavorSwitcher({ currentSlug }: { currentSlug: string }) {
-  const current = productCatalog.find((p) => p.slug === currentSlug);
+  const t = useTranslations("Product");
+  const flavors = catalogFor(useLocale());
+  const current = flavors.find((p) => p.slug === currentSlug);
   return (
-    <nav aria-label="Sabores" className="mt-8">
+    <nav aria-label={t("flavorsLabel")} className="mt-8">
       <p className="mb-3 font-semibold">
-        Sabor: <span className="font-normal">{current?.name}</span>
+        {t("flavor")} <span className="font-normal">{current?.name}</span>
       </p>
       <ul className="grid grid-cols-5 gap-x-2 gap-y-4">
-        {productCatalog.map((p) => (
+        {flavors.map((p) => (
           <li key={p.slug}>
             <FlavorTile
               product={p}
