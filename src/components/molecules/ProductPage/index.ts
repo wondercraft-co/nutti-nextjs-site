@@ -1,3 +1,10 @@
 export { default as ProductPageTemplate } from "./ProductPageTemplate";
 export { default as ProductFAQSection } from "./ProductFAQSection";
+export { default as ProductStoresSection } from "./ProductStoresSection";
+export { default as TestimonialsSection } from "./TestimonialsSection";
+export { default as FlavorTile } from "./FlavorTile";
+export { default as Botanical } from "./Botanical";
+export { default as Wave } from "./Wave";
+export { default as HandUnderline } from "./HandUnderline";
+export { productCatalog, themeStyle } from "./catalog";
 export type * from "./types";

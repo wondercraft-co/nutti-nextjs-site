@@ -27,7 +27,13 @@ function groupByCity(stores: StoreSummary[]) {
     .sort((a, b) => b.count - a.count);
 }
 
-export default async function ProductStoresSection({ productName }: { productName: string }) {
+export default async function ProductStoresSection({
+  productName,
+  title = "Dónde encontrarla",
+}: {
+  productName?: string;
+  title?: string;
+}) {
   const stores = await sanityClient.fetch<StoreSummary[]>(
     `*[_type == "store"]{title, city}`,
     {},
@@ -44,12 +50,12 @@ export default async function ProductStoresSection({ productName }: { productNam
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
           <div>
             <h2 id="donde-encontrarla" className="font-display text-4xl md:text-5xl">
-              Dónde encontrarla
+              {title}
             </h2>
             <p className="mt-4 max-w-md text-lg">
               Las cremas Nutti están en {stores.length} mercados saludables de{" "}
-              {cities.length} ciudades de Colombia. Pregunta por la de{" "}
-              {productName.toLowerCase()} en tu tienda más cercana.
+              {cities.length} ciudades de Colombia.
+              {productName && ` Pregunta por la de ${productName.toLowerCase()} en tu tienda más cercana.`}
             </p>
             <Link
               href="/distribuidores"

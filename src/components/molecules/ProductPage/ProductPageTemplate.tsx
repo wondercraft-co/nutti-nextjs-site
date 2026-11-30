@@ -9,8 +9,11 @@ import ProductFAQSection from "./ProductFAQSection";
 import ProductHero from "./ProductHero";
 import ProductRecipesSection from "./ProductRecipesSection";
 import ProductStoresSection from "./ProductStoresSection";
+import TestimonialsSection from "./TestimonialsSection";
 import Botanical from "./Botanical";
 import Carousel from "./Carousel";
+import FlavorTile from "./FlavorTile";
+import HandUnderline from "./HandUnderline";
 import Wave from "./Wave";
 import type { NutritionRow, ProductPageData } from "./types";
 
@@ -149,7 +152,11 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                 )}
               >
                 {ingredients.join(", ")}.
-                {ingredients.length === 1 && <span className="block text-b-red-dark/60">Nada más.</span>}
+                {ingredients.length === 1 && (
+                  <span className="block text-b-red-dark/60">
+                    <HandUnderline className="text-white">Nada más.</HandUnderline>
+                  </span>
+                )}
               </p>
               <p className="mt-8 max-w-xl text-lg">{data.tags.join(", ")}.</p>
             </div>
@@ -194,41 +201,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
           <ProductRecipesSection recipeSlug={data.recipeSlug} productName={data.name} />
         )}
 
-        {/* Testimonials */}
-        {data.testimonials.length > 0 && (
-          <section aria-labelledby="testimonios" className="text-(--tint)">
-            <Wave />
-            <div className="bg-(--tint) py-16 text-b-red-dark md:py-24">
-              <div className="container max-w-6xl px-5">
-                <h2 id="testimonios" className="font-display text-4xl md:text-5xl">
-                  Lo que dicen en Instagram
-                </h2>
-              </div>
-              <ul className="mx-auto mt-12 flex max-w-6xl snap-x gap-6 overflow-x-auto px-5 pb-6 pt-2 md:flex-wrap md:justify-center md:overflow-visible">
-                {data.testimonials.map((t, i) => (
-                  <li
-                    key={t.name}
-                    className={cn(
-                      "w-64 shrink-0 snap-center self-start bg-white p-4 pb-5 shadow-lg",
-                      ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"][i % 4]
-                    )}
-                  >
-                    <figure>
-                      {t.img && (
-                        <div className="relative mb-4 aspect-square overflow-hidden">
-                          <Image src={t.img} alt="" fill sizes="256px" className="object-cover" />
-                        </div>
-                      )}
-                      <blockquote className="text-xl font-semibold leading-snug">“{t.text}”</blockquote>
-                      <figcaption className="mt-3 text-sm font-semibold text-b-red-dark/70">@{t.name}</figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Wave flip />
-          </section>
-        )}
+        <TestimonialsSection testimonials={data.testimonials} />
 
         <ProductStoresSection productName={data.name} />
 
@@ -238,23 +211,8 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
         <div className="pb-24 pt-4">
           <Carousel title="Más sabores" titleId="mas-sabores">
             {otherFlavors.map((p) => (
-              <li key={p.slug} className="w-44 shrink-0 snap-start md:w-52" style={themeStyle(p.accent, p.tint)}>
-                <Link
-                  href={`/productos/${p.slug}`}
-                  className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-b-red-dark"
-                >
-                  <span className="relative block aspect-square overflow-hidden rounded-3xl bg-linear-to-t from-(--accent) to-(--tint)">
-                    <Botanical seed={`more-${p.slug}`} />
-                    <Image
-                      src={p.image}
-                      alt=""
-                      fill
-                      sizes="176px"
-                      className="object-contain p-3 drop-shadow-lg transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                  </span>
-                  <span className="mt-3 block font-semibold text-b-red-dark">{p.name}</span>
-                </Link>
+              <li key={p.slug} className="w-44 shrink-0 snap-start md:w-52">
+                <FlavorTile product={p} seed={`more-${p.slug}`} sizes="208px" />
               </li>
             ))}
           </Carousel>

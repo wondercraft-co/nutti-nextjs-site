@@ -1,9 +1,5 @@
 @import 'tailwindcss';
 
-/* Product pages build these class names from gradientFrom/gradientTo, so the scanner can't see them */
-@source inline("{from,via,to,bg,border}-b-{yellow,yellow-light,teal,teal-light,pink,pink-light,green,green-light,purple,purple-light,blue,blue-light}{,/10,/15,/20,/30,/40}");
-@source inline("{,hover:}{text,bg}-b-{yellow,yellow-light,teal,teal-light,pink,pink-light,green,green-light,purple,purple-light,blue,blue-light}");
-
 @theme inline {
   --font-sans: var(--font-hk-grotesk);
 }
@@ -205,34 +201,6 @@
   }
 }
 
-/* Product tile SVG decorations — randomized hover */
-.decor-leaf,
-.decor-blob,
-.decor-dots {
-  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
-}
-
-.decor-leaf {
-  transform-origin: var(--leaf-origin, bottom left);
-}
-
-.decor-blob {
-  transform-origin: center;
-}
-
-.product-tile:hover .decor-leaf {
-  transform: translateX(-12px) rotate(var(--leaf-rot)) scale(var(--leaf-scale));
-}
-
-.product-tile:hover .decor-blob {
-  transform: scale(var(--blob-scale)) rotate(var(--blob-rot));
-  opacity: var(--blob-opacity);
-}
-
-.product-tile:hover .decor-dots {
-  transform: translate(var(--dots-x), var(--dots-y)) rotate(var(--dots-rot));
-}
-
 /* Recipe card entrance animation */
 @keyframes recipeCardIn {
   from {
@@ -271,5 +239,32 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Home hero load sequence */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(32px) rotate(1.5deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-12deg);
   }
 }
