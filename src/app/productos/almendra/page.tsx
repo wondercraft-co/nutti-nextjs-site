@@ -73,13 +73,13 @@ const data: ProductPageData = {
   testimonials: [
     { name: "ale.prietoo", text: "Amo la de almendras", img: "/profiles/aleprietoo.jpg" },
     { name: "javierprieto.t", text: "Cuando me preguntan por buenas cremas de nueces siempre los recomiendo! Buenísimas!" },
-    { name: "luisa_rueda05", text: "Llevo un mes probandola, excelente producto" },
+    { name: "luisa_rueda05", text: "Llevo un mes probándola, excelente producto" },
     { name: "ceciliagomez24037", text: "Son las mejores que he probado tanto en textura como en sabor." },
     { name: "laurapadillaconsultorjust", text: "Y las más ricas de todo el mercado." },
-    { name: "cami_marcas", text: "No necesito más!! Los amo, parte de mis dias siempre." },
+    { name: "cami_marcas", text: "No necesito más!! Los amo, parte de mis días siempre." },
   ],
   faqs: [
-    { question: "¿De qué está hecha la crema de almendra Nutti?", answer: "Nuestra crema de almendra está hecha únicamente de almendras. No contiene sal, azúcar, endulzantes artificiales, conservantes, aceites añadidos ni ningun otro aditivo." },
+    { question: "¿De qué está hecha la crema de almendra Nutti?", answer: "Nuestra crema de almendra está hecha únicamente de almendras. No contiene sal, azúcar, endulzantes artificiales, conservantes, aceites añadidos ni ningún otro aditivo." },
     { question: "¿Es apta para veganos y celíacos?", answer: "Sí. La crema de almendra Nutti es 100% vegetal y no contiene gluten. Sin embargo, se procesa en instalaciones que también manejan otros frutos secos." },
     { question: "¿La crema de almendra tiene menos grasa saturada que otras cremas?", answer: "Sí. De todas nuestras cremas, la de almendra tiene el menor contenido de grasa saturada (solo 5.6g por 100g), siendo la mayor parte grasas monoinsaturadas saludables." },
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Una vez abierta, puedes refrigerarla. Es normal que se separe el aceite natural; simplemente mezcla bien antes de usar." },

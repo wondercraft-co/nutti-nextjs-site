@@ -33,7 +33,7 @@ const testimonials: ProductTestimonial[] = [
   { name: "ceciliagomez24037", text: "Son las mejores que he probado tanto en textura como en sabor 🤤" },
   { name: "tedeterricola", text: "Y de macadamia que es la más deliciosa del mundo! ❤️", img: "/profiles/tedeterricola.jpg" },
   { name: "ale.prietoo", text: "Amo la de almendras", img: "/profiles/aleprietoo.jpg" },
-  { name: "pilimart", text: "Después de esa crema de Marañon no hay más 🤤🤤🤤", img: "/profiles/pilimart.jpg" },
+  { name: "pilimart", text: "Después de esa crema de Marañón no hay más 🤤🤤🤤", img: "/profiles/pilimart.jpg" },
 ];
 
 const classics = productCatalog.filter((p) => p.group === "clasica");
