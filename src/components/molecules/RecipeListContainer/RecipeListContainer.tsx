@@ -37,6 +37,7 @@ const RecipeListContainer = async ({ tag = "" }: IRecipeListContainerProps) => {
       next: { revalidate: 120 },
     }
   );
+  const current = recipesIngredients.find((p) => p.slug === tag);
   return (
     <>
       {/* Hero header */}
@@ -46,14 +47,13 @@ const RecipeListContainer = async ({ tag = "" }: IRecipeListContainerProps) => {
         <div className="pointer-events-none absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-b-pink/10 blur-2xl" />
 
         <div className="container relative z-10 px-5">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-b-red-dark/60">
-            Inspírate en la cocina
-          </p>
-          <h1 className="font-display text-5xl font-semibold md:text-7xl">
-            Recetas Nutti
+          <h1 className="font-display text-5xl md:text-7xl">
+            {current ? `Recetas con ${current.label}` : "Recetas con cremas de nueces"}
           </h1>
-          <p className="mt-3 max-w-lg text-lg text-b-red-dark/70">
-            Descubre recetas deliciosas y saludables hechas con nuestras cremas de nueces.
+          <p className="mt-3 max-w-lg text-lg text-b-red-dark/80">
+            {current
+              ? `Ideas fáciles y saludables para usar la ${current.label} Nutti en desayunos, snacks y postres.`
+              : "Desayunos, snacks, postres y bebidas fáciles y saludables, hechos con nuestras cremas de nueces."}
           </p>
 
           {/* Product filters */}
@@ -103,7 +103,7 @@ const RecipeListContainer = async ({ tag = "" }: IRecipeListContainerProps) => {
       <div className="container px-5 py-12 md:py-16">
         {recipes.length > 0 ? (
           <>
-            <p className="mb-8 text-sm font-medium text-gray-400">
+            <p className="mb-8 text-sm font-medium text-b-red-dark/70">
               {recipes.length} receta{recipes.length !== 1 ? "s" : ""}
               {tag ? ` con ${recipesIngredients.find(p => p.slug === tag)?.name || tag}` : ""}
             </p>

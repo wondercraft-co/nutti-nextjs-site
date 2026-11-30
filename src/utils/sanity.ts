@@ -48,6 +48,10 @@ export interface Recipe {
   _type: string;
   description: any;
   ingredients: Ingredient[];
+  intro?: string;
+  prepTime?: number;
+  servings?: number;
+  steps?: string[];
 }
 
 export interface Slug {
@@ -171,4 +175,5 @@ export interface Ingredient {
 export interface Ingredient2 {
   _id: string;
   name: string;
+  slug?: Slug;
 }

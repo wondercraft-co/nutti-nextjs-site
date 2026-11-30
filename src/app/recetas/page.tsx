@@ -1,18 +1,23 @@
+import type { Metadata } from "next";
 import MainLayout from "@/components/molecules/MainLayout";
 import RecipeListContainer from "@/components/molecules/RecipeListContainer";
-import { Metadata } from "next/types";
+import { SITE_URL } from "@/utils/recipes";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nutti.co"),
-  title: "Recetas - Nutti - Cremas de nueces",
+  metadataBase: new URL(SITE_URL),
+  title: "Recetas saludables con cremas de nueces | Nutti",
   description:
-    "Recetas practicas y deliciosas con nuestras cremas de nueces 100% naturales libres de sal, azúcar, endulzantes artificiales, conservantes, aceites añadidos y aditivos.",
+    "Recetas fáciles y saludables con cremas de almendra, maní, marañón, macadamia y pistacho Nutti: desayunos, snacks, postres y bebidas.",
+  alternates: { canonical: `${SITE_URL}/recetas` },
   openGraph: {
-    images: "https://www.nutti.co/api/og?title=Recetas%20Saludables",
+    url: `${SITE_URL}/recetas`,
+    images: `${SITE_URL}/api/og?title=Recetas%20Saludables`,
   },
 };
 
-export default async function Recipes() {
+export default function Recipes() {
   return (
     <MainLayout>
       <RecipeListContainer />

@@ -8,9 +8,10 @@ interface FlavorTileProps {
   seed: string;
   sizes: string;
   description?: string;
+  hideName?: boolean;
 }
 
-export default function FlavorTile({ product, seed, sizes, description }: FlavorTileProps) {
+export default function FlavorTile({ product, seed, sizes, description, hideName = false }: FlavorTileProps) {
   return (
     <Link
       href={`/productos/${product.slug}`}
@@ -27,7 +28,7 @@ export default function FlavorTile({ product, seed, sizes, description }: Flavor
           className="object-contain p-3 drop-shadow-lg transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
         />
       </span>
-      <span className="mt-3 block font-semibold text-b-red-dark">{product.name}</span>
+      <span className={hideName ? "sr-only" : "mt-3 block font-semibold text-b-red-dark"}>{product.name}</span>
       {description && <span className="block text-sm text-b-red-dark/70">{description}</span>}
     </Link>
   );
