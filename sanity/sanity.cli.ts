@@ -5,4 +5,7 @@ export default defineCliConfig({
     projectId: '131yx63g',
     dataset: 'production',
   },
+  deployment: {
+    appId: '95ccac77738c2420a11f547c',
+  },
 })

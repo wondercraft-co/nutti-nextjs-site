@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
+import { Bricolage_Grotesque } from "next/font/google";
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz", "wdth"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
 
 export default function RootLayout({
   children,
@@ -8,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="es" className={display.variable}>
       <head>
         <meta property="og:image" content="https://www.nutti.co/seo.png" />
         <meta name="twitter:image" content="https://www.nutti.co/seo.png" />

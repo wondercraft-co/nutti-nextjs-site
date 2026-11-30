@@ -1,66 +1,85 @@
-"use client";
-import { Recipe, sanityClient } from "@/utils/sanity";
-import { useNextSanityImage } from "next-sanity-image";
-import { PortableText } from "@portabletext/react";
-
 import Image from "next/image";
 import Link from "next/link";
+import { Play } from "lucide-react";
+import { productCatalog, themeStyle } from "@/components/molecules/ProductPage/catalog";
+import { nuttiProducts, recipeImageUrl } from "@/utils/recipes";
+import { Recipe } from "@/utils/sanity";
+
 interface IRecipeCardProps {
   recipe: Recipe;
+  index?: number;
 }
 
-const RecipeCard = ({ recipe }: IRecipeCardProps) => {
-  const imageProps = useNextSanityImage(sanityClient, recipe.image) as any;
-  return (
-    <article
-      key={recipe._id}
-      className="relative flex flex-col items-start justify-between"
-    >
-      <div className="relative w-full">
-        <Image
-          {...imageProps}
-          style={{ width: "100%", height: "auto" }} // layout="responsive" prior to Next 13.0.0
-          sizes="(max-width: 800px) 100vw, 800px"
-          placeholder="blur"
-          blurDataURL={recipe.image.asset.metadata.lqip}
-          className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
-          alt=""
-        />
-        <div className="absolute w-full h-full top-0 z-[1] bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl pointer-events-none" />
+const MAX_CHIPS = 2;
+// Sanity ingredient used when a recipe works with any of the creams
+const ANY_CREAM_SLUG = "crema-nutti-tu-favorita";
 
-        <div className="mt-3 flex items-center gap-x-4 text-xs flex-wrap absolute bottom-2 left-2 gap-1">
-          {recipe.ingredients
-            ?.filter((i) => i.name)
-            ?.filter((i) => i.name.toLowerCase().includes("nutti"))
-            ?.map((ingredient) => (
-              // <Link
-              //   key={ingredient.name}
-              //   href={"recipe.category.href"}
-              //   className="bg-b-teal-light hover:bg-b-yellow-light relative z-10 rounded-full px-3 py-1 font-semibold text-black whitespace-nowrap"
-              // >
-              //   {ingredient.name.replace("Crema de ", "").replace(/Nutti$/, "")}
-              // </Link>
-              <span
-                key={ingredient.name}
-                className="bg-b-teal-light relative z-10 rounded-full px-3 py-1 font-semibold text-black whitespace-nowrap pointer-events-none"
-              >
-                {ingredient.name.replace("Crema de ", "").replace(/Nutti$/, "")}
-              </span>
-            ))}
+const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
+  const image = recipeImageUrl(recipe, 600);
+  const products = nuttiProducts(recipe);
+  const anyCream = recipe.ingredients?.some((i) => i.ingredient?.slug?.current === ANY_CREAM_SLUG);
+  const chips = products.slice(0, MAX_CHIPS);
+  const hidden = products.length - chips.length;
+
+  return (
+    <article className="group">
+      <Link
+        href={`/recetas/detalle/${recipe.slug.current}`}
+        className="block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-b-red-dark"
+      >
+        <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-b-orange">
+          {image && (
+            <Image
+              src={image}
+              alt=""
+              fill
+              priority={index < 4}
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+              placeholder={recipe.image.asset.metadata?.lqip ? "blur" : "empty"}
+              blurDataURL={recipe.image.asset.metadata?.lqip}
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+            />
+          )}
+          {recipe.videoUrl && (
+            <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-b-red-dark backdrop-blur-sm">
+              <Play aria-hidden className="size-3 fill-current" />
+              Video
+            </span>
+          )}
         </div>
-      </div>
-      <div className="max-w-xl">
-        <div className="">
-          <h3 className="mt-3 text-2xl font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
-            <Link
-              href={`/recetas/detalle/${recipe.slug.current}`}
-              className=" after:content-[' '] after:absolute after:inset-0"
+        <h3 className="mt-3 line-clamp-2 min-h-[2.5em] text-lg font-bold leading-tight text-b-red-dark decoration-2 underline-offset-4 group-hover:underline md:text-xl">
+          {recipe.title}
+        </h3>
+      </Link>
+
+      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Cremas Nutti">
+        {chips.map((p) => {
+          const product = productCatalog.find((c) => c.slug === p.productSlug);
+          return (
+            <li
+              key={p.slug}
+              style={product ? themeStyle(product.accent, product.tint) : undefined}
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-b-red-dark"
             >
-              {recipe.title}
-            </Link>
-          </h3>
-        </div>
-      </div>
+              <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-linear-to-br from-(--accent) to-(--tint)" />
+              {product?.name ?? p.name}
+            </li>
+          );
+        })}
+        {hidden > 0 && (
+          <li className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-b-red-dark/70">+{hidden}</li>
+        )}
+        {products.length === 0 && anyCream && (
+          <li className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-b-red-dark">
+            {/* Every flavor's color in one dot: works with any cream */}
+            <span
+              aria-hidden
+              className="size-2.5 shrink-0 rounded-full bg-[conic-gradient(var(--color-b-pink),var(--color-b-yellow),var(--color-b-green-light),var(--color-b-teal),var(--color-b-blue),var(--color-b-purple),var(--color-b-pink))]"
+            />
+            Cualquier crema Nutti
+          </li>
+        )}
+      </ul>
     </article>
   );
 };

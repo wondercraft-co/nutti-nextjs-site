@@ -1,4 +1,4 @@
-import {deskTool} from 'sanity/desk'
+import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemas'
 import {googleMapsInput} from '@sanity/google-maps-input'
@@ -12,7 +12,7 @@ export default defineConfig({
   dataset: 'production',
 
   plugins: [
-    deskTool(),
+    structureTool(),
     visionTool(),
     googleMapsInput({
       apiKey: process.env.SANITY_STUDIO_GOOGLE_MAPS_KEY || '',

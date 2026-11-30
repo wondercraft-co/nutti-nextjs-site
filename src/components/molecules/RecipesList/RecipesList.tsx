@@ -7,9 +7,9 @@ interface IRecipesListProps {
 
 const RecipesList = ({ recipes }: IRecipesListProps) => {
   return (
-    <div className="grid md:grid-cols-4 gap-8 px-5">
-      {recipes.map((recipe) => (
-        <RecipeCard key={recipe._id} recipe={recipe} />
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+      {recipes.map((recipe, index) => (
+        <RecipeCard key={recipe._id} recipe={recipe} index={index} />
       ))}
     </div>
   );

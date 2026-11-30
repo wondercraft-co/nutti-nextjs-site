@@ -37,6 +37,33 @@ export default defineType({
       of: [{type: 'block', name: 'block'}],
     }),
     defineField({
+      type: 'text',
+      name: 'intro',
+      title: 'Intro',
+      description: 'One or two sentences shown under the title and used for Google. No emojis or hashtags.',
+      rows: 3,
+      validation: (Rule) => Rule.max(300),
+    }),
+    defineField({
+      type: 'number',
+      name: 'prepTime',
+      title: 'Preparation time (minutes)',
+      validation: (Rule) => Rule.min(1).integer(),
+    }),
+    defineField({
+      type: 'number',
+      name: 'servings',
+      title: 'Servings',
+      validation: (Rule) => Rule.min(1).integer(),
+    }),
+    defineField({
+      type: 'array',
+      name: 'steps',
+      title: 'Steps',
+      description: 'One step per item, in order. Shown as a numbered list and sent to Google as recipe instructions.',
+      of: [{type: 'text', rows: 2}],
+    }),
+    defineField({
       name: 'videoUrl',
       title: 'Video URL',
       type: 'url',
