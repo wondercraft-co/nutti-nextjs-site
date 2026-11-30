@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next/types";
+import GoldBadge from "@/components/atoms/GoldBadge";
 import InstagramFeed from "@/components/atoms/InstagramFeed";
 import RecipeCard from "@/components/atoms/RecipeCard";
 import MainLayout from "@/components/molecules/MainLayout";
@@ -89,9 +90,11 @@ export default async function Home() {
             <div>
               <h1 className="font-display text-4xl leading-[0.95] sm:text-6xl md:text-4xl lg:text-6xl xl:text-7xl">
                 <span className="block animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:0ms] motion-reduce:animate-none">Cremas de nueces.</span>
-                <span className="block animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:150ms] motion-reduce:animate-none">100% naturales.</span>
+                <span className="block text-[0.85em] text-b-red-dark/75 animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:150ms] motion-reduce:animate-none">
+                  <HandUnderline className="text-b-pink">100% naturales.</HandUnderline>
+                </span>
               </h1>
-              <p className="mt-6 max-w-lg text-xl leading-relaxed animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:350ms] motion-reduce:animate-none">
+              <p className="mt-9 max-w-lg text-xl leading-relaxed animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:350ms] motion-reduce:animate-none">
                 Libres de sal, azúcar, endulzantes artificiales, conservantes, aceites añadidos y
                 aditivos.
               </p>
@@ -118,12 +121,14 @@ export default async function Home() {
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -bottom-6 -left-6 hidden size-36 overflow-hidden rounded-3xl bg-linear-to-t from-b-yellow to-b-yellow-light shadow-xl md:block animate-[pop_500ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:700ms] motion-reduce:animate-none">
-                <Botanical seed="home-hero" />
-                <p className="relative flex h-full flex-col items-center justify-center text-center font-display text-6xl leading-none">
-                  10
-                  <span className="mt-1 font-sans text-lg font-bold">sabores</span>
-                </p>
+              <div className="absolute -bottom-5 -left-5 hidden size-28 animate-[pop_500ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:700ms] motion-reduce:animate-none md:block">
+                <GoldBadge className="size-full rounded-2xl bg-linear-to-t from-b-yellow to-b-yellow-light shadow-xl">
+                  <Botanical seed="home-hero" />
+                  <p className="relative flex size-28 flex-col items-center justify-center text-center font-display text-5xl leading-none">
+                    10
+                    <span className="mt-1 font-sans text-base font-bold">sabores</span>
+                  </p>
+                </GoldBadge>
               </div>
             </div>
           </div>
