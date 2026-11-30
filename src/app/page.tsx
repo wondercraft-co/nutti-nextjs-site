@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Metadata } from "next/types";
 import GoldBadge from "@/components/atoms/GoldBadge";
 import InstagramFeed from "@/components/atoms/InstagramFeed";
-import RecipeCard from "@/components/atoms/RecipeCard";
 import { getRecipeCards } from "@/sanity/recipes";
 import MainLayout from "@/components/molecules/MainLayout";
+import RecipesList from "@/components/molecules/RecipesList";
 import {
   Botanical,
   FlavorTile,
@@ -182,11 +182,7 @@ export default async function Home() {
                   Ver todas las recetas
                 </Link>
               </div>
-              <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-                {recipes.map((recipe, index) => (
-                  <RecipeCard key={recipe._id} recipe={recipe} index={index} />
-                ))}
-              </div>
+              <RecipesList recipes={recipes} className="mt-10" />
             </div>
           </section>
         )}
@@ -194,7 +190,6 @@ export default async function Home() {
         <ProductStoresSection />
 
         <InstagramFeed />
-        <div className="h-20" />
       </div>
     </MainLayout>
   );
