@@ -3,23 +3,21 @@ import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useWindowScroll } from "@uidotdev/usehooks";
 import { cn } from "@/utils";
 import { contactItem, isNavItemActive, primaryNavItems } from "@/utils/constants";
-import useScrollDirection from "@/utils/useScrollDirection";
+import useHeaderScroll from "@/utils/useHeaderScroll";
 import MainNavigationMobileMenu from "../MainNavigationMobileMenu";
 
 const MainNavigation = () => {
-  const scrollDirection = useScrollDirection();
-  const [{ y }] = useWindowScroll();
+  const { hidden, scrolled } = useHeaderScroll();
   const pathname = usePathname();
-  const scrolled = (y ?? 0) > 100;
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-30 text-b-red-dark transition-all duration-300 motion-reduce:transition-none",
-        scrollDirection === "up" ? "translate-y-0" : "-translate-y-full",
+        // Keyboard focus reveals a hidden header; focus-visible so mouse/touch focus can't pin it
+        "fixed inset-x-0 top-0 z-30 text-b-red-dark transition-[translate,background-color] duration-300 has-[:focus-visible]:translate-y-0 motion-reduce:transition-none",
+        hidden && "-translate-y-full",
         scrolled && "bg-b-back"
       )}
     >
