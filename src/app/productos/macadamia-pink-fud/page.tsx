@@ -4,11 +4,11 @@ import type { ProductPageData } from "@/components/molecules/ProductPage";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nutti.co"),
-  title: "Crema de Macadamia Pink Fud con Pitaya Rosada | Nutti",
-  description: "Crema de macadamia Pink Fud Nutti con pitaya rosada en polvo. La combinación irresistible de macadamia con pitaya rosada natural. Sin azúcar añadida, sin conservantes ni aceites añadidos.",
-  keywords: ["crema de macadamia pitaya", "macadamia pink fud", "nutti pink fud", "macadamia pitaya rosada", "crema de macadamia rosada", "pitaya rosada", "dragon fruit", "crema saludable pitaya", "crema de macadamia colombia"],
+  title: "Crema de Macadamia Pinkfud con Pitaya Rosada | Nutti",
+  description: "Crema de macadamia Pinkfud Nutti con pitaya rosada en polvo. La combinación irresistible de macadamia con pitaya rosada natural. Sin azúcar añadida, sin conservantes ni aceites añadidos.",
+  keywords: ["crema de macadamia pitaya", "macadamia pinkfud", "nutti pinkfud", "macadamia pitaya rosada", "crema de macadamia rosada", "pitaya rosada", "dragon fruit", "crema saludable pitaya", "crema de macadamia colombia"],
   openGraph: {
-    title: "Crema de Macadamia Pink Fud | Nutti",
+    title: "Crema de Macadamia Pinkfud | Nutti",
     description: "Macadamia con pitaya rosada. Una explosión de sabor rosado, sin azúcar ni conservantes.",
     images: ["/products/sachet-pink.png"],
     type: "website", locale: "es_CO", siteName: "Nutti",
@@ -18,24 +18,23 @@ export const metadata: Metadata = {
 
 const data: ProductPageData = {
   slug: "macadamia-pink-fud",
-  name: "Pink Fud",
-  fullName: "Crema de Macadamia Pink Fud",
+  name: "Pinkfud",
+  fullName: "Crema de Macadamia Pinkfud",
   tagline: "El lado rosa de la macadamia",
   heroDescription: "La irresistible combinación de macadamia con pitaya rosada natural. Todo el sabor sin azúcar añadida, sin conservantes ni aceites añadidos.",
   gradientFrom: "b-teal",
   gradientTo: "b-teal-light",
   tags: ["Sin azúcar añadida", "Sin conservantes", "Con pitaya rosada", "Sin aceites añadidos", "Vegana", "Sin gluten"],
   heroImage: "/products/sachet-pink.png",
-  heroImageAlt: "Crema de Macadamia Pink Fud Nutti - Sachet 100g",
+  heroImageAlt: "Crema de Macadamia Pinkfud Nutti - Sachet 100g",
   secondaryImage: "/products/vidrio-pink.png",
-  secondaryImageAlt: "Crema de Macadamia Pink Fud Nutti - Vidrio",
+  secondaryImageAlt: "Crema de Macadamia Pinkfud Nutti - Vidrio",
   aboutTitle: "El lado rosa de la macadamia",
   aboutParagraphs: [
-    "Pink Fud nace de la idea de crear una crema de nueces que fuera tan deliciosa como un postre, pero sin azúcar, sin conservantes y sin ningún aditivo. El resultado: la combinación perfecta de macadamia y pitaya rosada en polvo.",
+    "Pinkfud nace de la idea de crear una crema de nueces que fuera tan deliciosa como un postre, pero sin azúcar, sin conservantes y sin ningún aditivo. El resultado: la combinación perfecta de macadamia y pitaya rosada en polvo.",
     "La pitaya rosada aporta su color vibrante, frescura y un toque frutal único, mientras la macadamia une todo con su cremosidad y suavidad inigualables. Juntas crean una experiencia de sabor que no se parece a nada más.",
     "Es nuestra versión saludable de un placer indulgente. Sabe a postre, nutre como un superalimento. Perfecta para quienes quieren disfrutar sin culpa.",
   ],
-  ingredients: "Macadamia y Pitaya Rosada en Polvo",
   benefits: [
     { title: "Betalaínas de la pitaya", description: "La pitaya rosada es rica en betalaínas, pigmentos naturales con potente acción antioxidante y antiinflamatoria que le dan su color rosado característico.", color: "from-b-pink to-b-purple-light", emoji: "\uD83C\uDF3A" },
     { title: "Grasas saludables de macadamia", description: "La base de macadamia aporta ácido oleico y palmitoleico, grasas monoinsaturadas que favorecen la salud cardiovascular.", color: "from-b-blue to-b-purple-light", emoji: "\u2764\uFE0F" },
@@ -67,8 +66,8 @@ const data: ProductPageData = {
   ],
   recipeSlug: "crema-de-macadamia-pitaya-rosada",
   presentations: [
-    { type: "vidrio", image: "/products/vidrio-pink.png", alt: "Crema de Macadamia Pink Fud Nutti vidrio", weight: "230g", servings: "12", description: "Presentación en frasco de vidrio. Ideal para tener en casa y disfrutar a diario." },
-    { type: "sachet", image: "/products/sachet-pink.png", alt: "Crema de Macadamia Pink Fud Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentación flexible y portátil. Perfecta para llevar tu snack rosado a todas partes." },
+    { type: "vidrio", image: "/products/vidrio-pink.png", alt: "Crema de Macadamia Pinkfud Nutti vidrio", weight: "100g", servings: "5", description: "Presentación en frasco de vidrio. Ideal para tener en casa y disfrutar a diario." },
+    { type: "sachet", image: "/products/sachet-pink.png", alt: "Crema de Macadamia Pinkfud Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentación flexible y portátil. Perfecta para llevar tu snack rosado a todas partes." },
   ],
   testimonials: [
     { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos", img: "/profiles/drcarlosjaramillo.jpg" },
@@ -77,7 +76,7 @@ const data: ProductPageData = {
     { name: "cuidartebynatalia", text: "Nos hacen muy felices porque son DELICIOSAS." },
   ],
   faqs: [
-    { question: "¿Qué es la crema de macadamia Pink Fud?", answer: "Es una crema de macadamia con pitaya rosada en polvo. Tiene un sabor cremoso con un toque frutal y rosado único, sin azúcar añadida, sin conservantes ni aceites añadidos." },
+    { question: "¿Qué es la crema de macadamia Pinkfud?", answer: "Es una crema de macadamia con pitaya rosada en polvo. Tiene un sabor cremoso con un toque frutal y rosado único, sin azúcar añadida, sin conservantes ni aceites añadidos." },
     { question: "¿Qué es la pitaya rosada?", answer: "La pitaya rosada, también conocida como dragon fruit, es una fruta tropical rica en betalaínas (antioxidantes naturales), vitamina C y fibra. Es la que le da el color rosado característico a esta crema." },
     { question: "¿Tiene azúcar añadida?", answer: "No. Los únicos azúcares presentes son los naturales de la macadamia y la pitaya rosada. No añadimos azúcar, endulzantes ni ningún otro aditivo." },
     { question: "¿Es apta para veganos y celíacos?", answer: "Sí. Es 100% vegetal y no contiene gluten. Se procesa en instalaciones que también manejan otros frutos secos." },
@@ -85,13 +84,13 @@ const data: ProductPageData = {
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Es normal que se separe el aceite; mezcla bien antes de usar." },
     { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
   ],
-  whatsappProduct: "Crema%20de%20Macadamia%20Pink%20Fud",
+  whatsappProduct: "Crema%20de%20Macadamia%20Pinkfud",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Crema de Macadamia Pink Fud Nutti",
+  name: "Crema de Macadamia Pinkfud Nutti",
   image: ["https://www.nutti.co/products/sachet-pink.png", "https://www.nutti.co/products/vidrio-pink.png"],
   description: "Crema de macadamia con pitaya rosada en polvo. Sin azúcar añadida, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
@@ -99,6 +98,6 @@ const jsonLd = {
   nutrition: { "@type": "NutritionInformation", calories: "139 cal", fatContent: "13.4g", proteinContent: "1.5g", fiberContent: "1.6g", sodiumContent: "0.7mg", sugarContent: "1.5g" },
 };
 
-export default function PinkFudProductPage() {
+export default function PinkfudProductPage() {
   return <ProductPageTemplate data={data} jsonLd={jsonLd} />;
 }

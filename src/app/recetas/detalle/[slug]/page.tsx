@@ -76,7 +76,7 @@ export default async function RecipeDetail({ params }: PageProps) {
   const videoId = youtubeId(recipe.videoUrl);
   const image = recipeImageUrl(recipe);
   const url = `${SITE_URL}/recetas/detalle/${slug}`;
-  const related = mainProduct ? await getRecipesWithIngredient(mainProduct.slug, recipe._id) : [];
+  const related = mainProduct ? await getRecipesWithIngredient(mainProduct.slug, recipe._id, 4) : [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -142,113 +142,110 @@ export default async function RecipeDetail({ params }: PageProps) {
             </ol>
           </nav>
 
-          {/* Header */}
-          <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-[1fr_1fr] md:gap-14">
-            <div>
-              <h1 className="font-display text-5xl leading-[1.02] text-balance md:text-6xl">{recipe.title}</h1>
-              {intro && <p className="mt-5 max-w-prose text-xl leading-relaxed">{intro}</p>}
-
-              {(recipe.prepTime || recipe.servings) && (
-                <ul className="mt-6 flex flex-wrap gap-3">
-                  {recipe.prepTime && (
-                    <li className="flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 font-semibold">
-                      <Clock aria-hidden className="size-4" /> {recipe.prepTime} min
-                    </li>
-                  )}
-                  {recipe.servings && (
-                    <li className="flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 font-semibold">
-                      <Users aria-hidden className="size-4" /> {recipe.servings} {recipe.servings === 1 ? "porción" : "porciones"}
-                    </li>
-                  )}
-                </ul>
-              )}
-
-              {catalogProduct && (
-                <div className="mt-8 flex items-center gap-5 rounded-3xl bg-white/70 p-4">
-                  <div className="w-24 shrink-0">
-                    <FlavorTile product={catalogProduct} seed={`recipe-${catalogProduct.slug}`} sizes="96px" hideName />
+          <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14 lg:gap-20">
+            {/* Video: the protagonist. Sized to fit the viewport height and pinned while the recipe scrolls. */}
+            <div className="mx-auto w-full max-w-sm md:sticky md:top-28 md:mx-0 md:w-[min(24rem,calc((100svh-9rem)*9/16))] md:self-start">
+              {videoId && image ? (
+                <LiteYouTube id={videoId} title={recipe.title} poster={image} />
+              ) : (
+                image && (
+                  <div className="relative aspect-9/16 overflow-hidden rounded-3xl">
+                    <Image
+                      src={image}
+                      alt={recipe.title}
+                      fill
+                      priority
+                      sizes="(min-width: 768px) 24rem, 100vw"
+                      className="object-cover"
+                    />
                   </div>
-                  <div>
-                    <p className="text-sm text-b-red-dark/70">Hecha con</p>
-                    <p className="text-lg font-bold">
-                      {mainProduct.label.charAt(0).toUpperCase() + mainProduct.label.slice(1)} Nutti
-                    </p>
-                    <Link
-                      href={`/productos/${catalogProduct.slug}`}
-                      className="mt-1 inline-block font-semibold underline underline-offset-4 hover:text-b-red-dark/70"
-                    >
-                      Conoce la crema
-                    </Link>
-                  </div>
-                </div>
+                )
               )}
             </div>
 
-            {image && (
-              <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] shadow-xl md:order-first">
-                <Image
-                  src={image}
-                  alt={recipe.title}
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 45vw, 100vw"
-                  placeholder={recipe.image.asset.metadata?.lqip ? "blur" : "empty"}
-                  blurDataURL={recipe.image.asset.metadata?.lqip}
-                  className="object-cover"
-                />
+            <div className="min-w-0">
+                <h1 className="font-display text-5xl leading-[1.02] text-balance md:text-6xl">{recipe.title}</h1>
+                {intro && <p className="mt-5 max-w-prose text-xl leading-relaxed">{intro}</p>}
+
+                {(recipe.prepTime || recipe.servings) && (
+                  <ul className="mt-6 flex flex-wrap gap-3">
+                    {recipe.prepTime && (
+                      <li className="flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 font-semibold">
+                        <Clock aria-hidden className="size-4" /> {recipe.prepTime} min
+                      </li>
+                    )}
+                    {recipe.servings && (
+                      <li className="flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 font-semibold">
+                        <Users aria-hidden className="size-4" /> {recipe.servings} {recipe.servings === 1 ? "porción" : "porciones"}
+                      </li>
+                    )}
+                  </ul>
+                )}
+
+                {catalogProduct && (
+                  <div className="mt-8 flex items-center gap-5 rounded-3xl bg-white/70 p-4">
+                    <div className="w-24 shrink-0">
+                      <FlavorTile product={catalogProduct} seed={`recipe-${catalogProduct.slug}`} sizes="96px" hideName preferSachet muted compact />
+                    </div>
+                    <div>
+                      <p className="text-sm text-b-red-dark/70">Hecha con</p>
+                      <p className="text-lg font-bold">
+                        {mainProduct.label.charAt(0).toUpperCase() + mainProduct.label.slice(1)} Nutti
+                      </p>
+                      <Link
+                        href={`/productos/${catalogProduct.slug}`}
+                        className="mt-1 inline-block font-semibold underline underline-offset-4 hover:text-b-red-dark/70"
+                      >
+                        Conoce la crema
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+              <div className="mt-14 space-y-14">
+                <section aria-labelledby="ingredientes">
+                  <h2 id="ingredientes" className="font-display text-3xl md:text-4xl">Ingredientes</h2>
+                  <ul className="mt-6 divide-y divide-b-red-dark/15 border-y border-b-red-dark/15">
+                    {(recipe.ingredients ?? []).filter((i) => i.name).map((i) => {
+                      const raw = i.ingredient?.slug?.current;
+                      const product = raw && products.find((p) => p.slug === (ingredientSlugAliases[raw] ?? raw));
+                      return (
+                        <li key={i.name} className="flex items-baseline justify-between gap-4 py-3">
+                          {product ? (
+                            <Link href={`/productos/${product.productSlug}`} className="font-semibold underline underline-offset-4">
+                              {i.name}
+                            </Link>
+                          ) : (
+                            <span>{i.name}</span>
+                          )}
+                          {(i.number || i.unit) && (
+                            <span className="shrink-0 text-b-red-dark/70">{[i.number, i.unit].filter(Boolean).join(" ")}</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+
+                <section aria-labelledby="preparacion">
+                  <h2 id="preparacion" className="font-display text-3xl md:text-4xl">Preparación</h2>
+                  {steps.length > 0 ? (
+                    <ol className="mt-6 space-y-6">
+                      {steps.map((step, i) => (
+                        <li key={i} className="flex gap-4">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-b-red-dark font-bold text-white">
+                            {i + 1}
+                          </span>
+                          <p className="pt-1 text-lg leading-relaxed">{step}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="mt-6 text-lg leading-relaxed">Mira el paso a paso en el video.</p>
+                  )}
+                </section>
               </div>
-            )}
-          </div>
-
-          {/* Body */}
-          <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[1fr_1.3fr_0.9fr] md:gap-12">
-            <section aria-labelledby="ingredientes">
-              <h2 id="ingredientes" className="font-display text-3xl md:text-4xl">Ingredientes</h2>
-              <ul className="mt-6 divide-y divide-b-red-dark/15 border-y border-b-red-dark/15">
-                {(recipe.ingredients ?? []).filter((i) => i.name).map((i) => {
-                  const raw = i.ingredient?.slug?.current;
-                  const product = raw && products.find((p) => p.slug === (ingredientSlugAliases[raw] ?? raw));
-                  return (
-                    <li key={i.name} className="flex items-baseline justify-between gap-4 py-3">
-                      {product ? (
-                        <Link href={`/productos/${product.productSlug}`} className="font-semibold underline underline-offset-4">
-                          {i.name}
-                        </Link>
-                      ) : (
-                        <span>{i.name}</span>
-                      )}
-                      {(i.number || i.unit) && (
-                        <span className="shrink-0 text-b-red-dark/70">{[i.number, i.unit].filter(Boolean).join(" ")}</span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-
-            <section aria-labelledby="preparacion">
-              <h2 id="preparacion" className="font-display text-3xl md:text-4xl">Preparación</h2>
-              {steps.length > 0 ? (
-                <ol className="mt-6 space-y-6">
-                  {steps.map((step, i) => (
-                    <li key={i} className="flex gap-4">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-b-red-dark font-bold text-white">
-                        {i + 1}
-                      </span>
-                      <p className="pt-1 text-lg leading-relaxed">{step}</p>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="mt-6 text-lg leading-relaxed">Mira el paso a paso en el video.</p>
-              )}
-            </section>
-
-            {videoId && image && (
-              <section aria-label="Video de la receta">
-                <LiteYouTube id={videoId} title={recipe.title} poster={image} />
-              </section>
-            )}
+            </div>
           </div>
         </div>
       </article>
@@ -264,7 +261,7 @@ export default async function RecipeDetail({ params }: PageProps) {
                 Ver todas
               </Link>
             </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
               {related.map((r, i) => (
                 <RecipeCard key={r._id} recipe={r} index={i} />
               ))}

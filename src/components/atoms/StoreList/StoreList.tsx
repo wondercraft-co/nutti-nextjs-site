@@ -1,48 +1,52 @@
 "use client";
 import { Store } from "@/utils/sanity";
+import { groupByCity } from "@/utils/cities";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
-import { useCallback } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 interface IStoreListProps {
   stores: Store[];
 }
 
-function groupBy<T>(arr: T[], fn: (item: T) => any) {
-  return arr.reduce<Record<string, T[]>>((prev, curr) => {
-    const groupKey = fn(curr);
-    const group = prev[groupKey] || [];
-    group.push(curr);
-    return { ...prev, [groupKey]: group };
-  }, {});
-}
-
 const StoreList = ({ stores }: IStoreListProps) => {
-  const storeListRender = useCallback(() => {
-    const groupedByCity = groupBy(stores, (store) => {
-      if (store.city === "Bogota") {
-        return "bogotá";
-      }
-      return store.city.toLowerCase();
-    });
-    return (
+  const cities = useMemo(() => groupByCity(stores), [stores]);
+  const [openCity, setOpenCity] = useState("");
+
+  // City links elsewhere point at /distribuidores#<cityKey>: open that city and bring it into view
+  useEffect(() => {
+    const openFromHash = () => {
+      const key = decodeURIComponent(window.location.hash.slice(1));
+      if (!cities.some((c) => c.key === key)) return;
+      setOpenCity(key);
+      requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ block: "start" }));
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [cities]);
+
+  return (
+    <div>
       <Accordion.Root
         className="bg-mauve6 rounded-md shadow-black/5"
         type="single"
-        // defaultValue=}
         collapsible
+        value={openCity}
+        onValueChange={setOpenCity}
       >
-        {Object.entries(groupedByCity).map(([city, stores], index) => {
+        {cities.map(({ key, name, items: stores }) => {
           return (
             <Accordion.AccordionItem
-              className="border-b border-b-yellow/50"
-              value={city}
-              key={city}
+              className="scroll-mt-28 border-b border-b-yellow/50"
+              value={key}
+              key={key}
+              id={key}
             >
-              <Accordion.AccordionTrigger className="text-xl font-bold p-3 capitalize flex items-center justify-between w-full">
+              <Accordion.AccordionTrigger className="group text-xl font-bold p-3 capitalize flex items-center justify-between w-full">
                 <div>
-                  {city}{" "}
+                  {name}{" "}
                   <span className="text-b-yellow">({stores.length})</span>
                 </div>
                 <ChevronDownIcon
@@ -86,8 +90,7 @@ const StoreList = ({ stores }: IStoreListProps) => {
           );
         })}
       </Accordion.Root>
-    );
-  }, [stores]);
-  return <div>{storeListRender()}</div>;
+    </div>
+  );
 };
 export default StoreList;

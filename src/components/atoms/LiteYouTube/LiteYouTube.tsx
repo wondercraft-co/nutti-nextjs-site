@@ -30,7 +30,7 @@ export default function LiteYouTube({ id, title, poster }: LiteYouTubeProps) {
           onClick={() => setPlaying(true)}
           className="group absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-b-red-dark"
         >
-          <Image src={poster} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover opacity-80" />
+          <Image src={poster} alt="" fill priority sizes="(min-width: 768px) 24rem, 100vw" className="object-cover opacity-90" />
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="flex size-20 items-center justify-center rounded-full bg-white text-b-red-dark shadow-xl transition-transform group-hover:scale-110 motion-reduce:transition-none">
               <Play aria-hidden className="ml-1 size-8 fill-current" />

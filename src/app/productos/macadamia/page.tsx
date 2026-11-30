@@ -47,10 +47,9 @@ const data: ProductPageData = {
   aboutTitle: "La reina de las nueces",
   aboutParagraphs: [
     "La macadamia es considerada una de las nueces más exclusivas y deliciosas del mundo. Originaria de Australia, hoy se cultiva en regiones tropicales como Colombia, donde las condiciones climáticas permiten obtener nueces de calidad excepcional.",
-    "Nuestra crema de macadamia conserva todo el sabor y las propiedades naturales de esta nuez premium. Seleccionamos las mejores nueces de macadamia y las molemos lentamente hasta obtener una crema suave y untuosa, sin agregar absolutamente nada más.",
+    "Nuestra crema de macadamia conserva todo el sabor y las propiedades naturales de esta nuez premium. Seleccionamos las mejores nueces de macadamia para una crema suave y untuosa, sin agregar absolutamente nada más.",
     "El resultado es una crema con textura sedosa, sabor delicado y ligeramente dulce de forma natural — perfecta para untar, cocinar o disfrutar directamente de la cuchara.",
   ],
-  ingredients: "Macadamia",
   benefits: [
     { title: "Rica en grasas saludables", description: "Alto contenido de ácido oleico (omega-9) y ácido palmitoleico (omega-7), que contribuyen a la salud cardiovascular y ayudan a mantener niveles saludables de colesterol.", color: "from-b-blue to-b-purple-light", emoji: "\u2764\uFE0F" },
     { title: "Fuente de fibra", description: "La fibra natural de la macadamia favorece la digestión, promueve la saciedad y contribuye al bienestar del sistema digestivo.", color: "from-b-purple to-b-blue-light", emoji: "\uD83C\uDF3F" },

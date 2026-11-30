@@ -26,16 +26,15 @@ const data: ProductPageData = {
   gradientTo: "b-blue-light",
   tags: ["Sin azúcar", "Sin sal", "Sin conservantes", "Sin aceites añadidos", "Vegana", "Sin gluten"],
   heroImage: "/products/vidrio-maranon.png",
-  heroImageAlt: "Crema de Marañón Nutti - Vidrio 230g",
+  heroImageAlt: "Crema de Marañón Nutti - Vidrio 240g",
   secondaryImage: "/products/sachet-maranon.png",
   secondaryImageAlt: "Crema de Marañón Nutti - Sachet flexible 100g",
   aboutTitle: "El tesoro tropical",
   aboutParagraphs: [
     "El marañón, también conocido como anacardo o cajun, es una nuez tropical con un sabor único: cremoso, ligeramente dulce y con un toque mantecoso que lo hace irresistible.",
-    "Nuestra crema de marañón se elabora con nueces de marañón cuidadosamente seleccionadas, tostadas y molidas lentamente para conservar todo su sabor y propiedades. Sin agregar absolutamente nada más.",
+    "Nuestra crema de marañón se elabora con nueces de marañón cuidadosamente seleccionadas, con todo su sabor y propiedades. Sin agregar absolutamente nada más.",
     "El resultado es la crema favorita de nuestros clientes: una textura increíblemente suave y un sabor adictivo que conquista desde la primera cucharada.",
   ],
-  ingredients: "Marañón",
   benefits: [
     { title: "Alta en proteína", description: "Con 15g de proteína por cada 100g, el marañón es una de las nueces con mayor aporte proteico, ideal para deportistas y dietas plant-based.", color: "from-b-pink to-b-blue-light", emoji: "💪" },
     { title: "Rico en hierro", description: "El marañón es una fuente natural de hierro, mineral esencial para el transporte de oxígeno en la sangre y la prevención de la anemia.", color: "from-b-purple to-b-blue-light", emoji: "🩸" },

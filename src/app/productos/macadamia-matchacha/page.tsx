@@ -26,7 +26,7 @@ const data: ProductPageData = {
   gradientTo: "b-teal-light",
   tags: ["Sin azúcar", "Sin conservantes", "Con té matcha", "Antioxidante", "Vegana", "Sin gluten"],
   heroImage: "/products/vidrio-matcha.png",
-  heroImageAlt: "Crema de Macadamia Matchacha Nutti - Vidrio 230g",
+  heroImageAlt: "Crema de Macadamia Matchacha Nutti - Vidrio 100g",
   secondaryImage: undefined,
   secondaryImageAlt: undefined,
   aboutTitle: "Zen en cada cucharada",
@@ -35,7 +35,6 @@ const data: ProductPageData = {
     "Nuestra crema Matchacha fusiona la suavidad de la macadamia con té matcha de calidad, creando una experiencia de sabor única: terroso, ligeramente dulce y con esa profundidad que solo el matcha puede dar.",
     "Las grasas saludables de la macadamia potencian la absorción de las catequinas del matcha, maximizando sus beneficios antioxidantes. Es la forma más deliciosa de incorporar matcha a tu rutina diaria.",
   ],
-  ingredients: "Macadamia, Té Matcha y Stevia",
   benefits: [
     { title: "Superalimento antioxidante", description: "El té matcha contiene hasta 137 veces más catequinas (EGCG) que el té verde regular, combinado con la vitamina E de la macadamia para una potente protección antioxidante.", color: "from-b-purple to-b-teal-light", emoji: "🍵" },
     { title: "Energía enfocada", description: "La L-teanina del matcha promueve un estado de calma alerta, proporcionando energía sostenida sin los picos y bajones de la cafeína del café.", color: "from-b-teal to-b-green-light", emoji: "🧘" },
@@ -56,9 +55,9 @@ const data: ProductPageData = {
     { label: "Sodio", per100: "4.2mg", perServing: "0.8mg" },
   ],
   servingSize: "2 cucharadas (20g)",
-  servingsPerContainer: "12",
+  servingsPerContainer: "5",
   labelImage: "/labels/Etiquetas-para-web-3.jpg",
-  labelWeight: "230g",
+  labelWeight: "100g",
   uses: [
     { title: "Matcha latte cremoso", description: "Mezcla una cucharada con leche caliente para un matcha latte naturalmente cremoso sin necesidad de azúcar.", emoji: "\uD83C\uDF75" },
     { title: "En smoothie bowls", description: "Agrega a tus bowls para un boost de antioxidantes, un color verde hermoso y un sabor único.", emoji: "\uD83E\uDD64" },
@@ -67,7 +66,7 @@ const data: ProductPageData = {
   ],
   recipeSlug: "crema-de-macadamia-te-matcha-nutti",
   presentations: [
-    { type: "vidrio", image: "/products/vidrio-matcha.png", alt: "Crema de Macadamia Matchacha Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentación en frasco de vidrio. Ideal para tu ritual diario de bienestar. Aproximadamente 12 porciones." },
+    { type: "vidrio", image: "/products/vidrio-matcha.png", alt: "Crema de Macadamia Matchacha Nutti en vidrio 100g", weight: "100g", servings: "5", description: "Presentación en frasco de vidrio. Ideal para tu ritual diario de bienestar. Aproximadamente 5 porciones." },
   ],
   testimonials: [
     { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos", img: "/profiles/drcarlosjaramillo.jpg" },

@@ -26,7 +26,7 @@ const data: ProductPageData = {
   gradientTo: "b-teal-light",
   tags: ["Sin azúcar", "Sin conservantes", "Con cúrcuma", "Antiinflamatoria", "Vegana", "Sin gluten"],
   heroImage: "/products/vidrio-golden.png",
-  heroImageAlt: "Crema de Macadamia Golden Mix Nutti - Vidrio 230g",
+  heroImageAlt: "Crema de Macadamia Golden Mix Nutti - Vidrio 100g",
   secondaryImage: undefined,
   secondaryImageAlt: undefined,
   aboutTitle: "El poder dorado",
@@ -35,7 +35,6 @@ const data: ProductPageData = {
     "La cúrcuma es reconocida mundialmente por sus propiedades antiinflamatorias y antioxidantes. Al combinarla con las grasas saludables de la macadamia, potenciamos su absorción y biodisponibilidad.",
     "El resultado es una crema con un sabor cálido y especiado, ligeramente dulce y con un color dorado hermoso. Perfecta para quienes buscan no solo sabor, sino también beneficios funcionales en cada cucharada.",
   ],
-  ingredients: "Macadamia, Aceite de Coco, Cúrcuma, Jengibre, Maca, Cardamomo, Betaglucanos de Ganoderma, Canela y Pimienta Negra",
   benefits: [
     { title: "Propiedades antiinflamatorias", description: "La curcumina, compuesto activo de la cúrcuma, tiene potentes propiedades antiinflamatorias naturales que ayudan a reducir la inflamación crónica.", color: "from-b-yellow to-b-teal-light", emoji: "🔥" },
     { title: "Antioxidante potente", description: "La combinación de cúrcuma con las grasas de la macadamia potencia la absorción de curcumina, un poderoso antioxidante que protege las células.", color: "from-b-pink to-b-purple-light", emoji: "🛡️" },
@@ -56,9 +55,9 @@ const data: ProductPageData = {
     { label: "Sodio", per100: "3.7mg", perServing: "0.7mg" },
   ],
   servingSize: "2 cucharadas (20g)",
-  servingsPerContainer: "12",
+  servingsPerContainer: "5",
   labelImage: "/labels/Etiquetas-para-web-1.jpg",
-  labelWeight: "230g",
+  labelWeight: "100g",
   uses: [
     { title: "Golden milk latte", description: "Mezcla una cucharada con leche caliente para un golden milk cremoso y delicioso, lleno de propiedades antiinflamatorias.", emoji: "\u2615" },
     { title: "En smoothies", description: "Agrega a tus batidos para un boost antiinflamatorio con sabor cálido y especiado.", emoji: "\uD83E\uDD64" },
@@ -67,7 +66,7 @@ const data: ProductPageData = {
   ],
   recipeSlug: "crema-de-macadamia-curcuma-y-especias-nutti",
   presentations: [
-    { type: "vidrio", image: "/products/vidrio-golden.png", alt: "Crema de Macadamia Golden Mix Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentación en frasco de vidrio. Ideal para incorporar a tu rutina diaria de bienestar. Aproximadamente 12 porciones." },
+    { type: "vidrio", image: "/products/vidrio-golden.png", alt: "Crema de Macadamia Golden Mix Nutti en vidrio 100g", weight: "100g", servings: "5", description: "Presentación en frasco de vidrio. Ideal para incorporar a tu rutina diaria de bienestar. Aproximadamente 5 porciones." },
   ],
   testimonials: [
     { name: "drcarlosjaramillo", text: "Hermoso proyecto de coherencia y productos maravillosos", img: "/profiles/drcarlosjaramillo.jpg" },

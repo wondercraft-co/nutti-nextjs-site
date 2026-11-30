@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Check, ChevronDown } from "lucide-react";
 import MainLayout from "@/components/molecules/MainLayout";
 import { cn } from "@/utils";
-import { productCatalog, themeStyle } from "./catalog";
+import { formatIngredients, getCatalogEntry, ingredientList, productCatalog, themeStyle } from "./catalog";
 import NutritionLabel from "./NutritionLabel";
 import ProductFAQSection from "./ProductFAQSection";
 import ProductHero from "./ProductHero";
@@ -22,8 +22,6 @@ interface ProductPageTemplateProps {
   jsonLd: Record<string, unknown>;
 }
 
-const splitIngredients = (ingredients: string) =>
-  ingredients.split(/,\s*|\s+y\s+/).map((i) => i.trim()).filter(Boolean);
 
 const normalize = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
@@ -38,7 +36,8 @@ function pickStats(rows: NutritionRow[]) {
 }
 
 export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplateProps) {
-  const ingredients = splitIngredients(data.ingredients);
+  const catalogEntry = getCatalogEntry(data.slug);
+  const ingredients = ingredientList(catalogEntry.ingredients);
   const otherFlavors = productCatalog.filter((p) => p.slug !== data.slug);
   const whatsappHref = `https://api.whatsapp.com/send?phone=573158006083&text=Hola!%20Tengo%20una%20pregunta%20sobre%20la%20${data.whatsappProduct}`;
 
@@ -87,7 +86,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
 
               <div className="mt-8 divide-y divide-b-red-dark/15 border-y border-b-red-dark/15">
                 <InfoDetails title="Ingredientes" open>
-                  <p>{data.ingredients}.</p>
+                  <p>{formatIngredients(catalogEntry.ingredients)}.</p>
                 </InfoDetails>
                 <InfoDetails title="Cómo disfrutarla">
                   <ul className="space-y-3">
@@ -112,6 +111,10 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                     </a>
                     .
                   </p>
+                </InfoDetails>
+                <InfoDetails title="Registro sanitario">
+                  <p>INVIMA RSA-006374-2018</p>
+                  <p>Industria Colombiana</p>
                 </InfoDetails>
               </div>
 
@@ -154,11 +157,11 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
                 {ingredients.join(", ")}.
                 {ingredients.length === 1 && (
                   <span className="block text-b-red-dark/60">
-                    <HandUnderline className="text-white">Nada más.</HandUnderline>
+                    <HandUnderline className="text-white">100% naturales.</HandUnderline>
                   </span>
                 )}
               </p>
-              <p className="mt-8 max-w-xl text-lg">{data.tags.join(", ")}.</p>
+              <p className="mt-14 max-w-2xl text-xl md:mt-20 md:text-2xl">{data.tags.join(", ")}.</p>
             </div>
           </div>
           <Wave flip />
@@ -203,7 +206,7 @@ export default function ProductPageTemplate({ data, jsonLd }: ProductPageTemplat
 
         <TestimonialsSection testimonials={data.testimonials} />
 
-        <ProductStoresSection productName={data.name} />
+        <ProductStoresSection productName={data.fullName} />
 
         <ProductFAQSection faqs={data.faqs} />
 
@@ -258,26 +261,20 @@ function FlavorSwitcher({ currentSlug }: { currentSlug: string }) {
       <p className="mb-3 font-semibold">
         Sabor: <span className="font-normal">{current?.name}</span>
       </p>
-      <ul className="grid grid-cols-5 gap-2">
-        {productCatalog.map((p) => {
-          const isCurrent = p.slug === currentSlug;
-          return (
-            <li key={p.slug} style={themeStyle(p.accent, p.tint)}>
-              <Link
-                href={`/productos/${p.slug}`}
-                aria-current={isCurrent ? "page" : undefined}
-                title={p.name}
-                className={cn(
-                  "relative block aspect-square overflow-hidden rounded-2xl bg-linear-to-t from-(--accent) to-(--tint) transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-b-red-dark",
-                  isCurrent ? "ring-2 ring-b-red-dark ring-offset-2 ring-offset-b-back" : "hover:ring-2 hover:ring-b-red-dark/30"
-                )}
-              >
-                <Botanical seed={p.slug} />
-                <Image src={p.image} alt={p.name} fill sizes="80px" className="object-contain p-1 drop-shadow-md" />
-              </Link>
-            </li>
-          );
-        })}
+      <ul className="grid grid-cols-5 gap-x-2 gap-y-4">
+        {productCatalog.map((p) => (
+          <li key={p.slug}>
+            <FlavorTile
+              product={p}
+              seed={p.slug}
+              sizes="96px"
+              current={p.slug === currentSlug}
+              preferSachet
+              muted
+              compact
+            />
+          </li>
+        ))}
       </ul>
     </nav>
   );

@@ -53,7 +53,6 @@ export type ProductPageData = {
   secondaryImageAlt?: string;
   aboutTitle: string;
   aboutParagraphs: string[];
-  ingredients: string;
   benefits: ProductBenefit[];
   nutritionRows: NutritionRow[];
   servingSize: string;

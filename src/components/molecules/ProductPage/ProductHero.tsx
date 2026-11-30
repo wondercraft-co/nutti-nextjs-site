@@ -7,7 +7,7 @@ import Botanical from "./Botanical";
 import type { ProductPresentation } from "./types";
 
 type GalleryItem =
-  | { kind: "image"; src: string; alt: string; fit: "contain" | "cover" }
+  | { kind: "image"; src: string; alt: string; fit: "contain" | "cover"; sachet?: boolean }
   | { kind: "ingredients"; ingredients: string[]; claims: string[] }
   | { kind: "stat"; value: string; label: string };
 
@@ -25,7 +25,7 @@ interface ProductHeroProps {
 
 export default function ProductHero({
   seed,
-  presentations,
+  presentations: unorderedPresentations,
   ingredients,
   claims,
   stats,
@@ -34,11 +34,15 @@ export default function ProductHero({
   intro,
   children,
 }: ProductHeroProps) {
+  // Gallery and "Presentaciones" share an index; sachet leads both
+  const presentations = [...unorderedPresentations].sort(
+    (x, y) => Number(y.type === "sachet") - Number(x.type === "sachet")
+  );
   const items: GalleryItem[] = [
-    ...presentations.map((p): GalleryItem => ({ kind: "image", src: p.image, alt: p.alt, fit: "contain" })),
+    ...presentations.map((p): GalleryItem => ({ kind: "image", src: p.image, alt: p.alt, fit: "contain", sachet: p.type === "sachet" })),
     { kind: "ingredients", ingredients, claims },
     ...stats.map((s): GalleryItem => ({ kind: "stat", ...s })),
-    { kind: "image", src: labelImage, alt: labelAlt, fit: "cover" },
+    { kind: "image", src: labelImage, alt: labelAlt, fit: "contain" },
   ];
   const [active, setActive] = useState(0);
   const current = items[active];
@@ -47,7 +51,8 @@ export default function ProductHero({
     <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-14 lg:gap-20">
       {/* Gallery */}
       <div className="md:sticky md:top-28 md:self-start">
-        <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-linear-to-t from-(--accent) to-(--tint)">
+        <div className="relative aspect-square overflow-hidden rounded-[2rem]">
+          <span aria-hidden className="absolute inset-0 bg-linear-to-t from-(--accent) to-(--tint) opacity-60" />
           <Botanical seed={seed} />
           <GallerySlide item={current} priority={active === 0} />
         </div>
@@ -65,7 +70,7 @@ export default function ProductHero({
               aria-label={thumbLabel(item)}
               onClick={() => setActive(i)}
               className={cn(
-                "relative size-18 shrink-0 overflow-hidden rounded-2xl bg-linear-to-t from-(--accent) to-(--tint) outline-offset-2 transition-shadow focus-visible:outline-2 focus-visible:outline-b-red-dark",
+                "relative size-18 shrink-0 overflow-hidden rounded-2xl bg-linear-to-t from-(--accent)/60 to-(--tint)/60 outline-offset-2 transition-shadow focus-visible:outline-2 focus-visible:outline-b-red-dark",
                 active === i ? "ring-2 ring-b-red-dark" : "opacity-70 hover:opacity-100"
               )}
             >
@@ -134,14 +139,16 @@ function GallerySlide({ item, priority }: { item: GalleryItem; priority: boolean
         sizes="(min-width: 768px) 55vw, 100vw"
         className={cn(
           "animate-[fade_300ms_ease-out] motion-reduce:animate-none",
-          item.fit === "contain" ? "object-contain p-6 drop-shadow-2xl" : "object-cover"
+          item.fit === "contain" ? "object-contain p-6 drop-shadow-2xl" : "object-cover",
+          // sachet PNGs carry more transparent padding than jars
+          item.sachet && "scale-130"
         )}
       />
     );
   }
   if (item.kind === "ingredients") {
     return (
-      <div className="relative flex h-full flex-col justify-center bg-(--accent) p-8 text-b-red-dark md:p-12">
+      <div className="relative flex h-full flex-col justify-center bg-[color-mix(in_oklab,var(--accent)_60%,var(--color-b-back))] p-8 text-b-red-dark md:p-12">
         <p className="text-lg font-semibold">
           {item.ingredients.length === 1 ? "Un solo ingrediente" : `${item.ingredients.length} ingredientes`}
         </p>
@@ -153,7 +160,7 @@ function GallerySlide({ item, priority }: { item: GalleryItem; priority: boolean
     );
   }
   return (
-    <div className="relative flex h-full flex-col items-center justify-center bg-(--accent) p-8 text-center text-b-red-dark">
+    <div className="relative flex h-full flex-col items-center justify-center bg-[color-mix(in_oklab,var(--accent)_60%,var(--color-b-back))] p-8 text-center text-b-red-dark">
       <p className="font-display text-8xl md:text-9xl">{item.value}</p>
       <p className="mt-2 max-w-60 text-xl">{item.label}</p>
     </div>
@@ -168,12 +175,12 @@ function GalleryThumb({ item }: { item: GalleryItem }) {
         alt=""
         fill
         sizes="72px"
-        className={item.fit === "contain" ? "object-contain p-1" : "object-cover"}
+        className={cn(item.fit === "contain" ? "object-contain p-1" : "object-cover", item.sachet && "scale-130")}
       />
     );
   }
   return (
-    <span className="flex h-full items-center justify-center bg-(--accent) p-1 text-center font-display text-sm leading-none text-b-red-dark">
+    <span className="flex h-full items-center justify-center bg-[color-mix(in_oklab,var(--accent)_60%,var(--color-b-back))] p-1 text-center font-display text-sm leading-none text-b-red-dark">
       {item.kind === "stat" ? item.value : "Ingre­dientes"}
     </span>
   );

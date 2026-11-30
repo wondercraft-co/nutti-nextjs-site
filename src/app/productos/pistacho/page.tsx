@@ -32,10 +32,9 @@ const data: ProductPageData = {
   aboutTitle: "El lujo verde",
   aboutParagraphs: [
     "El pistacho es una de las nueces más exclusivas y apreciadas en la gastronomía mundial. Su color verde vibrante, su sabor único y su perfil nutricional excepcional lo convierten en un ingrediente de lujo.",
-    "Nuestra crema de pistacho está hecha únicamente con pistachos de primera calidad, molidos lentamente para preservar su color, sabor y nutrientes. Sin agregar absolutamente nada más.",
+    "Nuestra crema de pistacho está hecha únicamente con pistachos de primera calidad, con todo su color, sabor y nutrientes. Sin agregar absolutamente nada más.",
     "El resultado es una crema con un sabor sofisticado, ligeramente dulce y con ese toque distintivo que solo el pistacho puede ofrecer. Una experiencia gourmet en cada cucharada.",
   ],
-  ingredients: "Pistacho",
   benefits: [
     { title: "Antioxidantes únicos", description: "El pistacho es rico en luteína y zeaxantina, antioxidantes que protegen la visión y la salud ocular, además de vitamina E y polifenoles.", color: "from-b-purple to-b-yellow-light", emoji: "👁️" },
     { title: "Alta en proteína", description: "Con un alto contenido proteico, el pistacho aporta aminoácidos esenciales que contribuyen al mantenimiento de la masa muscular.", color: "from-b-teal to-b-green-light", emoji: "💪" },

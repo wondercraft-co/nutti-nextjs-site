@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default async function Stockists() {
   const stores = await sanityClient.fetch<Store[]>(
-    `*[_type == "store"] | order(city asc) [0...500]`,
+    `*[_type == "store" && defined(city)] | order(city asc) [0...500]`,
     {},
     {
       next: { revalidate: 3600 },

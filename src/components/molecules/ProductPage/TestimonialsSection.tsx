@@ -32,7 +32,7 @@ export default function TestimonialsSection({
       <div className="bg-(--tint) py-16 text-b-red-dark md:py-24">
         <div className="container max-w-6xl px-5">
           <h2 id="testimonios" className="font-display text-4xl md:text-5xl">
-            Lo que dicen en Instagram
+            Lo que dicen nuestros clientes
           </h2>
         </div>
         <ul className="mx-auto mt-12 flex max-w-6xl snap-x gap-6 overflow-x-auto px-5 pb-6 pt-2 [scrollbar-width:none] md:flex-wrap md:justify-center md:overflow-visible">

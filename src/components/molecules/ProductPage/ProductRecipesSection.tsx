@@ -12,7 +12,7 @@ export default async function ProductRecipesSection({
   productName,
 }: ProductRecipesSectionProps) {
   const recipes = await sanityClient.fetch<Recipe[]>(
-    `*[_type == "recipe" && $keyword in ingredients[].ingredient->slug.current][0...6] {
+    `*[_type == "recipe" && $keyword in ingredients[].ingredient->slug.current][0...8] {
       ...,
       ingredients[]{
         ingredient->{_id, name, slug},
@@ -41,7 +41,7 @@ export default async function ProductRecipesSection({
         <p className="text-center text-lg text-b-red-dark/60 max-w-2xl mx-auto mb-12">
           Inspírate con estas recetas hechas con nuestra crema de {productName.toLowerCase()}.
         </p>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
           {recipes.map((recipe, index) => (
             <RecipeCard key={recipe._id} recipe={recipe} index={index} />
           ))}

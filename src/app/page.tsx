@@ -11,6 +11,7 @@ import {
   ProductStoresSection,
   TestimonialsSection,
   Wave,
+  ingredientSummary,
   productCatalog,
   themeStyle,
   type ProductTestimonial,
@@ -64,7 +65,7 @@ const jsonLd = {
 
 async function getLatestRecipes() {
   return sanityClient.fetch<Recipe[]>(
-    `*[_type == "recipe"] | order(_createdAt desc) [0...3] {
+    `*[_type == "recipe"] | order(_createdAt desc) [0...4] {
       ...,
       ingredients[]{ ingredient->{_id, name, slug}, "name": ingredient->name, number, unit },
       image { asset->{ ..., metadata } }
@@ -86,13 +87,13 @@ export default async function Home() {
         <section className="bg-linear-to-b from-b-orange/60 to-b-back pb-16 pt-28 md:pb-24 md:pt-36">
           <div className="container grid max-w-6xl grid-cols-1 items-center gap-12 px-5 md:grid-cols-[1.1fr_1fr] md:gap-16">
             <div>
-              <h1 className="font-display text-6xl leading-[0.95] text-balance sm:text-7xl lg:text-8xl">
+              <h1 className="font-display text-4xl leading-[0.95] sm:text-6xl md:text-4xl lg:text-6xl xl:text-7xl">
                 <span className="block animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:0ms] motion-reduce:animate-none">Cremas de nueces.</span>
-                <span className="block animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:150ms] motion-reduce:animate-none">Nada más.</span>
+                <span className="block animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:150ms] motion-reduce:animate-none">100% naturales.</span>
               </h1>
               <p className="mt-6 max-w-lg text-xl leading-relaxed animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:350ms] motion-reduce:animate-none">
-                Nuestras cremas clásicas llevan un solo ingrediente: la nuez, molida lentamente. Sin sal,
-                sin azúcar, sin conservantes.
+                Libres de sal, azúcar, endulzantes artificiales, conservantes, aceites añadidos y
+                aditivos.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 animate-[rise_600ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:450ms] motion-reduce:animate-none">
                 <a
@@ -140,7 +141,7 @@ export default async function Home() {
             <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
               {classics.map((p) => (
                 <li key={p.slug}>
-                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={p.description} />
+                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={ingredientSummary(p)} preferSachet muted />
                 </li>
               ))}
             </ul>
@@ -150,7 +151,7 @@ export default async function Home() {
             <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
               {blends.map((p) => (
                 <li key={p.slug}>
-                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={p.description} />
+                  <FlavorTile product={p} seed={`home-${p.slug}`} sizes="(min-width: 1024px) 220px, 45vw" description={ingredientSummary(p)} preferSachet muted />
                 </li>
               ))}
             </ul>
@@ -166,7 +167,7 @@ export default async function Home() {
               <p className="mt-4 font-display text-6xl leading-[0.95] text-balance md:text-8xl">
                 {classics.map((p) => p.name).join(". ")}.
                 <span className="block text-white">
-                  <HandUnderline className="text-b-yellow-light">Nada más.</HandUnderline>
+                  <HandUnderline className="text-b-yellow-light">100% naturales.</HandUnderline>
                 </span>
               </p>
             </div>
@@ -188,7 +189,7 @@ export default async function Home() {
                   Ver todas las recetas
                 </Link>
               </div>
-              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
                 {recipes.map((recipe, index) => (
                   <RecipeCard key={recipe._id} recipe={recipe} index={index} />
                 ))}
@@ -197,7 +198,7 @@ export default async function Home() {
           </section>
         )}
 
-        <ProductStoresSection title="Dónde encontrarlas" />
+        <ProductStoresSection />
 
         <InstagramFeed />
         <div className="h-20" />

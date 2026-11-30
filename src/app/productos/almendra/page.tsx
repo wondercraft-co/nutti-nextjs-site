@@ -32,10 +32,9 @@ const data: ProductPageData = {
   aboutTitle: "La nuez más versátil",
   aboutParagraphs: [
     "La almendra es una de las nueces más populares y nutritivas del mundo. Apreciada desde la antigüedad por su sabor delicado y sus propiedades, es un pilar de la alimentación saludable.",
-    "Nuestra crema de almendra se elabora seleccionando las mejores almendras y moliéndolas lentamente hasta obtener una textura suave y cremosa. Sin agregar absolutamente nada más: ni sal, ni azúcar, ni aceites, ni conservantes.",
+    "Nuestra crema de almendra se elabora con las mejores almendras. Textura suave y cremosa. Sin agregar absolutamente nada más: ni sal, ni azúcar, ni aceites, ni conservantes.",
     "El resultado es una crema versátil con un sabor suave y ligeramente dulce que se adapta perfectamente a cualquier preparación, desde el desayuno hasta postres gourmet.",
   ],
-  ingredients: "Almendra",
   benefits: [
     { title: "Rica en vitamina E", description: "La almendra es una de las fuentes naturales más ricas en vitamina E, un potente antioxidante que protege las células y contribuye a la salud de la piel.", color: "from-b-pink to-b-green-light", emoji: "☀️" },
     { title: "Proteína vegetal de calidad", description: "Con 21g de proteína por cada 100g, la almendra es una de las nueces con mayor aporte proteico, contribuyendo al mantenimiento de la masa muscular.", color: "from-b-purple to-b-blue-light", emoji: "💪" },

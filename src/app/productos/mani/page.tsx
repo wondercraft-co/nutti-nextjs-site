@@ -5,7 +5,7 @@ import type { ProductPageData } from "@/components/molecules/ProductPage";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nutti.co"),
   title: "Crema de Maní 100% Natural | Sin Azúcar ni Aditivos | Nutti",
-  description: "Crema de maní Nutti, hecha con maní 100% natural. Sin sal, sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína, fibra y grasas saludables. Disponible en vidrio de 230g y sachet de 100g.",
+  description: "Crema de maní Nutti, hecha con maní 100% natural. Sin sal, sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína, fibra y grasas saludables. Disponible en vidrio de 240g y sachet de 100g.",
   keywords: ["crema de mani", "crema de maní", "mantequilla de mani", "mani natural", "crema de mani sin azucar", "nutti mani", "mani 100 natural", "crema de mani colombia", "mani proteina"],
   openGraph: {
     title: "Crema de Maní 100% Natural | Nutti",
@@ -26,16 +26,15 @@ const data: ProductPageData = {
   gradientTo: "b-yellow-light",
   tags: ["Sin azúcar", "Sin sal", "Sin conservantes", "Sin aceites añadidos", "Vegana", "Sin gluten"],
   heroImage: "/products/vidrio-mani.png",
-  heroImageAlt: "Crema de Maní Nutti - Vidrio 230g",
+  heroImageAlt: "Crema de Maní Nutti - Vidrio 240g",
   secondaryImage: "/products/sachet-mani.png",
   secondaryImageAlt: "Crema de Maní Nutti - Sachet flexible 100g",
   aboutTitle: "El clásico reinventado",
   aboutParagraphs: [
     "La crema de maní es uno de los alimentos más queridos del mundo, pero la mayoría de las versiones comerciales están llenas de azúcar, sal y aceites añadidos. En Nutti hacemos las cosas diferente.",
-    "Nuestra crema de maní está hecha únicamente con maní de la mejor calidad, tostado y molido lentamente hasta obtener una textura cremosa y un sabor intenso. Sin agregar absolutamente nada más.",
+    "Nuestra crema de maní está hecha únicamente con maní de la mejor calidad. Textura cremosa y sabor intenso. Sin agregar absolutamente nada más.",
     "El resultado es una crema con el verdadero sabor del maní: rico, intenso y satisfactorio. Perfecta para quienes buscan una opción natural sin sacrificar el sabor que tanto aman.",
   ],
-  ingredients: "Maní",
   benefits: [
     { title: "Alta en proteína", description: "Con 11g de proteína por cada 100g, la crema de maní es una excelente fuente de proteína vegetal para deportistas y personas activas.", color: "from-b-yellow to-b-teal-light", emoji: "💪" },
     { title: "Rica en grasas saludables", description: "Contiene grasas monoinsaturadas y poliinsaturadas que contribuyen a la salud cardiovascular y ayudan a mantener niveles saludables de colesterol.", color: "from-b-pink to-b-purple-light", emoji: "❤️" },
@@ -58,7 +57,7 @@ const data: ProductPageData = {
   servingSize: "2 cucharadas (20g)",
   servingsPerContainer: "12",
   labelImage: "/labels/Etiquetas-para-web-6.jpg",
-  labelWeight: "230g",
+  labelWeight: "240g",
   uses: [
     { title: "Untada en pan o tostadas", description: "El clásico desayuno con crema de maní: nutritivo, delicioso y lleno de energía para empezar el día.", emoji: "\uD83C\uDF5E" },
     { title: "Batidos proteicos", description: "Añade una cucharada a tu batido post-entrenamiento para un boost de proteína vegetal y sabor increíble.", emoji: "\uD83E\uDD64" },
@@ -67,7 +66,7 @@ const data: ProductPageData = {
   ],
   recipeSlug: "crema-mani",
   presentations: [
-    { type: "vidrio", image: "/products/vidrio-mani.png", alt: "Crema de Maní Nutti en vidrio 230g", weight: "230g", servings: "12", description: "Presentación clásica en frasco de vidrio. Ideal para tener en casa. Aproximadamente 12 porciones." },
+    { type: "vidrio", image: "/products/vidrio-mani.png", alt: "Crema de Maní Nutti en vidrio 240g", weight: "240g", servings: "12", description: "Presentación clásica en frasco de vidrio. Ideal para tener en casa. Aproximadamente 12 porciones." },
     { type: "sachet", image: "/products/sachet-mani.png", alt: "Crema de Maní Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentación flexible y portátil. Perfecta para llevar al gimnasio o la oficina." },
   ],
   testimonials: [
@@ -85,7 +84,7 @@ const data: ProductPageData = {
     { question: "¿Cómo debo conservar la crema?", answer: "Conserva tu crema en un lugar fresco y seco. Es normal que se separe el aceite natural; simplemente mezcla bien antes de usar." },
     { question: "¿Cuántas calorías tiene una porción?", answer: "Una porción de 20g (2 cucharadas) contiene 143 calorías, 14g de grasa total, 2.2g de proteína y 1.2g de fibra." },
     { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita nuestra sección de distribuidores o escríbenos por WhatsApp." },
-    { question: "¿En qué presentaciones viene?", answer: "La crema de maní está disponible en vidrio de 230g (aprox. 12 porciones) y sachet flexible de 100g (aprox. 5 porciones)." },
+    { question: "¿En qué presentaciones viene?", answer: "La crema de maní está disponible en vidrio de 240g (aprox. 12 porciones) y sachet flexible de 100g (aprox. 5 porciones)." },
   ],
   whatsappProduct: "Crema%20de%20Man%C3%AD",
 };

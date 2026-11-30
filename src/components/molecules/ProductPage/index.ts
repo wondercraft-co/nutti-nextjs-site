@@ -6,5 +6,5 @@ export { default as FlavorTile } from "./FlavorTile";
 export { default as Botanical } from "./Botanical";
 export { default as Wave } from "./Wave";
 export { default as HandUnderline } from "./HandUnderline";
-export { productCatalog, themeStyle } from "./catalog";
+export { productCatalog, themeStyle, ingredientSummary } from "./catalog";
 export type * from "./types";

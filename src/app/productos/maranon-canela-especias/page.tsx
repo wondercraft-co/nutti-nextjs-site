@@ -4,11 +4,11 @@ import type { ProductPageData } from "@/components/molecules/ProductPage";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nutti.co"),
-  title: "Crema de Marañón Canela y Especias | Sin Azúcar | Nutti",
+  title: "Crema de Marañón Canela & Especias | Sin Azúcar | Nutti",
   description: "Crema de marañón con canela y especias Nutti. La combinación de marañón con canela y especias naturales. Sin azúcar, sin conservantes ni aceites añadidos. Rica en proteína y propiedades antiinflamatorias.",
   keywords: ["crema de maranon canela", "maranon canela especias", "nutti canela", "crema de maranon con canela", "maranon especias", "crema saludable canela", "crema de maranon colombia"],
   openGraph: {
-    title: "Crema de Marañón Canela y Especias | Nutti",
+    title: "Crema de Marañón Canela & Especias | Nutti",
     description: "Marañón con canela y especias. El sabor cálido de la canela con la cremosidad del marañón, sin azúcar.",
     images: ["/products/vidrio-canela.png"],
     type: "website", locale: "es_CO", siteName: "Nutti",
@@ -18,24 +18,23 @@ export const metadata: Metadata = {
 
 const data: ProductPageData = {
   slug: "maranon-canela-especias",
-  name: "Canela y Especias",
-  fullName: "Crema de Marañón Canela y Especias",
+  name: "Canela & Especias",
+  fullName: "Crema de Marañón Canela & Especias",
   tagline: "Calor en cada cucharada",
   heroDescription: "La cremosidad del marañón aromatizada con canela y especias naturales. Un sabor cálido y reconfortante, sin azúcar ni aditivos.",
   gradientFrom: "b-yellow",
   gradientTo: "b-teal-light",
   tags: ["Sin azúcar", "Sin conservantes", "Con canela", "Con especias", "Vegana", "Sin gluten"],
   heroImage: "/products/vidrio-canela.png",
-  heroImageAlt: "Crema de Marañón Canela y Especias Nutti - Vidrio 230g",
+  heroImageAlt: "Crema de Marañón Canela & Especias Nutti - Vidrio 240g",
   secondaryImage: "/products/sachet-canela.png",
-  secondaryImageAlt: "Crema de Marañón Canela y Especias Nutti - Sachet 100g",
+  secondaryImageAlt: "Crema de Marañón Canela & Especias Nutti - Sachet 100g",
   aboutTitle: "Calor en cada cucharada",
   aboutParagraphs: [
     "La canela es una especia milenaria valorada tanto por su sabor como por sus propiedades medicinales. Al combinarla con la cremosidad del marañón y otras especias seleccionadas, creamos una crema cálida y reconfortante.",
     "El marañón aporta su textura suave y mantecosa, la canela da ese sabor cálido y aromático que nos transporta a momentos de comfort, y las especias complementan el perfil de sabor con notas sutiles y complejas.",
     "El resultado es nuestra crema más aromática y acogedora. Perfecta para los días fríos, para el desayuno o para cualquier momento en que necesites un abrazo en forma de crema.",
   ],
-  ingredients: "Marañón, Canela Ceylán, Vainilla y Nuez Moscada",
   benefits: [
     { title: "Canela antiinflamatoria", description: "La canela contiene cinamaldehído, un compuesto con potentes propiedades antiinflamatorias y antimicrobianas que contribuyen al bienestar general.", color: "from-b-yellow to-b-teal-light", emoji: "🔥" },
     { title: "Control de glucosa", description: "La canela ha sido estudiada por su capacidad de ayudar a mejorar la sensibilidad a la insulina y regular los niveles de azúcar en sangre.", color: "from-b-teal to-b-green-light", emoji: "⚖️" },
@@ -67,8 +66,8 @@ const data: ProductPageData = {
   ],
   recipeSlug: "crema-de-maranon-canela-and-especias-nutti",
   presentations: [
-    { type: "vidrio", image: "/products/vidrio-canela.png", alt: "Crema de Marañón Canela y Especias Nutti vidrio 240g", weight: "240g", servings: "12", description: "Presentación en frasco de vidrio. Ideal para disfrutar su aroma y sabor cálido a diario. Aproximadamente 12 porciones." },
-    { type: "sachet", image: "/products/sachet-canela.png", alt: "Crema de Marañón Canela y Especias Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentación flexible y portátil. Lleva el calor de la canela a cualquier lugar." },
+    { type: "vidrio", image: "/products/vidrio-canela.png", alt: "Crema de Marañón Canela & Especias Nutti vidrio 240g", weight: "240g", servings: "12", description: "Presentación en frasco de vidrio. Ideal para disfrutar su aroma y sabor cálido a diario. Aproximadamente 12 porciones." },
+    { type: "sachet", image: "/products/sachet-canela.png", alt: "Crema de Marañón Canela & Especias Nutti sachet 100g", weight: "100g", servings: "5", description: "Presentación flexible y portátil. Lleva el calor de la canela a cualquier lugar." },
   ],
   testimonials: [
     { name: "cristi.titi2312", text: "Destaparla y sentir esa aroma a canela y luego sentir su suave textura al probarla, es lo máximo. Súper recomendada." },
@@ -78,7 +77,7 @@ const data: ProductPageData = {
     { name: "javierprieto.t", text: "Cuando me preguntan por buenas cremas de nueces siempre los recomiendo!" },
   ],
   faqs: [
-    { question: "¿Qué es la crema de marañón canela y especias?", answer: "Es una crema a base de marañón (anacardo) aromatizada con canela Ceylán, vainilla y nuez moscada. Un sabor cálido y reconfortante sin azúcar, sin conservantes ni aceites añadidos." },
+    { question: "¿Qué es la crema de marañón Canela & Especias?", answer: "Es una crema a base de marañón (anacardo) aromatizada con canela Ceylán, vainilla y nuez moscada. Un sabor cálido y reconfortante sin azúcar, sin conservantes ni aceites añadidos." },
     { question: "¿Tiene azúcar añadida?", answer: "No. Los únicos azúcares presentes son los naturales del marañón. No añadimos azúcar, endulzantes ni ningún otro aditivo." },
     { question: "¿La canela ayuda a regular el azúcar en sangre?", answer: "Estudios sugieren que la canela puede ayudar a mejorar la sensibilidad a la insulina. Sin embargo, nuestra crema es un alimento, no un suplemento medicinal." },
     { question: "¿Es apta para veganos y celíacos?", answer: "Sí. Es 100% vegetal y no contiene gluten. Se procesa en instalaciones que también manejan otros frutos secos." },
@@ -87,13 +86,13 @@ const data: ProductPageData = {
     { question: "¿Dónde puedo comprarla?", answer: "Puedes encontrar nuestras cremas en mercados saludables del país. Visita distribuidores o escríbenos por WhatsApp." },
     { question: "¿En qué presentaciones viene?", answer: "Disponible en vidrio de 240g (aprox. 12 porciones) y sachet flexible de 100g (aprox. 5 porciones)." },
   ],
-  whatsappProduct: "Crema%20de%20Mara%C3%B1%C3%B3n%20Canela%20y%20Especias",
+  whatsappProduct: "Crema%20de%20Mara%C3%B1%C3%B3n%20Canela%20%26%20Especias",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Crema de Marañón Canela y Especias Nutti",
+  name: "Crema de Marañón Canela & Especias Nutti",
   image: ["https://www.nutti.co/products/vidrio-canela.png", "https://www.nutti.co/products/sachet-canela.png"],
   description: "Crema de marañón con canela y especias. Sin azúcar, sin conservantes ni aceites añadidos.",
   brand: { "@type": "Brand", name: "Nutti" },
