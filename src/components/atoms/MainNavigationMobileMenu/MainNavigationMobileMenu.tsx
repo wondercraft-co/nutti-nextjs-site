@@ -24,8 +24,8 @@ const MainNavigationMobileMenu = () => {
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-b-red-dark/30 backdrop-blur-sm md:hidden" />
-        <Dialog.Content className="fixed inset-x-3 top-3 z-50 rounded-[2rem] bg-b-back p-6 text-b-red-dark shadow-2xl focus:outline-none md:hidden">
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-b-red-dark/30 backdrop-blur-sm motion-safe:data-[state=open]:animate-overlayShow motion-safe:data-[state=closed]:animate-overlayHide md:hidden" />
+        <Dialog.Content className="fixed inset-x-3 top-3 z-50 origin-top rounded-[2rem] bg-b-back p-6 text-b-red-dark shadow-2xl focus:outline-none motion-safe:data-[state=open]:animate-menuIn motion-safe:data-[state=closed]:animate-menuOut md:hidden">
           <div className="flex items-center justify-between">
             <Dialog.Title className="text-sm font-semibold text-b-red-dark/60">Menú</Dialog.Title>
             <Dialog.Close

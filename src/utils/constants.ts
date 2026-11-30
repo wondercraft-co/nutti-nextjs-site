@@ -9,11 +9,6 @@ export const contactItem = {
   href: "https://api.whatsapp.com/send?phone=573158006083&text=",
 };
 
-export const navigationItems = [
-  ...primaryNavItems.map((item) => ({ ...item, target: "" })),
-  { ...contactItem, target: "_blank" },
-];
-
 export function isNavItemActive(href: string, pathname: string): boolean {
   if (href === "/#sabores") return pathname.startsWith("/productos");
   return pathname === href || pathname.startsWith(`${href}/`);
