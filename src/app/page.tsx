@@ -121,7 +121,7 @@ export default async function Home() {
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -bottom-5 -left-5 hidden size-28 animate-[pop_500ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:700ms] motion-reduce:animate-none md:block">
+              <div className="absolute -bottom-5 -right-5 hidden size-28 animate-[pop_500ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:700ms] motion-reduce:animate-none md:block">
                 <GoldBadge className="size-full rounded-2xl bg-linear-to-t from-b-yellow to-b-yellow-light shadow-xl">
                   <Botanical seed="home-hero" />
                   <p className="relative flex size-28 flex-col items-center justify-center text-center font-display text-5xl leading-none">
