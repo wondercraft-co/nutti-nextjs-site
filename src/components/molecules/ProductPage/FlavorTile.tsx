@@ -1,8 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
+import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/utils";
 import Botanical from "./Botanical";
-import { productImage, themeStyle, type CatalogEntry } from "./catalog";
+import { productHref, productImage, themeStyle, type CatalogEntry } from "./catalog";
 
 interface FlavorTileProps {
   product: CatalogEntry;
@@ -25,11 +26,12 @@ export default function FlavorTile({
   current = false,
   compact = false,
 }: FlavorTileProps) {
+  const locale = useLocale();
   const hasFlex = product.sachetImage !== undefined;
   const radius = compact ? "rounded-2xl" : "rounded-3xl";
   return (
     <Link
-      href={`/productos/${product.slug}`}
+      href={productHref(product, locale)}
       aria-current={current ? "page" : undefined}
       style={themeStyle(product.accent, product.tint)}
       className={cn(

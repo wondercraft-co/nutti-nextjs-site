@@ -12,6 +12,12 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      type: 'string',
+      name: 'nameEn',
+      title: 'Name (English)',
+      description: 'Shown on the English site. Falls back to the Spanish name when empty.',
+    }),
+    defineField({
       //slug
       type: 'slug',
       name: 'slug',

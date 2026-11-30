@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Play } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 interface LiteYouTubeProps {
@@ -12,6 +13,7 @@ interface LiteYouTubeProps {
 
 // Shows the poster until clicked, so YouTube's scripts only load for people who press play
 export default function LiteYouTube({ id, title, poster }: LiteYouTubeProps) {
+  const t = useTranslations("Video");
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -36,7 +38,7 @@ export default function LiteYouTube({ id, title, poster }: LiteYouTubeProps) {
               <Play aria-hidden className="ml-1 size-8 fill-current" />
             </span>
           </span>
-          <span className="sr-only">Ver el video de {title}</span>
+          <span className="sr-only">{t("play", { title })}</span>
         </button>
       )}
     </div>

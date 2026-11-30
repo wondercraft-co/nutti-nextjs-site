@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/utils";
 
@@ -11,6 +12,7 @@ interface CarouselProps {
 }
 
 export default function Carousel({ title, titleId, children }: CarouselProps) {
+  const t = useTranslations("Carousel");
   const track = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -48,10 +50,10 @@ export default function Carousel({ title, titleId, children }: CarouselProps) {
           {title}
         </h2>
         <div className="flex gap-2">
-          <button type="button" className={button} onClick={() => scroll(-1)} disabled={edges.start} aria-label="Anterior">
+          <button type="button" className={button} onClick={() => scroll(-1)} disabled={edges.start} aria-label={t("previous")}>
             <ChevronLeft aria-hidden className="size-5" />
           </button>
-          <button type="button" className={button} onClick={() => scroll(1)} disabled={edges.end} aria-label="Siguiente">
+          <button type="button" className={button} onClick={() => scroll(1)} disabled={edges.end} aria-label={t("next")}>
             <ChevronRight aria-hidden className="size-5" />
           </button>
         </div>

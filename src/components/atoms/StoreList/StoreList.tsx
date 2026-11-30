@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, ExternalLink, MapPin, Navigation, Phone, Search, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { groupByCity } from "@/utils/cities";
 import type { Store } from "@/sanity/types";
@@ -17,6 +18,7 @@ const mapsUrl = (store: Store) =>
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${store.title ?? ""} ${store.address ?? ""} ${store.city ?? ""}`)}`;
 
 const StoreList = ({ stores }: IStoreListProps) => {
+  const t = useTranslations("StoreList");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<Set<string>>(new Set());
 
@@ -60,20 +62,20 @@ const StoreList = ({ stores }: IStoreListProps) => {
   return (
     <div>
       <label className="relative block">
-        <span className="sr-only">Busca tu ciudad o tienda</span>
+        <span className="sr-only">{t("search")}</span>
         <Search aria-hidden className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-b-red-dark/60" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Busca tu ciudad o tienda"
+          placeholder={t("search")}
           className="w-full rounded-full border-2 border-b-red-dark/15 bg-white py-4 pl-14 pr-14 text-lg text-b-red-dark placeholder:text-b-red-dark/50 focus:border-b-red-dark focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
-            aria-label="Borrar búsqueda"
+            aria-label={t("clear")}
             className="absolute right-4 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-b-red-dark hover:bg-b-red-dark/10 focus-visible:outline-2 focus-visible:outline-b-red-dark"
           >
             <X aria-hidden className="size-5" />
@@ -83,9 +85,9 @@ const StoreList = ({ stores }: IStoreListProps) => {
       <p className="mt-4 text-sm text-b-red-dark/70" aria-live="polite">
         {q
           ? storeCount
-            ? `${storeCount} ${storeCount === 1 ? "tienda" : "tiendas"} en ${visible.length} ${visible.length === 1 ? "ciudad" : "ciudades"}`
-            : "No encontramos tiendas con esa búsqueda. Prueba con el nombre de tu ciudad."
-          : `${cities.length} ciudades, ordenadas alfabéticamente`}
+            ? t("results", { stores: storeCount, cities: visible.length })
+            : t("noResults")
+          : t("allCities", { count: cities.length })}
       </p>
 
       <div className="mt-6 divide-y divide-b-red-dark/15 border-y border-b-red-dark/15">
@@ -103,7 +105,7 @@ const StoreList = ({ stores }: IStoreListProps) => {
               <h2 className="font-display text-xl md:text-2xl">
                 {name}
                 <span className="ml-3 align-middle font-sans text-base font-semibold text-b-red-dark/60">
-                  {items.length} {items.length === 1 ? "tienda" : "tiendas"}
+                  {t("storeCount", { count: items.length })}
                 </span>
               </h2>
               <ChevronDown aria-hidden className="size-6 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
@@ -127,12 +129,12 @@ const StoreList = ({ stores }: IStoreListProps) => {
                   <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-4 text-sm font-semibold">
                     <a href={mapsUrl(store)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 underline underline-offset-4">
                       <Navigation aria-hidden className="size-4" />
-                      Cómo llegar
+                      {t("directions")}
                     </a>
                     {store.url && (
                       <a href={store.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 underline underline-offset-4">
                         <ExternalLink aria-hidden className="size-4" />
-                        {store.url.includes("instagram") ? "Instagram" : "Sitio web"}
+                        {store.url.includes("instagram") ? "Instagram" : t("website")}
                       </a>
                     )}
                   </div>

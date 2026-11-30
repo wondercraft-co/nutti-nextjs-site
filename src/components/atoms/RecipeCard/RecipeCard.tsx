@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { Play } from "lucide-react";
-import { productCatalog, themeStyle } from "@/components/molecules/ProductPage/catalog";
+import { useLocale, useTranslations } from "next-intl";
+import { catalogFor, themeStyle } from "@/components/molecules/ProductPage/catalog";
+import { Link } from "@/i18n/navigation";
 import SanityImage from "@/components/atoms/SanityImage";
 import type { RecipeCard as RecipeCardData } from "@/sanity/types";
 import { nuttiProducts } from "@/utils/recipes";
@@ -15,9 +16,12 @@ const MAX_CHIPS = 2;
 const ANY_CREAM_SLUG = "crema-nutti-tu-favorita";
 
 const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
+  const t = useTranslations("RecipeCard");
+  const locale = useLocale();
+  const catalog = catalogFor(locale);
   const image = recipe.image?.asset.url;
   const lqip = recipe.image?.asset.metadata?.lqip;
-  const products = nuttiProducts(recipe);
+  const products = nuttiProducts(recipe, locale);
   const anyCream = recipe.ingredients?.some((i) => i.ingredient?.slug?.current === ANY_CREAM_SLUG);
   const chips = products.slice(0, MAX_CHIPS);
   const hidden = products.length - chips.length;
@@ -25,7 +29,7 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
   return (
     <article className="group">
       <Link
-        href={`/recetas/detalle/${recipe.slug.current}`}
+        href={{ pathname: "/recetas/detalle/[slug]", params: { slug: recipe.slug.current } }}
         className="block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-b-red-dark"
       >
         <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-b-orange">
@@ -44,7 +48,7 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
           {recipe.videoUrl && (
             <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-b-red-dark backdrop-blur-sm">
               <Play aria-hidden className="size-3 fill-current" />
-              Video
+              {t("video")}
             </span>
           )}
         </div>
@@ -53,9 +57,9 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
         </h3>
       </Link>
 
-      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Cremas Nutti">
+      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t("creamsLabel")}>
         {chips.map((p) => {
-          const product = productCatalog.find((c) => c.slug === p.productSlug);
+          const product = catalog.find((c) => c.slug === p.productSlug);
           return (
             <li
               key={p.slug}
@@ -77,7 +81,7 @@ const RecipeCard = ({ recipe, index = 0 }: IRecipeCardProps) => {
               aria-hidden
               className="size-2.5 shrink-0 rounded-full bg-[conic-gradient(var(--color-b-pink),var(--color-b-yellow),var(--color-b-green-light),var(--color-b-teal),var(--color-b-blue),var(--color-b-purple),var(--color-b-pink))]"
             />
-            Cualquier crema Nutti
+            {t("anyCream")}
           </li>
         )}
       </ul>

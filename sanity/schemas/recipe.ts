@@ -8,6 +8,30 @@ export default defineType({
   fields: [
     defineField({
       type: 'string',
+      name: 'language',
+      title: 'Language',
+      description: 'Spanish recipes show on nutti.co, English ones on nutti.co/en.',
+      options: {
+        list: [
+          {title: 'Español', value: 'es'},
+          {title: 'English', value: 'en'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      initialValue: 'es',
+    }),
+    defineField({
+      type: 'reference',
+      name: 'translationOf',
+      title: 'Spanish version',
+      description: 'The Spanish recipe this one translates. Links the two pages for Google and the language switcher.',
+      to: [{type: 'recipe'}],
+      options: {filter: 'language != "en"'},
+      hidden: ({document}) => document?.language !== 'en',
+    }),
+    defineField({
+      type: 'string',
       name: 'title',
       title: 'Title',
       validation: (Rule) => Rule.required(),
@@ -93,9 +117,15 @@ export default defineType({
               title: 'Unit',
               type: 'string',
               options: {
-                list: ['gramos', 'taza', 'cucharadita', 'tsp.'],
+                list: ['gramos', 'taza', 'cucharada', 'cucharadita', 'tsp.', 'cup', 'cups', 'tbsp', 'tsp', 'oz', 'scoop'],
               },
               fieldset: 'amounts',
+            },
+            {
+              name: 'metric',
+              title: 'Metric amount',
+              description: 'English recipes: grams or ml shown in parentheses, e.g. "80 g".',
+              type: 'string',
             },
           ],
           preview: {
@@ -126,5 +156,10 @@ export default defineType({
       ],
     }),
   ],
-  preview: {select: {title: 'title', media: 'image'}},
+  preview: {
+    select: {title: 'title', media: 'image', language: 'language'},
+    prepare({title, media, language}) {
+      return {title, media, subtitle: language === 'en' ? 'English' : 'Español'}
+    },
+  },
 })

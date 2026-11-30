@@ -8,7 +8,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og.js";
 import sharp from "sharp";
-import { productCatalog, productImage, type CatalogEntry } from "../src/components/molecules/ProductPage/catalog.ts";
+import { catalogFor, productCatalog, productImage, productSlug, type CatalogEntry } from "../src/components/molecules/ProductPage/catalog.ts";
 
 const root = join(import.meta.dirname, "..");
 const pub = (p: string) => join(root, "public", p.replace(/^\//, ""));
@@ -89,7 +89,21 @@ function productText(p: CatalogEntry) {
   return [line(lead, 44, 500), line(name, size, 800, { marginTop: 6 }), line(claims, 26, 500, { marginTop: 28, opacity: 0.85 })];
 }
 
+// English: blends lead with "Cashew butter" and show the flavor; classics show "<Nut> butter"
+function productTextEn(p: CatalogEntry) {
+  const lead = p.group === "mezcla" ? "Cashew butter" : "Just one ingredient";
+  const name = p.group === "mezcla" ? p.name : `${p.name} butter`;
+  const size = name.length > 14 ? 68 : name.length > 8 ? 80 : 96;
+  const claims = p.group === "clasica" ? "100% natural · no added sugar · no salt" : "No added sugar · no preservatives";
+  return [line(lead, 44, 500), line(name, size, 800, { marginTop: 6 }), line(claims, 26, 500, { marginTop: 28, opacity: 0.85 })];
+}
+
 await mkdir(pub("og/productos"), { recursive: true });
+await mkdir(pub("og/en/products"), { recursive: true });
+
+for (const p of catalogFor("en")) {
+  await render(productTextEn(p), { from: color(p.tint), to: color(p.accent) }, [await photo(productImage(p), 500, 400)], pub(`og/en/products/${productSlug(p, "en")}.jpg`));
+}
 
 for (const p of productCatalog) {
   await render(productText(p), { from: color(p.tint), to: color(p.accent) }, [await photo(productImage(p), 500, 400)], pub(`og/productos/${p.slug}.jpg`));
@@ -109,4 +123,20 @@ await render(
   { from: color("b-teal-light"), to: color("b-pink") },
   fanImages,
   pub("og/default.jpg")
+);
+
+// English default: the four US flavors' base, cashew and pistachio, plus a blend
+const fanSlugsEn = ["maranon", "pistacho", "maranon-cocoa-especias"];
+const fanImagesEn = await Promise.all(
+  fanSlugsEn.map((s) => {
+    const p = productCatalog.find((c) => c.slug === s);
+    if (!p) throw new Error(`Unknown flavor ${s}`);
+    return photo(productImage(p), 380, 260);
+  })
+);
+await render(
+  [line("Nut butters", 58, 800), line("100% natural", 58, 800), line("No salt · no added sugar · no preservatives", 26, 500, { marginTop: 28, opacity: 0.85 })],
+  { from: color("b-teal-light"), to: color("b-pink") },
+  fanImagesEn,
+  pub("og/en/default.jpg")
 );

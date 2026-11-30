@@ -1,9 +1,11 @@
-import { MessageCircle } from "lucide-react";
+import { Globe, MessageCircle } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { Wave } from "@/components/molecules/ProductPage";
-import { productCatalog } from "@/components/molecules/ProductPage/catalog";
-import { contactItem, primaryNavItems } from "@/utils/constants";
+import { catalogFor, productHref } from "@/components/molecules/ProductPage/catalog";
+import { Link } from "@/i18n/navigation";
+import { primaryNavItems, whatsappUrl } from "@/utils/constants";
+import type { LanguageSwitch } from "@/utils/language";
 
 // Lucide ships no brand icons
 const social = [
@@ -22,7 +24,10 @@ const social = [
 const linkClass =
   "rounded-sm text-b-back/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-b-back";
 
-export default function MainFooter() {
+export default function MainFooter({ languageSwitch }: { languageSwitch?: LanguageSwitch }) {
+  const t = useTranslations("Footer");
+  const nav = useTranslations("Nav");
+  const locale = useLocale();
   return (
     <footer className="text-b-red-dark">
       <Wave />
@@ -31,26 +36,26 @@ export default function MainFooter() {
           <div className="grid gap-12 md:grid-cols-[1.2fr_1.4fr_1fr] md:gap-16">
             <div>
               <Link href="/" className="inline-block rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-b-back">
-                <Image src="/nutti-logo.svg" width={136} height={49} alt="Nutti, inicio" className="h-auto w-28 brightness-0 invert" />
+                <Image src="/nutti-logo.svg" width={136} height={49} alt={nav("logoAlt")} className="h-auto w-28 brightness-0 invert" />
               </Link>
-              <p className="mt-4 max-w-xs text-lg text-b-back/80">Cremas de nueces 100% naturales.</p>
+              <p className="mt-4 max-w-xs text-lg text-b-back/80">{t("tagline")}</p>
               <a
-                href={contactItem.href}
+                href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-b-back px-6 py-3 font-semibold text-b-red-dark transition-colors hover:bg-b-pink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-b-back sm:inline-flex sm:w-auto"
               >
                 <MessageCircle aria-hidden className="size-5" />
-                {contactItem.name} por WhatsApp
+                {nav("contactWhatsapp")}
               </a>
             </div>
 
             <nav aria-labelledby="footer-cremas">
-              <h2 id="footer-cremas" className="font-display text-xl">Cremas</h2>
+              <h2 id="footer-cremas" className="font-display text-xl">{t("creams")}</h2>
               <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
-                {productCatalog.map((p) => (
+                {catalogFor(locale).map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/productos/${p.slug}`} className={linkClass}>
+                    <Link href={productHref(p, locale)} className={linkClass}>
                       {p.name}
                     </Link>
                   </li>
@@ -59,17 +64,25 @@ export default function MainFooter() {
             </nav>
 
             <nav aria-labelledby="footer-explora">
-              <h2 id="footer-explora" className="font-display text-xl">Explora</h2>
+              <h2 id="footer-explora" className="font-display text-xl">{t("explore")}</h2>
               <ul className="mt-4 space-y-2">
                 {primaryNavItems.map((item) => (
-                  <li key={item.href}>
+                  <li key={item.key}>
                     <Link href={item.href} className={linkClass}>
-                      {item.name}
+                      {nav(item.key)}
                     </Link>
                   </li>
                 ))}
+                {languageSwitch && (
+                  <li>
+                    <a href={languageSwitch.path} hrefLang={languageSwitch.locale} lang={languageSwitch.locale} className={`inline-flex items-center gap-1.5 ${linkClass}`}>
+                      <Globe aria-hidden className="size-4" />
+                      {nav("switchLanguage")}
+                    </a>
+                  </li>
+                )}
               </ul>
-              <ul className="mt-6 flex gap-3" aria-label="Redes sociales">
+              <ul className="mt-6 flex gap-3" aria-label={t("social")}>
                 {social.map((s) => (
                   <li key={s.name}>
                     <a
@@ -90,7 +103,7 @@ export default function MainFooter() {
           </div>
 
           <p className="mt-12 border-t border-b-back/15 pt-6 text-sm text-b-back/60">
-            © {new Date().getFullYear()} Nutti. Todos los derechos reservados.
+            {t("rights", { year: new Date().getFullYear() })}
           </p>
         </div>
       </div>

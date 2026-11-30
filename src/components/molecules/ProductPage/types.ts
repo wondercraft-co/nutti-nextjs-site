@@ -57,7 +57,8 @@ export type ProductPageData = {
   nutritionRows: NutritionRow[];
   servingSize: string;
   servingsPerContainer: string;
-  labelImage: string;
+  /** Photo of the printed label; omitted where that label isn't sold */
+  labelImage?: string;
   labelWeight: string;
   uses: ProductUse[];
   recipeSlug?: string;

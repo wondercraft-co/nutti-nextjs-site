@@ -1,0 +1,295 @@
+{
+  "ingredients": {
+    "002ad7cd-2ff8-4611-b69c-15f58b7cdf58": "Water",
+    "b20305c9-3e52-4ae5-a0cb-4d3255edaad1": "Avocado",
+    "d610272e-f7fe-4b68-a8a5-2aaeeb405891": "Almonds",
+    "b04c3e30-ce85-45ba-8e16-d8bbf3482cf9": "Blueberries",
+    "dfe8a30e-4cc5-49e0-94ee-3ee6d2476e8b": "Rolled oats",
+    "426c4cd8-8889-466e-8e7d-97e6a50b7749": "Banana",
+    "567aeb8e-6cf0-4d5e-9ec8-85e2413fe496": "Plant-based milk",
+    "91117721-1532-43d8-948d-ce01c2d2afbd": "Specialty coffee",
+    "1b3f09ef-5f0a-4222-ac35-bf6c7a89a414": "Cinnamon",
+    "b6252e51-dc3e-4390-95bc-b5b65ed9d04d": "70% dark chocolate",
+    "adc3da9f-bdc6-4f34-93ae-cdaf3070e695": "Prunes",
+    "7f640928-d9d3-413c-86db-4da49d875747": "Egg whites",
+    "f577cfd9-cd36-4512-a4d8-b032b8cc9f6d": "Shredded coconut",
+    "1360b286-f392-4a23-99f9-af30fa5d2577": "Nutti nut butter (your favorite)",
+    "49be3d38-8f82-4e1f-8e21-5a8616788722": "Nutti Golden Mix Macadamia Butter",
+    "a16492e6-6248-4702-856a-bd6fce7f81cf": "Nutti Macadamia Butter",
+    "b095d76d-6627-4993-956b-4da3959d5d32": "Nutti Pink Pitaya Macadamia Butter",
+    "f927fb57-6e76-4994-8877-bd19f36c5417": "Nutti Matcha Macadamia Butter",
+    "6215b944-f7f0-4125-9ca4-c81b2b4f552d": "Nutti Cinnamon & Spice Cashew Butter",
+    "4307c568-c875-490f-8a5e-dc526dc8380e": "Nutti Cocoa & Spice Cashew Butter",
+    "0c2070d7-6a06-429c-855e-70320bd1f7c9": "Nutti Cocoa & Spice Cashew Butter",
+    "efebc446-0ec1-4f24-8537-cdf5302733f1": "Nutti Cashew Butter",
+    "913481ff-6792-4e0c-be63-84fbf7b5d2cf": "Nutti Pistachio Butter",
+    "4f70a2f2-b6dc-4e65-b018-50c452d9e278": "Dates",
+    "4b53355a-a7a5-4ff9-ba85-39ac30190113": "Vanilla extract",
+    "341681f2-dbfc-431b-bb5f-01ce85ae6f9c": "Strawberries",
+    "e2aed828-1fbb-412d-8cf4-3432d9f2a31b": "Dried fruit",
+    "8c2b8c17-072d-4708-9879-78f6cf27b8a6": "Mixed berries",
+    "ff5100bb-f4fc-4e62-a963-b07a9e9308c0": "Mixed nuts",
+    "df1394fa-da23-4e74-aa9f-13690359b44f": "Rice cakes",
+    "b13ac12e-1487-403d-ac6e-f4afee1ab1f7": "Almond flour",
+    "4b6e31a2-0a47-4869-a5c5-a272ebc197c8": "Whole wheat flour",
+    "84a8fbb6-445c-44d6-a39f-5e1768354489": "Ice",
+    "5d2928a1-ea5a-41d3-8f9d-127b96600dda": "Mango",
+    "e899ad7a-bbcc-49ab-ba13-d125441f9cc6": "Red apple",
+    "5e9d760d-c967-4658-ad5a-dca9879995a7": "Jam",
+    "91a189fc-2256-4bed-917e-ab1e2e477182": "Honey",
+    "52d5f947-b86f-4895-89be-480903c6613d": "Maple syrup",
+    "228f46d9-ea91-4723-a571-c8c865b09282": "Cacao nibs",
+    "6dacc1a9-e194-4059-9acd-7fea5c6b5bdc": "Bread",
+    "50526786-b606-47a5-8f6f-e2dbe357d5d3": "Pear",
+    "bf453278-b6a1-4d96-abe3-5d622edec9ea": "Baking powder",
+    "015b556a-9a5b-4a3b-9c1b-2601cad2b202": "Baking powder",
+    "4b2c4aa3-539f-4cc6-b40d-3d7cf8050f1d": "Protein powder",
+    "2b6da839-71af-4aeb-99d5-e7775027bde0": "Ripe bananas, mashed",
+    "5f016f75-e820-40f4-ada8-da0e73f3422f": "Strawberry purée",
+    "5b49e2be-c48c-4c5a-b1e6-94100bdaec34": "Cottage cheese",
+    "fe9c3ee5-ae18-4db7-a2a8-b5d1c2736e12": "Quinoa",
+    "2b94c642-6778-4f94-9226-1b06bd9c1bdc": "Salt",
+    "2f845924-0745-44ce-b8c5-96f86f8e5a07": "Sesame seeds",
+    "47d4e0bd-5340-48d7-b964-c4102a2d78d1": "Chia seeds",
+    "fbcc0a78-b479-494a-9533-b2d754d707fc": "Stevia",
+    "55503eeb-c841-4e10-b989-53fd2a55f203": "Tomato",
+    "70cbe679-7bf8-4c3f-ae2b-b73c80db0e7c": "Toppings of your choice",
+    "3c489c7a-f6a8-4940-a758-187c4190e417": "Greek yogurt",
+    "1611b59f-8d90-4d32-948a-99def18b53c4": "Cocoa powder",
+    "98f4f7ed-1792-43c2-a4e0-8d75092bbae1": "Egg"
+  },
+  "recipes": [
+    {
+      "es": "eeb11005-9cf7-4722-bb5a-a771c26b84a5",
+      "slug": "overnight-chia-pudding",
+      "title": "Overnight Chia Pudding",
+      "intro": "Chia and oat pudding with your favorite Nutti nut butter, banana, blueberries and Greek yogurt. Make it at night and breakfast is ready in the morning.",
+      "ingredients": [["1/2", null, null], ["1/2", "cup", null], [null, null, null], ["3/4", "cup", "80 g"], ["2", "tbsp", null], ["3/4", "cup", "200 ml"], ["2", "tbsp", null]],
+      "steps": ["Put everything in a bowl and stir.", "Refrigerate, ideally overnight.", "In the morning, add your favorite toppings."]
+    },
+    {
+      "es": "08a24b46-33f4-4926-8f90-53d8b1547db8",
+      "slug": "frozen-banana-bars",
+      "title": "Frozen Banana Bars",
+      "intro": "Banana bars with Nutti nut butter and 70% dark chocolate, an easy way to always have something sweet in the freezer.",
+      "ingredients": [["2", null, null], [null, null, null], ["2.5", "oz", "70 g"]],
+      "steps": ["Slice the bananas onto parchment paper, spread them out and flatten them with the bottom of a glass. If they stick, lay another sheet of parchment on top.", "Spread your favorite Nutti nut butter over them and sprinkle with seeds or chopped nuts.", "Cover with a layer of melted 70% dark chocolate and freeze for 1 hour.", "Take the slab out and break it into bars with your hands or a knife."]
+    },
+    {
+      "es": "0a8866c0-c2d8-491f-b75d-c65593bae5a0",
+      "slug": "sweet-and-savory-toast",
+      "title": "Sweet and Savory Toast",
+      "intro": "Two toasts with Nutti nut butters, one sweet and one savory, with banana, cacao nibs, avocado and tomato.",
+      "ingredients": [["2 slices", null, null], ["2", "tbsp", null], ["1", null, null], [null, null, null], [null, null, null], ["1/2", null, null], ["1", null, null], [null, null, null]],
+      "steps": ["For the sweet toast, spread a slice of bread with Nutti Cocoa & Spice Cashew Butter.", "Top with 1 sliced banana, a drizzle of honey and cacao nibs.", "For the savory toast, lay 1/2 sliced avocado on another slice of bread and mash it with a fork.", "Add tomato slices.", "Finish with a drizzle of Nutti Golden Mix Macadamia Butter."]
+    },
+    {
+      "es": "a385324a-31f7-4413-b1a5-382b5a83985b",
+      "slug": "protein-chocolate-bites",
+      "title": "Protein Chocolate Bites",
+      "intro": "A layered snack of 70% dark chocolate, Nutti Cashew Butter and protein powder that travels anywhere.",
+      "ingredients": [[null, null, null], [null, null, null], ["1", "scoop", null]],
+      "steps": ["Melt the chocolate. Separately, mix the cashew butter with your protein powder.", "In a mold, add a layer of chocolate, then a layer of the cashew butter mix, then another layer of chocolate.", "Refrigerate for about 30 minutes."]
+    },
+    {
+      "es": "418a5f5f-a69a-4e6b-825f-2ccc60d91d38",
+      "slug": "stuffed-chocolate-dates",
+      "title": "Chocolate-Dipped Stuffed Dates",
+      "intro": "An easy holiday appetizer: dates stuffed with Nutti Cinnamon & Spice Cashew Butter and macadamia butter, dipped in 70% dark chocolate and topped with coconut.",
+      "ingredients": [[null, null, null], [null, null, null], [null, null, null], [null, null, null], [null, null, null]],
+      "steps": ["Slit the dates open on one side and remove the pits.", "Fill each date with Nutti nut butter, like Cinnamon & Spice Cashew Butter.", "Press a nut into the filling and gently close the date with your fingers.", "Dip each date in melted 70% dark chocolate and set them on parchment paper.", "Decorate with shredded coconut and sprinkles, and finish with a drizzle of Nutti nut butter."]
+    },
+    {
+      "es": "dc30efc4-2892-4a34-ace4-27610ae8f8b9",
+      "slug": "chocolate-overnight-oats",
+      "title": "Chocolate Chia Overnight Oats",
+      "intro": "Chia and oat pudding with Nutti Cashew Butter, cocoa and plant-based milk. Make it today, have it for breakfast tomorrow.",
+      "ingredients": [["1/2", "cup", null], ["1", "tbsp", null], ["1", "tbsp", null], ["1", "tbsp", null], ["2", "tbsp", null], [null, null, null], ["1", "cup", "240 ml"]],
+      "steps": ["Add the oats, chia seeds and cocoa powder to a jar.", "Add the cashew butter and honey.", "Pour in the plant-based milk and stir well.", "Cover the jar and refrigerate overnight, or for at least 40 minutes.", "Serve topped with Greek yogurt, more cashew butter and chocolate chips."]
+    },
+    {
+      "es": "6bb49c1e-f691-496a-9c55-d51e910746e7",
+      "slug": "cheesecake-toast",
+      "title": "Cheesecake Toast",
+      "intro": "Cheesecake toast with Greek yogurt, egg, cinnamon and blueberries, topped with your favorite Nutti nut butter. For breakfast or an afternoon snack.",
+      "ingredients": [["2 slices", null, null], ["3", "tbsp", null], ["1", null, null], [null, null, null], [null, null, null], [null, null, null]],
+      "steps": ["In a bowl, whisk the Greek yogurt with the egg and cinnamon until smooth.", "Press the center of each slice of bread with a spoon to make a well, leaving the edges raised.", "Fill the well with the yogurt mixture.", "Top with blueberries.", "Bake for 10 minutes at 350°F (180°C).", "Serve topped with your favorite Nutti nut butter."]
+    },
+    {
+      "es": "5d1e5465-27c4-47f6-9d2b-133468605b59",
+      "slug": "homemade-nut-milk",
+      "title": "Homemade Nut Milk",
+      "intro": "Homemade nut milk with just water and your favorite Nutti nut butter. Two ingredients, one minute.",
+      "ingredients": [["3", "tbsp", null], ["2", "cups", "500 ml"]],
+      "steps": ["Add 2 cups (500 ml) of water and 3 tablespoons of your Nutti nut butter of choice to a blender.", "Blend until smooth, and it's ready."]
+    },
+    {
+      "es": "659ab477-78fa-46de-8680-451368cafadd",
+      "slug": "healthy-banana-split",
+      "title": "Healthy Banana Split",
+      "intro": "A banana split with Greek yogurt, oats, mixed berries and Nutti Cashew Butter.",
+      "ingredients": [["1", null, null], ["2", "tbsp", null], [null, null, null], [null, null, null], [null, null, null]],
+      "steps": ["Peel the banana, cut it in half lengthwise and place both halves on a plate.", "Spoon the Greek yogurt into the center.", "Add the berries over the yogurt and sprinkle the oats around the plate.", "Finish with a drizzle of Nutti Cashew Butter."]
+    },
+    {
+      "es": "3a23c00f-4935-47d5-a625-0fd986cf9486",
+      "slug": "homemade-cocoa-granola",
+      "title": "Homemade Cocoa Granola",
+      "intro": "Homemade granola with oats, almonds, banana, egg whites, seeds and Nutti Cocoa & Spice Cashew Butter for an extra irresistible touch.",
+      "ingredients": [["1", null, null], ["1/2", "cup", null], ["1/2", "cup", null], [null, null, null], [null, null, null], [null, null, null]],
+      "steps": []
+    },
+    {
+      "es": "bf861a43-46e9-4503-9a3d-67da3e80fbce",
+      "slug": "cashew-butter-brownies",
+      "title": "Cashew Butter Brownies",
+      "intro": "Brownies made with Nutti Cashew Butter, banana, cocoa powder and 70% dark chocolate.",
+      "ingredients": [["2", null, null], ["1 cup", null, "250 g"], ["1 large", null, "180 g"], [null, null, null], ["4", "tbsp", null], ["3.5", "oz", "100 g"]],
+      "steps": ["Mix all the ingredients well until smooth.", "Pour into a greased pan and add a little more Nutti nut butter on top. Swirl it into the batter to decorate.", "Bake at 350°F (180°C) for about 20 minutes."]
+    },
+    {
+      "es": "983cd01b-f5d3-4a2a-88a4-d8e3c8bd45ec",
+      "slug": "cocoa-strawberry-toast",
+      "title": "Cocoa Butter & Strawberry Toast",
+      "intro": "Toast with Nutti Cocoa & Spice Cashew Butter, strawberries and jam, a snack that's ready in seconds.",
+      "ingredients": [["1 slice", null, null], [null, null, null], ["2", "tbsp", null], [null, null, null]],
+      "steps": ["Spread a slice of bread with Nutti Cocoa & Spice Cashew Butter.", "Lay sliced strawberries over one half.", "Spread the jam over the other half."]
+    },
+    {
+      "es": "d4a34e41-7c1a-4c26-a4a9-ac985f8d313c",
+      "slug": "nut-butter-chocolate-bark",
+      "title": "Nut Butter Chocolate Bark",
+      "intro": "70% dark chocolate bark with your favorite Nutti nut butter and nuts, easy to make at home.",
+      "ingredients": [[null, null, null], [null, null, null], [null, null, null]],
+      "steps": ["Melt the 70% dark chocolate and spread it on a tray.", "Add dollops of Nutti nut butter and any toppings you like, such as chopped nuts.", "Refrigerate for 30 minutes.", "Break into pieces and enjoy whenever the craving hits."]
+    },
+    {
+      "es": "36942398-17eb-4d67-b34d-c11062b7d9b1",
+      "slug": "cinnamon-banana-bread",
+      "title": "Cinnamon Banana Bread",
+      "intro": "Banana bread with whole wheat flour, plant-based milk and Nutti Cinnamon & Spice Cashew Butter, made to share with the people you love.",
+      "ingredients": [["3", null, null], ["2", null, null], ["1 1/2", "cups", "175 g"], ["1/2", "cup", "100 ml"], ["1/3", "cup", "90 g"], [null, null, null], [null, null, null]],
+      "steps": []
+    },
+    {
+      "es": "09f3a267-3c28-421c-9cb3-6cad0758a371",
+      "slug": "holiday-dessert-board",
+      "title": "Holiday Dessert Board",
+      "intro": "A dessert board to share with family: apple, strawberries, nuts, 70% dark chocolate and Nutti Cocoa & Spice Cashew Butter.",
+      "ingredients": [[null, null, null], [null, null, null], [null, null, null], [null, null, null], [null, null, null]],
+      "steps": ["Spread the cashew butter over a wooden board, making swirls with a spoon.", "Sprinkle chopped nuts and grated 70% dark chocolate on top.", "Arrange toast triangles, squares of 70% dark chocolate and cookies around it.", "Add strawberries and red apple slices.", "Serve and share, dipping the fruit and toast into the nut butter."]
+    },
+    {
+      "es": "0f001352-6084-4868-b1b1-e3e0306a070d",
+      "slug": "energy-balls",
+      "title": "Cashew Butter Energy Balls",
+      "intro": "Energy balls with oats, Nutti Cashew Butter, honey, chia, cocoa and protein powder, a snack or pre-workout bite for the whole week.",
+      "ingredients": [["2", "cups", null], ["1", "cup", null], ["1/4", "cup", null], ["1/2", "cup", null], ["1", "tbsp", null], ["1", "scoop", null]],
+      "steps": ["Mix all the ingredients very well.", "Rub a little olive or coconut oil on your hands so the mixture doesn't stick.", "Roll into balls.", "Eat them right away or store them for the week."]
+    },
+    {
+      "es": "652197b4-f0f5-4d01-b4a6-4d27dab20abc",
+      "slug": "chocolate-yogurt-mousse",
+      "title": "Chocolate Yogurt Mousse",
+      "intro": "Chocolate mousse with Greek yogurt, 70% dark chocolate and Nutti Cocoa & Spice Cashew Butter. A simple way to treat someone you love.",
+      "ingredients": [["2/3", "cup", "150 g"], ["3", "oz", "80 g"], ["2", "tbsp", "20 g"], [null, null, null], [null, null, null]],
+      "steps": ["Add 2/3 cup (150 g) of Greek yogurt to a bowl.", "Add 2 tablespoons (20 g) of Nutti Cocoa & Spice Cashew Butter.", "Add 3 oz (80 g) of melted dark chocolate.", "Fold with a spatula until creamy and even.", "Transfer the mousse to a serving dish and dust with cocoa.", "Decorate with strawberries, blueberries and a spoonful of your favorite Nutti nut butter."]
+    },
+    {
+      "es": "37a2f949-bf15-47f6-bc2e-221acc85f0e6",
+      "slug": "quick-cinnamon-bread",
+      "title": "Quick 2-Egg Cinnamon Bread",
+      "intro": "A quick bread made with eggs and Nutti Cinnamon & Spice Cashew Butter, ready in minutes to fill however you like.",
+      "ingredients": [["2", null, null], ["2", "tbsp", null], ["1", "tsp", null], [null, null, null], [null, null, null]],
+      "steps": ["Crack 2 eggs into a bowl.", "Add 2 tablespoons of Nutti Cinnamon & Spice Cashew Butter.", "Add the baking powder, sesame seeds and salt.", "Whisk until smooth.", "Pour into a small oven-safe dish and sprinkle with sesame seeds.", "Bake until set, then unmold.", "Slice in half and fill however you like."]
+    },
+    {
+      "es": "c5354547-f802-4c8b-97fd-53bac08bd436",
+      "slug": "frozen-banana-brownies",
+      "title": "Frozen Banana Brownies",
+      "intro": "Frozen brownies made with ripe bananas, cocoa powder and your favorite Nutti nut butter, a chocolate snack for any time of day.",
+      "ingredients": [["6", null, null], ["6", "tbsp", null], ["5", "tbsp", null], [null, null, null]],
+      "steps": ["Peel the ripe bananas and mash them with a fork.", "Add the Nutti nut butter (we used Cinnamon & Spice Cashew Butter in the video) and stir.", "Add the cocoa powder and whisk until smooth.", "Pour into a parchment-lined pan and spread it out.", "Cover with melted 70% dark chocolate, then swirl in more nut butter with a toothpick or knife.", "Freeze until firm and cut into squares."]
+    },
+    {
+      "es": "b245432b-969a-41bc-96ed-c783e716d740",
+      "slug": "chocolate-rice-cakes",
+      "title": "Strawberry Chocolate Rice Cakes",
+      "intro": "Rice cakes with strawberry purée, 70% dark chocolate and colorful Nutti nut butters. Make them today for tomorrow's dessert.",
+      "ingredients": [[null, null, null], [null, null, null], [null, null, null], [null, null, null], [null, null, null], [null, null, null], [null, null, null]],
+      "steps": ["Spread the rice cakes with Nutti nut butter.", "Mash strawberries with a fork into a purée and spoon it over each rice cake.", "Cover with melted 70% dark chocolate.", "Refrigerate until the chocolate sets.", "Decorate with drizzles of colorful Nutti nut butters and add your toppings."]
+    },
+    {
+      "es": "df031b84-2924-4f0a-a4c9-244aad6a1210",
+      "slug": "ghost-chocolate-bark",
+      "title": "Halloween Ghost Chocolate Bark",
+      "intro": "Chocolate bark with little ghosts made from Nutti nut butters, an easy recipe to share with family, kids or friends.",
+      "ingredients": [["10.5", "oz", "300 g"], ["1/4", "cup", null], [null, null, null], [null, null, null], [null, null, null]],
+      "steps": ["Melt the 70% dark chocolate.", "Stir in the Nutti Cashew Butter until combined.", "Pour the mixture onto parchment paper and spread it into a thin layer with a spatula.", "Add drops of colorful Nutti nut butters over the chocolate and drag them with a toothpick into ghost shapes.", "Give them eyes with dots of chocolate and sprinkle chopped nuts on top.", "Let it set, then break into pieces."]
+    },
+    {
+      "es": "8f983c11-f998-4b86-ae0f-af51b57f583c",
+      "slug": "avocado-chocolate-pudding",
+      "title": "Avocado Chocolate Pudding",
+      "intro": "Chocolate pudding with avocado, cocoa and Nutti Cocoa & Spice Cashew Butter, to keep in the fridge as a snack or pack for lunch.",
+      "ingredients": [["1", null, null], ["2", "tbsp", null], ["1/4", "cup", null], ["1/4", "cup", null], [null, null, null], [null, null, null]],
+      "steps": ["Blend everything in a food processor or blender.", "Spoon into cups and refrigerate for at least 40 minutes.", "Serve with Greek yogurt or your favorite toppings."]
+    },
+    {
+      "es": "514a1b82-7c58-4ee1-b6a0-30701d980db3",
+      "slug": "pistachio-latte",
+      "title": "Pistachio Latte",
+      "intro": "A latte made with Nutti Pistachio Butter, almond milk and coffee. Serve it iced or hot.",
+      "ingredients": [["2", "tbsp", null], ["1/4", "cup", null], [null, null, null], [null, null, null]],
+      "steps": ["Add 2 tablespoons of Nutti Pistachio Butter to a glass.", "Add 1/4 cup of almond milk.", "Whisk well with a milk frother. You can also blend these first steps together and pour once smooth.", "Add ice, or make it hot instead.", "Pour in the coffee, ideally specialty coffee.", "Top with almond milk foam, more pistachio butter and crushed pistachios."]
+    },
+    {
+      "es": "19dfdaad-c0a1-4492-a8b7-a149c560fb10",
+      "slug": "mango-cashew-parfait",
+      "title": "Mango Cashew Parfait",
+      "intro": "A layered cup of mango, oats and Greek yogurt with Nutti Cashew Butter and chocolate, for when you're craving something a little sweet.",
+      "ingredients": [["1/2", null, null], ["3", "tbsp", null], ["2/3", "cup", "60 g"], ["2", "tbsp", null], [null, null, null]],
+      "steps": ["Blend the oats with the mango and Greek yogurt. Save a few mango cubes for the end.", "Add the reserved mango cubes and the blended mixture to a glass.", "Top with a generous layer of Nutti Cashew Butter (2 tablespoons), then a layer of melted 70% dark chocolate.", "Refrigerate for at least 30 minutes."]
+    },
+    {
+      "es": "559e0701-bd8f-4fd7-98b9-d9c4d84717b1",
+      "slug": "cinnamon-roll-cereal",
+      "title": "Cinnamon Roll Cereal",
+      "intro": "Homemade cinnamon roll cereal with Nutti Cinnamon & Spice Cashew Butter, for breakfast, snacks or to take to work.",
+      "ingredients": [[null, null, null], ["1/4", "cup", null], [null, null, null], ["2", "tsp", null]],
+      "steps": ["Mix 1/4 cup of Nutti nut butter with sweetener to taste (we used honey) and 2 teaspoons of cinnamon until well combined.", "Flatten your favorite sliced bread with a rolling pin and spread the mixture over it.", "Roll up the slices.", "Cut into small pieces and bake at 350°F (180°C) for about 10 minutes, or until crispy.", "Enjoy as cereal, on its own or with a little Greek yogurt."]
+    },
+    {
+      "es": "cb61cceb-9ea4-4e46-9cf2-998780caac5d",
+      "slug": "no-bake-brownies",
+      "title": "No-Bake Brownies",
+      "intro": "No-bake brownies with oats, prunes, Nutti Cashew Butter and 70% dark chocolate. A sweet, easy treat for someone you love.",
+      "ingredients": [["1", "cup", null], ["1/2", "cup", null], ["1", "cup", null], [null, null, null]],
+      "steps": ["Mix the ingredients.", "Press the mixture into molds.", "Refrigerate, and they're ready."]
+    },
+    {
+      "es": "6a3fd92c-582a-4b4e-82c5-c50ec31c4491",
+      "slug": "high-protein-cottage-cheese-snack",
+      "title": "High-Protein Cottage Cheese Snack",
+      "intro": "A high-protein snack with cottage cheese, pear, dried fruit and Nutti Pistachio Butter. Creamy, sweet and fresh.",
+      "ingredients": [["1/2", "cup", null], ["2", "tsp", null], [null, null, null], [null, null, null]],
+      "steps": ["Spoon the cottage cheese onto a plate.", "Top with pear and dried fruit.", "Finish with a drizzle of Nutti Pistachio Butter.", "If you like, serve it over rice cakes or whole grain toast."]
+    },
+    {
+      "es": "d8653ae1-810e-4fdb-9020-25ec07ad5c4d",
+      "slug": "homemade-cocoa-quinoa-crisps",
+      "title": "Homemade Cocoa Quinoa Crisps",
+      "intro": "Homemade cocoa crisps with quinoa, cocoa powder, honey and Nutti Cocoa & Spice Cashew Butter, with just the right amount of sweetness.",
+      "ingredients": [[null, null, null], ["5", "tbsp", null], [null, null, null], ["1/4", "cup", null]],
+      "steps": ["Mix everything in a bowl until the quinoa is well coated with the cocoa, honey and nut butter.", "Spread in a thin layer on a baking sheet and bake until dry and crispy."]
+    },
+    {
+      "es": "ac6dd5aa-ef54-4c13-85ff-edcad8d0e4e6",
+      "slug": "no-bake-chocolate-tart",
+      "title": "No-Bake Chocolate Tart",
+      "intro": "A no-bake tart with a banana, coconut and almond flour crust, blueberry jam, Nutti Cocoa & Spice Cashew Butter and a chocolate topping.",
+      "ingredients": [[null, null, null], ["2", null, null], ["1", "cup", null], ["3 1/3", "cups", "400 g"], [null, null, null], [null, null, null]],
+      "steps": ["Mix the ripe bananas, shredded coconut and almond flour into an even dough.", "Press the dough into a pan to form an even crust.", "Spread a layer of blueberry jam over the crust.", "Add a generous layer of Nutti Cocoa & Spice Cashew Butter.", "Finish with melted chocolate, spreading it evenly.", "Refrigerate until set.", "Cut into slices and enjoy."]
+    }
+  ]
+}

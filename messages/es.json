@@ -1,0 +1,227 @@
+{
+  "Meta": {
+    "ogLocale": "es_CO",
+    "defaultTitle": "Nutti | Cremas de nueces 100% naturales",
+    "defaultDescription": "Cremas de nueces 100% naturales: sin sal, sin azúcar, sin conservantes ni aceites añadidos.",
+    "defaultOgAlt": "Cremas de nueces Nutti"
+  },
+  "Nav": {
+    "products": "Productos",
+    "recipes": "Recetas",
+    "stockists": "Distribuidores",
+    "contact": "Contáctanos",
+    "contactWhatsapp": "Contáctanos por WhatsApp",
+    "logoAlt": "Nutti, inicio",
+    "mainLabel": "Principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "menu": "Menú",
+    "menuDescription": "Navegación principal de Nutti",
+    "switchLanguage": "English",
+    "switchLanguageShort": "EN",
+    "switchLanguageLabel": "Ver esta página en inglés"
+  },
+  "Footer": {
+    "tagline": "Cremas de nueces 100% naturales.",
+    "creams": "Cremas",
+    "explore": "Explora",
+    "social": "Redes sociales",
+    "rights": "© {year} Nutti. Todos los derechos reservados."
+  },
+  "NotFound": {
+    "metaTitle": "Página no encontrada | Nutti",
+    "title": "La página que buscas no existe",
+    "cta": "Ver nuestros productos"
+  },
+  "Home": {
+    "metaTitle": "Nutti | Cremas de nueces 100% naturales",
+    "metaDescription": "Cremas de almendra, maní, marañón, macadamia y pistacho hechas solo con la nuez. Sin sal, sin azúcar, sin conservantes. En más de 100 tiendas de Colombia.",
+    "heroLine1": "Cremas de nueces.",
+    "heroLine2": "100% naturales.",
+    "heroBody": "Libres de sal, azúcar, endulzantes artificiales, conservantes, aceites añadidos y aditivos.",
+    "seeFlavors": "Ver sabores",
+    "whereToFind": "Dónde encontrarlas",
+    "heroImageAlt": "Frascos y sachets de cremas de nueces Nutti de todos los sabores",
+    "flavorCount": "sabores",
+    "flavorsTitle": "Nuestros sabores",
+    "classics": "Clásicas",
+    "classicsBody": "Un solo ingrediente.",
+    "blends": "Mezclas",
+    "blendsBody": "Base de marañón o macadamia con especias y superalimentos.",
+    "promiseLabel": "Ingredientes",
+    "promiseIntro": "Lo que llevan adentro las clásicas",
+    "promiseClaim": "100% naturales.",
+    "recipesTitle": "Recetas con Nutti",
+    "allRecipes": "Ver todas las recetas",
+    "itemListName": "Cremas de nueces Nutti"
+  },
+  "Product": {
+    "breadcrumbLabel": "Ruta de navegación",
+    "home": "Inicio",
+    "products": "Productos",
+    "features": "Características",
+    "flavorsLabel": "Sabores",
+    "flavor": "Sabor:",
+    "ingredients": "Ingredientes",
+    "howToEnjoy": "Cómo disfrutarla",
+    "nutritionInfo": "Información nutricional",
+    "nutritionSummary": "Una porción de {servingSize} aporta {firstRow}. Mira la tabla completa <link>más abajo</link>.",
+    "sanitaryRegistration": "Registro sanitario",
+    "whereToFind": "Dónde encontrarla",
+    "askWhatsapp": "Pregúntanos por WhatsApp",
+    "whatsappText": "Hola! Tengo una pregunta sobre la {product}",
+    "insideOne": "Lo que lleva adentro",
+    "insideMany": "Lo que lleva adentro, nada más",
+    "naturalClaim": "100% naturales.",
+    "benefitsTitle": "Lo que aporta",
+    "moreFlavors": "Más sabores",
+    "labelAlt": "Etiqueta nutricional {product} Nutti {weight}",
+    "proteinStat": "de proteína por cada 100 g",
+    "fiberStat": "de fibra por cada 100 g",
+    "proteinPrefix": "proteina",
+    "fiberPrefix": "fibra",
+    "origin": "Industria Colombiana"
+  },
+  "Gallery": {
+    "imagesLabel": "Imágenes del producto",
+    "presentations": "Presentaciones",
+    "jar": "Vidrio",
+    "sachet": "Sachet",
+    "servings": "{count} porciones",
+    "ingredients": "Ingredientes",
+    "ingredientsThumb": "Ingre­dientes",
+    "singleIngredient": "Un solo ingrediente",
+    "ingredientCount": "{count} ingredientes"
+  },
+  "Nutrition": {
+    "title": "Información nutricional",
+    "servingsPerContainer": "{count} porciones por envase",
+    "servingSize": "Tamaño de porción",
+    "caption": "Valores por porción y por 100 g",
+    "per100": "100 g",
+    "perServing": "Porción"
+  },
+  "Carousel": {
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "Testimonials": {
+    "title": "Lo que dicen nuestros clientes",
+    "note": ""
+  },
+  "Faq": {
+    "title": "Preguntas frecuentes",
+    "stockistsWord": "distribuidores"
+  },
+  "StoresSection": {
+    "count": "{stores} tiendas en {cities} ciudades de Colombia",
+    "title": "Encuentra Nutti en tu ciudad",
+    "bodyProduct": "Busca tu ciudad y pregunta por la {product} en la tienda más cercana.",
+    "body": "Busca tu ciudad y encuentra la tienda más cercana.",
+    "cta": "Buscar mi tienda",
+    "storeCount": "{count, plural, one {# tienda} other {# tiendas}}",
+    "moreCities": "y {count} ciudades más"
+  },
+  "ProductRecipes": {
+    "title": "Recetas con {product}",
+    "body": "Inspírate con estas recetas hechas con nuestra crema de {product}.",
+    "cta": "Ver todas las recetas con {product}"
+  },
+  "Recipes": {
+    "metaTitle": "Recetas saludables con cremas de nueces | Nutti",
+    "metaDescription": "Recetas fáciles y saludables con cremas de almendra, maní, marañón, macadamia y pistacho Nutti: desayunos, snacks, postres y bebidas.",
+    "tagMetaTitle": "Recetas con {label} | Nutti",
+    "tagMetaDescription": "Recetas saludables y fáciles con {label} Nutti: desayunos, snacks y postres sin azúcar añadida.",
+    "titlePrefix": "Recetas con",
+    "titleAll": "cremas de nueces",
+    "bodyTag": "Ideas fáciles y saludables para usar la {label} Nutti en desayunos, snacks y postres.",
+    "bodyAll": "Desayunos, snacks, postres y bebidas fáciles y saludables.",
+    "filterLabel": "Filtrar por crema",
+    "all": "Todas",
+    "count": "{count, plural, one {# receta} other {# recetas}}",
+    "countTag": "{count, plural, one {# receta} other {# recetas}} con {label}",
+    "empty": "No hay recetas con este producto aún.",
+    "seeAll": "Ver todas las recetas"
+  },
+  "RecipeCard": {
+    "video": "Video",
+    "creamsLabel": "Cremas Nutti",
+    "anyCream": "Cualquier crema Nutti"
+  },
+  "Recipe": {
+    "breadcrumbLabel": "Ruta de navegación",
+    "home": "Inicio",
+    "recipes": "Recetas",
+    "servings": "{count, plural, one {# porción} other {# porciones}}",
+    "minutes": "{count} min",
+    "madeWith": "Hecha con",
+    "madeWithProduct": "{product} Nutti",
+    "meetCream": "Conoce la crema",
+    "ingredients": "Ingredientes",
+    "preparation": "Preparación",
+    "watchVideo": "Mira el paso a paso en el video.",
+    "moreWith": "Más recetas con {product}",
+    "seeAll": "Ver todas",
+    "seoTitleProduct": "{title}: receta con {product} | Nutti",
+    "seoTitleGeneric": "{title}: receta saludable | Nutti",
+    "metaFallbackProducts": "{title}, una receta saludable con {products} Nutti.",
+    "metaFallbackGeneric": "{title}, una receta saludable con cremas de nueces Nutti.",
+    "metaSuffix": "Ingredientes y preparación paso a paso.",
+    "listJoiner": " y ",
+    "ldYield": "{count} porciones",
+    "ldCategory": "Receta saludable",
+    "ldCuisine": "Colombiana",
+    "ldKeywordRecipe": "receta saludable",
+    "ldKeywordCreams": "cremas de nueces"
+  },
+  "Stockists": {
+    "metaTitle": "Dónde comprar cremas de nueces Nutti en Colombia",
+    "metaDescription": "Encuentra las cremas de nueces Nutti en mercados saludables de Bogotá, Medellín, Cali, Bucaramanga y más ciudades de Colombia.",
+    "titleStart": "Encuentra Nutti",
+    "titleHighlight": "cerca de ti",
+    "body": "Estamos en {stores} mercados saludables de {cities} ciudades de Colombia.",
+    "topCitiesLabel": "Ciudades con más tiendas",
+    "byCityLabel": "Tiendas por ciudad",
+    "noStoreTitle": "¿No hay una tienda en tu ciudad?",
+    "noStoreBody": "Escríbenos y te contamos cómo conseguir tus cremas Nutti.",
+    "noStoreWhatsappText": "Hola! Quiero saber dónde comprar Nutti en mi ciudad",
+    "writeWhatsapp": "Escríbenos por WhatsApp"
+  },
+  "StoreList": {
+    "search": "Busca tu ciudad o tienda",
+    "clear": "Borrar búsqueda",
+    "results": "{stores, plural, one {# tienda} other {# tiendas}} en {cities, plural, one {# ciudad} other {# ciudades}}",
+    "noResults": "No encontramos tiendas con esa búsqueda. Prueba con el nombre de tu ciudad.",
+    "allCities": "{count} ciudades, ordenadas alfabéticamente",
+    "storeCount": "{count, plural, one {# tienda} other {# tiendas}}",
+    "directions": "Cómo llegar",
+    "website": "Sitio web"
+  },
+  "Video": {
+    "play": "Ver el video de {title}"
+  },
+  "LanguageSuggestion": {
+    "label": "Language",
+    "text": "This page is also available in English.",
+    "cta": "View in English",
+    "dismiss": "Dismiss"
+  },
+  "ComingSoon": {
+    "eyebrow": "Próximamente",
+    "title": "Muy pronto en tu ciudad",
+    "body": "Todavía no tenemos tiendas aquí. Escríbenos y te contamos cómo conseguir tus cremas Nutti.",
+    "cta": "Escríbenos por WhatsApp",
+    "more": "Más información",
+    "whatsappText": "Hola! Quiero saber cómo conseguir Nutti",
+    "pageTitleStart": "Nutti llega",
+    "pageTitleHighlight": "muy pronto",
+    "pageBody": "Todavía no tenemos tiendas aquí.",
+    "shopperTitle": "¿Quieres probar Nutti?",
+    "shopperBody": "Escríbenos y te contamos cómo conseguir tus cremas.",
+    "retailerTitle": "¿Tienes una tienda?",
+    "retailerBody": "Si quieres vender Nutti, hablemos.",
+    "retailerWhatsappText": "Hola! Tengo una tienda y quiero vender Nutti",
+    "retailerCta": "Vender Nutti",
+    "pageEyebrow": "Dónde comprar"
+  }
+}
