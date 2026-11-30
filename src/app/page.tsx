@@ -4,6 +4,7 @@ import { Metadata } from "next/types";
 import GoldBadge from "@/components/atoms/GoldBadge";
 import InstagramFeed from "@/components/atoms/InstagramFeed";
 import RecipeCard from "@/components/atoms/RecipeCard";
+import { getRecipeCards } from "@/sanity/recipes";
 import MainLayout from "@/components/molecules/MainLayout";
 import {
   Botanical,
@@ -17,7 +18,6 @@ import {
   themeStyle,
   type ProductTestimonial,
 } from "@/components/molecules/ProductPage";
-import { Recipe, sanityClient } from "@/utils/sanity";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nutti.co"),
@@ -64,20 +64,8 @@ const jsonLd = {
   ],
 };
 
-async function getLatestRecipes() {
-  return sanityClient.fetch<Recipe[]>(
-    `*[_type == "recipe"] | order(_createdAt desc) [0...4] {
-      ...,
-      ingredients[]{ ingredient->{_id, name, slug}, "name": ingredient->name, number, unit },
-      image { asset->{ ..., metadata } }
-    }`,
-    {},
-    { next: { revalidate: 3600 } }
-  );
-}
-
 export default async function Home() {
-  const recipes = await getLatestRecipes();
+  const recipes = await getRecipeCards({ limit: 4 });
 
   return (
     <MainLayout>

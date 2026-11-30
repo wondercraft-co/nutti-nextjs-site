@@ -13,6 +13,14 @@ pnpm dev
 
 Sanity Studio lives in `sanity/` as a separate pnpm project (own lockfile): `cd sanity && pnpm install && pnpm dev`.
 
+## Sanity content & caching
+
+- All site queries live in `src/sanity/` (`recipes.ts`, `stores.ts`). Fetch through `sanityFetch` with `tags` listing every document type the query reads, including dereferenced ones.
+- Pages stay cached until content changes: a Sanity webhook hits `/api/revalidate`, which calls `revalidateTag(<_type>)`. A 1-day timer is the backstop.
+- Webhook (sanity.io/manage → API → Webhooks): URL `https://www.nutti.co/api/revalidate`, POST, triggers create/update/delete, projection `{_type}`, secret = `SANITY_REVALIDATE_SECRET` (also set in Vercel env).
+- Images from Sanity render with `SanityImage` (resized by Sanity's CDN).
+- Local drafts: `SANITY_SHOW_DRAFTS=true` + `SANITY_READ_TOKEN` (Viewer) in `.env.local`.
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.

@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
 import { productCatalog } from "@/components/molecules/ProductPage/catalog";
 import { recipesIngredients } from "@/utils/constants";
-import { SITE_URL, getRecipeSlugs } from "@/utils/recipes";
-
-export const revalidate = 3600;
+import { getRecipeSlugs } from "@/sanity/recipes";
+import { SITE_URL } from "@/utils/recipes";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const recipes = await getRecipeSlugs();

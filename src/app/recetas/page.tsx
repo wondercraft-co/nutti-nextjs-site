@@ -3,8 +3,6 @@ import MainLayout from "@/components/molecules/MainLayout";
 import RecipeListContainer from "@/components/molecules/RecipeListContainer";
 import { SITE_URL } from "@/utils/recipes";
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Recetas saludables con cremas de nueces | Nutti",
